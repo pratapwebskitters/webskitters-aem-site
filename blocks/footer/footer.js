@@ -44,13 +44,7 @@ export default async function decorate(block) {
     paragraph.replaceChildren(...links);
   });
 
-  const socials = footer.querySelector('.footer-brand .footer-socials');
-  if (socials && badges?.parentElement === socials.parentElement) {
-    const stack = document.createElement('div');
-    stack.className = 'footer-social-stack';
-    socials.before(stack);
-    stack.append(socials, badges);
-  }
+  if (badges) badges.parentElement.append(badges);
 
   footer.querySelectorAll('a.button').forEach((link) => {
     link.classList.remove('button', 'primary', 'secondary', 'accent');

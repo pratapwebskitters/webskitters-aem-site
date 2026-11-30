@@ -23,6 +23,8 @@ main > .form-container {
 
 .form > div > div:not(.form-panel) {
   background:
+    radial-gradient(circle at 24% 18%, rgb(65 154 255 / 25%), transparent 62%),
+    repeating-linear-gradient(167deg, transparent 0 32px, rgb(140 205 255 / 7%) 33px, transparent 34px 63px),
     linear-gradient(160deg, rgb(7 28 61 / 81%), rgb(7 28 61 / 38%) 73%, rgb(7 28 61 / 62%)),
     url('./contact-panel.webp') center / cover no-repeat,
     var(--surface-panel-navy);

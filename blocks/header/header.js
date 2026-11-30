@@ -78,7 +78,8 @@ export default async function decorate(block) {
     button.setAttribute('aria-controls', panel.id);
     item.prepend(button);
     if (button.textContent === 'Services') {
-      panel.querySelectorAll(':scope > li > ul > li > :is(p, a)').forEach((label) => {
+      panel.classList.add('header-mega-services');
+      panel.querySelectorAll(':scope > li > ul > li > :is(p:not(:has(a)), a), :scope > li > ul > li > p > a').forEach((label) => {
         const file = serviceIcons.get(label.textContent.trim());
         if (!file) return;
         const icon = document.createElement('img');
@@ -86,6 +87,12 @@ export default async function decorate(block) {
         icon.src = new URL(`../../icons/webskitters/${file}.svg`, import.meta.url);
         label.prepend(icon);
       });
+    } else if (button.textContent === 'Solutions') {
+      panel.classList.add('header-mega-solutions');
+    } else if (/^let[’']s talk ai$/i.test(button.textContent)) {
+      panel.classList.add('header-mega-ai');
+      const featured = panel.querySelector(':scope > li:has(img) > ul');
+      featured?.classList.add('header-ai-featured');
     }
     disclosures.push({ button, panel });
 

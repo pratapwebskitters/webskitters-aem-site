@@ -7,7 +7,6 @@ export default function decorate(block) {
   award.src = new URL('./business-award.webp', import.meta.url).href;
   award.alt = 'Great British Entrepreneur Awards finalist';
   award.loading = 'lazy';
-  map.append(award);
 
   const list = document.createElement('div');
   list.className = 'location-map-list';
@@ -63,6 +62,6 @@ export default function decorate(block) {
   locations.forEach((location) => {
     location.buttons.forEach((button) => button.addEventListener('click', () => select(location)));
   });
-  block.replaceChildren(map, list, card);
+  block.replaceChildren(award, map, list, card);
   select(locations[0]);
 }

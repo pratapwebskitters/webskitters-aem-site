@@ -1,9 +1,9 @@
-export default function decorateCarousel(block, name, label) {
+export default function decorateCarousel(block, name, label, { showControls = true } = {}) {
   const rows = [...block.children];
   const intro = rows.find((row) => row.querySelector('h2'));
   intro?.classList.add(`${name}-intro`);
 
-  const cards = rows.filter((row) => row !== intro && row.textContent.trim());
+  const cards = rows.filter((row) => row !== intro && (row.textContent.trim() || row.querySelector('img')));
   if (!cards.length) return;
   const track = document.createElement('div');
   track.className = `${name}-track`;
@@ -15,7 +15,7 @@ export default function decorateCarousel(block, name, label) {
     track.append(card);
   });
   block.append(track);
-  if (cards.length === 1) return;
+  if (!showControls || cards.length === 1) return;
 
   const controls = document.createElement('div');
   controls.className = `${name}-controls`;

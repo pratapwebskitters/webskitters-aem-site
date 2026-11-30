@@ -122,7 +122,10 @@ main > .feature-split-container {
 }
 
 main > .feature-split-container.founder-message {
-  background: radial-gradient(ellipse at 75% 30%, rgb(0 101 182 / 34%), transparent 64%),
+  background:
+    radial-gradient(circle at 0 100%, transparent 92px, rgb(20 112 204 / 24%) 93px 144px, transparent 145px),
+    radial-gradient(circle at 100% 68%, transparent 112px, rgb(79 146 225 / 14%) 113px 168px, transparent 169px),
+    radial-gradient(ellipse at 26% 50%, rgb(53 137 231 / 36%), transparent 55%),
     var(--surface-midnight-gradient);
   color: white;
 }
@@ -162,7 +165,34 @@ main > .feature-split-container.founder-message {
 }
 
 .home-ai .feature-split .feature-split-media {
-  margin: 0 min(10%, 56px) 28px 0;
+  margin: 14px min(10%, 56px) 28px 0;
+}
+
+.home-ai .feature-split .feature-split-media::before {
+  position: absolute;
+  z-index: 1;
+  inset: 7% auto auto 0;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 3px 12px 3px 78px;
+  border-radius: 10px;
+  background: white url('./customer-avatars.webp') 8px center / 64px auto no-repeat;
+  box-shadow: 0 8px 24px rgb(3 19 47 / 20%);
+  color: var(--brand-navy);
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  content: 'Happy Customers' / '';
+}
+
+@media (width >= 768px) {
+  .home-ai .feature-split .feature-split-media {
+    margin-inline-start: min(8%, 44px);
+  }
+
+  .home-ai .feature-split .feature-split-media::before {
+    inset-inline-start: max(-44px, -10%);
+  }
 }
 
 .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {

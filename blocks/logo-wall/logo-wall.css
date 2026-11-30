@@ -37,6 +37,42 @@ main > .logo-wall-container {
   }
 }
 
+.logo-wall:has(.logo-wall-track) {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  padding-block: clamp(34px, 5vw, 66px);
+}
+
+.logo-wall .logo-wall-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: max(106px, calc((100% - 112px) / 8));
+  align-items: center;
+  gap: 16px;
+  padding-block: 4px;
+  overflow-x: auto;
+  scroll-snap-type: inline mandatory;
+  scrollbar-width: none;
+  cursor: grab;
+}
+
+.logo-wall .logo-wall-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.logo-wall .logo-wall-track:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+.logo-wall .logo-wall-card {
+  min-inline-size: 0;
+  scroll-snap-align: start;
+}
+
 main > .technology-capabilities.logo-wall-container {
   padding-block: clamp(48px, 7vw, 90px);
   background: var(--surface-ice-texture);

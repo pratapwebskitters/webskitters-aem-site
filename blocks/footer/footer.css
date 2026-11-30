@@ -66,13 +66,30 @@
   height: auto;
 }
 
-.footer .footer-brand > .default-content-wrapper,
 .footer .footer-legal > .default-content-wrapper {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 16px 28px;
+}
+
+.footer .section.footer-brand {
+  padding-block: 0;
+  border: 0;
+}
+
+.footer .footer-brand > .default-content-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 24px;
+  border-block: 1px solid rgb(0 186 255 / 18%);
+  padding-block-start: 24px;
+}
+
+.footer .footer-brand > .default-content-wrapper > p {
+  margin: 0;
 }
 
 .footer .footer-brand a[href="/"]:not(:has(img)) {
@@ -83,10 +100,6 @@
   background: url('../../icons/webskitters/footer-brand-logo.svg') left center / contain no-repeat;
   font-size: 0;
   vertical-align: middle;
-}
-
-.footer .footer-social-stack > p {
-  margin: 0;
 }
 
 .footer .offices p:first-of-type::before,
@@ -129,16 +142,18 @@
   gap: 12px;
 }
 
-.footer .footer-social-stack {
-  display: grid;
-  min-width: 0;
-  gap: 12px;
+.footer .footer-badges {
+  grid-column: 1 / -1;
+  justify-content: center;
+  gap: clamp(12px, 1.8vw, 24px);
+  border-top: 1px solid rgb(0 186 255 / 18%);
+  padding-block: 24px;
 }
 
 .footer .footer-badges :is(picture, .icon) {
   display: block;
-  width: clamp(56px, 7vw, 74px);
-  height: 64px;
+  width: clamp(48px, 5vw, 68px);
+  height: clamp(48px, 5vw, 64px);
 }
 
 .footer .footer-socials a:any-link {
@@ -146,13 +161,12 @@
   width: 44px;
   height: 44px;
   place-items: center;
-  border: 1px solid rgb(255 255 255 / 28%);
-  border-radius: 50%;
 }
 
 .footer .footer-socials a:is(:hover, :focus-visible) {
-  border-color: var(--brand-cyan);
-  background: rgb(255 255 255 / 12%);
+  outline: 1px solid var(--brand-cyan);
+  outline-offset: -2px;
+  border-radius: 50%;
 }
 
 .footer .footer-socials .icon {
@@ -165,4 +179,10 @@
   width: 64px;
   height: 64px;
   margin-bottom: 12px;
+}
+
+@media (width >= 600px) {
+  .footer .footer-brand > .default-content-wrapper {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }
