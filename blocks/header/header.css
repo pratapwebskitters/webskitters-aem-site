@@ -22,10 +22,15 @@
 }
 
 .header .header-announcement {
+  display: grid;
+  box-sizing: border-box;
+  align-content: center;
+  min-height: var(--announcement-height);
   padding: 12px var(--page-gutter);
   background: var(--brand-blue);
   text-align: center;
   font-weight: 500;
+  line-height: 22px;
 }
 
 .header .header-announcement p {

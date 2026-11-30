@@ -86,21 +86,38 @@ main > .location-map-container {
 
 .location-map .location-map-pin {
   position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 2px solid white;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 0;
   border-radius: 50%;
   padding: 0;
-  background: var(--brand-cyan);
-  box-shadow: 0 0 10px rgb(0 186 255 / 70%);
+  background: transparent;
   transform: translate(-50%, -50%);
   cursor: pointer;
 }
 
-.location-map button[aria-pressed='true'] {
+.location-map .location-map-pin::before {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 10px rgb(0 186 255 / 70%);
+  content: '';
+}
+
+.location-map .location-map-list button[aria-pressed='true'] {
   border-color: var(--brand-cyan);
   background: white;
   color: var(--brand-navy);
+}
+
+.location-map .location-map-pin[aria-pressed='true']::before {
+  border-color: var(--brand-cyan);
+  background: white;
 }
 
 .location-map button:focus-visible {
@@ -126,6 +143,12 @@ main > .location-map-container {
 @media (width < 768px) {
   .location-map .location-map-pin {
     display: none;
+  }
+}
+
+@media (width >= 768px) {
+  .location-map .location-map-art {
+    min-height: 350px;
   }
 }
 

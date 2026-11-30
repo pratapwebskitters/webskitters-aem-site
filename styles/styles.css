@@ -49,7 +49,16 @@
   --content-width: 1280px;
   --page-gutter: 24px;
   --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
-  --nav-height: 84px;
+  --nav-height: 103px;
+  --announcement-height: 90px;
+}
+
+@media (width >= 480px) {
+  :root { --announcement-height: 68px; }
+}
+
+@media (width >= 680px) {
+  :root { --announcement-height: 46px; }
 }
 
 @media (width >= 1024px) {
@@ -62,7 +71,7 @@
     --heading-font-size-m: 28px;
     --heading-font-size-s: 22px;
     --heading-font-size-xs: 20px;
-    --nav-height: 97px;
+    --nav-height: 118px;
     --page-gutter: 32px;
   }
 }
@@ -82,7 +91,7 @@ body.appear {
 }
 
 header {
-  min-height: var(--nav-height);
+  min-height: calc(var(--nav-height) + var(--announcement-height));
 }
 
 header .header,
