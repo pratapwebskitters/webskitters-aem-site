@@ -1,4 +1,6 @@
 main > .benefit-cards-container {
+  --section-background-opacity: 0.46;
+
   margin-block: 0;
   background: radial-gradient(ellipse at 70% 110%, #cbdcf6, transparent 64%),
     var(--surface-light-gradient);

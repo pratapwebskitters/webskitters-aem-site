@@ -1,7 +1,10 @@
 main > .case-study-carousel-container {
   margin-block: 0;
-  background: radial-gradient(ellipse at 65% 100%, rgb(0 102 200 / 48%), transparent 55%),
-    var(--surface-dark-gradient);
+
+  --section-background-opacity: 0.27;
+  --section-background-position: center bottom;
+
+  background: var(--surface-midnight-gradient);
   color: white;
 }
 

@@ -1,4 +1,6 @@
 main > .stats-grid-container {
+  --section-background-opacity: 0.62;
+
   margin-block: 0;
   background: var(--surface-light-gradient);
 }

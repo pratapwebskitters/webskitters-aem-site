@@ -96,8 +96,8 @@ main > .feature-split-container {
 }
 
 main > .feature-split-container.founder-message {
-  background: radial-gradient(ellipse at 80% 30%, #003776, transparent 62%),
-    var(--surface-dark-gradient);
+  background: radial-gradient(ellipse at 75% 30%, rgb(0 101 182 / 34%), transparent 64%),
+    var(--surface-midnight-gradient);
   color: white;
 }
 

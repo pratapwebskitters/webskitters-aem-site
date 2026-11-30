@@ -3,6 +3,7 @@ import {
   loadFooter,
   decorateIcons,
   decorateSections,
+  createOptimizedPicture,
   decorateBlocks,
   decorateTemplateAndTheme,
   waitForFirstImage,
@@ -143,6 +144,56 @@ function decorateButtons(main) {
 }
 
 /**
+ * Moves authored images out of the content flow and behind their sections.
+ * Edge Delivery serializes the Background metadata picture as data-background.
+ */
+function decorateSectionBackgrounds(main) {
+  main.querySelectorAll(':scope > .section').forEach((section) => {
+    const rows = section.querySelectorAll(':scope > div > .section-metadata > div');
+    const row = [...rows].find((item) => item.firstElementChild?.textContent.trim().toLowerCase() === 'background');
+    let picture = row?.children[1]?.querySelector('picture');
+    const source = row?.children[1]?.querySelector('img')?.getAttribute('src') || section.dataset.background;
+
+    if (!picture?.querySelector('img')) {
+      if (!source) return;
+      let url;
+      try {
+        url = new URL(source, window.location.href);
+      } catch {
+        return;
+      }
+      if (!['https:', 'http:'].includes(url.protocol)) return;
+
+      if (/\/media_[\da-f]+\.(?:webp|png|jpe?g)$/i.test(url.pathname)) {
+        picture = createOptimizedPicture(url.href, '', false, [
+          { media: '(min-width: 769px)', width: '1600' },
+          { width: '768' },
+        ]);
+      } else {
+        picture = document.createElement('picture');
+        const image = document.createElement('img');
+        image.src = url.href;
+        picture.append(image);
+      }
+    }
+
+    const image = picture.querySelector('img');
+    image.alt = '';
+    image.loading = 'lazy';
+    image.decoding = 'async';
+    picture.setAttribute('aria-hidden', 'true');
+    picture.classList.add('section-background');
+    section.append(picture);
+    section.classList.add('has-section-background');
+    if (row) {
+      const metadata = row.parentElement;
+      row.remove();
+      if (!metadata.children.length) metadata.parentElement.remove();
+    }
+  });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
@@ -151,6 +202,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  decorateSectionBackgrounds(main);
   decorateBlocks(main);
   decorateButtons(main);
 }

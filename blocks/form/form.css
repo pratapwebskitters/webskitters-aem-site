@@ -1,6 +1,9 @@
 main > .form-container {
   margin-block: 0;
   padding-block: clamp(44px, 8vw, 112px);
+
+  --section-background-opacity: 0.45;
+
   background: radial-gradient(ellipse at 80% 84%, #c6e1fb, transparent 56%),
     var(--surface-light-gradient);
 }
@@ -19,7 +22,10 @@ main > .form-container {
 }
 
 .form > div > div:not(.form-panel) {
-  background: linear-gradient(160deg, #006dcc, var(--brand-navy) 86%);
+  background:
+    linear-gradient(160deg, rgb(7 28 61 / 81%), rgb(7 28 61 / 38%) 73%, rgb(7 28 61 / 62%)),
+    url('./contact-panel.webp') center / cover no-repeat,
+    var(--surface-panel-navy);
   color: white;
 }
 

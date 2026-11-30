@@ -1,6 +1,9 @@
 main > .location-map-container {
   margin-block: 0;
   padding-block: clamp(52px, 8vw, 105px);
+
+  --section-background-opacity: 0.48;
+
   background: var(--surface-light-gradient);
 }
 
@@ -22,7 +25,7 @@ main > .location-map-container {
 .location-map {
   padding: clamp(14px, 3vw, 32px);
   border-radius: 18px;
-  background: var(--surface-dark-gradient);
+  background: radial-gradient(ellipse at 58% 37%, rgb(0 132 216 / 26%), transparent 65%), var(--surface-panel-navy);
   color: white;
 }
 

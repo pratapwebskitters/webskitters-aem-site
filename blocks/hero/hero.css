@@ -36,6 +36,12 @@
   }
 }
 
+main > .hero-container:has(.hero.home) {
+  --section-background-opacity: 0.24;
+
+  background: radial-gradient(ellipse at 84% 88%, #002b5a, transparent 64%), var(--surface-hero-navy);
+}
+
 .hero.home {
   isolation: isolate;
   display: grid;
@@ -44,7 +50,6 @@
   box-sizing: border-box;
   padding: 72px var(--page-gutter);
   overflow: hidden;
-  background: var(--surface-dark-gradient);
   color: white;
 }
 
@@ -52,11 +57,12 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background-image:
-    linear-gradient(90deg, transparent 95%, rgb(74 139 215 / 12%) 95%),
-    linear-gradient(transparent 95%, rgb(74 139 215 / 12%) 95%);
-  background-size: 72px 72px;
-  mask-image: linear-gradient(90deg, transparent 22%, black 52%, transparent);
+  background:
+    url('../../icons/hero-home.svg') 81% center / auto 116% no-repeat,
+    linear-gradient(108deg, transparent 56%, rgb(0 117 240 / 16%) 67%, transparent 80%),
+    repeating-linear-gradient(90deg, rgb(74 139 215 / 10%) 0 1px, transparent 1px 72px),
+    repeating-linear-gradient(rgb(74 139 215 / 10%) 0 1px, transparent 1px 72px);
+  mask-image: linear-gradient(90deg, transparent 16%, black 53%, black);
   content: '';
 }
 
@@ -126,7 +132,6 @@
   position: absolute;
   z-index: -1;
   inset: 0 0 0 38%;
-  background: url('../../icons/hero-home.svg') center / cover no-repeat;
 }
 
 .hero.home .hero-art picture {
