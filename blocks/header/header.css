@@ -234,6 +234,10 @@
 }
 
 @media (width >= 1024px) {
+  body:has(main > .home-hero) .header {
+    background: linear-gradient(180deg, rgb(4 18 41 / 90%), transparent);
+  }
+
   .header .header-row {
     grid-template-columns: minmax(150px, 222px) minmax(0, 1fr) auto;
     column-gap: clamp(24px, 3vw, 42px);

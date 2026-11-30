@@ -1,7 +1,7 @@
 main > .accordion-container {
   margin-block: 0;
-  padding-block: clamp(48px, 7vw, 96px);
-  background: var(--surface-ice-texture);
+  padding-block: clamp(44px, 4.7vw, 76px);
+  background: linear-gradient(155deg, #f4f8fe, white 30%);
 }
 
 .accordion-container > .default-content-wrapper {
@@ -28,8 +28,7 @@ main > .accordion-container {
 .accordion details {
   min-width: 0;
   border-radius: 12px;
-  background: white;
-  box-shadow: 0 8px 22px rgb(30 69 120 / 8%);
+  background: #eceffa;
 }
 
 .accordion summary {

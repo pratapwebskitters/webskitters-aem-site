@@ -86,6 +86,7 @@ main > .stats-grid-container {
 @media (width >= 1024px) {
   .stats-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, 1.8fr);
+    padding-block: clamp(110px, 9vw, 148px);
   }
 
   .stats-grid .stats-grid-intro {
@@ -95,10 +96,10 @@ main > .stats-grid-container {
   }
 
   .stats-grid > div:nth-child(even):not(.stats-grid-intro) {
-    transform: translateY(14px);
+    transform: translateY(23px);
   }
 
   .stats-grid > div:nth-child(odd):not(.stats-grid-intro) {
-    transform: translateY(-14px);
+    transform: translateY(-23px);
   }
 }

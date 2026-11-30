@@ -29,7 +29,10 @@ main > .location-map-container {
 
   padding: var(--map-padding);
   border-radius: 18px;
-  background: radial-gradient(ellipse at 58% 37%, rgb(0 132 216 / 26%), transparent 65%), var(--surface-panel-navy);
+  background:
+    radial-gradient(ellipse at 18% 8%, rgb(0 92 220 / 64%), transparent 47%),
+    radial-gradient(ellipse at 70% 78%, rgb(0 132 216 / 28%), transparent 66%),
+    var(--surface-panel-navy);
   color: white;
 }
 

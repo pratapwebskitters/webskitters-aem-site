@@ -130,6 +130,10 @@ main > .feature-split-container.founder-message {
   color: white;
 }
 
+.feature-split.founder {
+  padding-block: clamp(54px, 6vw, 96px);
+}
+
 .feature-split.founder .feature-split-copy h2 em {
   color: var(--brand-cyan);
 }
@@ -161,6 +165,13 @@ main > .feature-split-container.founder-message {
 @media (width >= 1260px) {
   .feature-split.founder > div {
     grid-template-columns: 464px minmax(0, 1fr);
+    column-gap: 112px;
+  }
+
+  .feature-split.founder .feature-split-media img {
+    max-height: 555px;
+    object-fit: cover;
+    object-position: center 25%;
   }
 }
 

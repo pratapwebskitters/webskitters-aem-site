@@ -1,6 +1,7 @@
 .footer {
   background:
-    linear-gradient(165deg, #03132f 22%, rgb(1 16 42 / 87%) 60%, rgb(0 15 34 / 55%)),
+    radial-gradient(ellipse at 100% 90%, rgb(0 75 196 / 38%), transparent 58%),
+    linear-gradient(165deg, #03132f 19%, rgb(1 16 42 / 86%) 48%, rgb(0 15 34 / 46%)),
     url('./footer-texture.webp') center bottom / cover no-repeat,
     #000f22;
   color: white;
