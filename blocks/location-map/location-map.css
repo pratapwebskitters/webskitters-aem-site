@@ -1,0 +1,95 @@
+main > .location-map-container {
+  margin-block: 0;
+  padding-block: clamp(52px, 8vw, 105px);
+  background: var(--surface-light-gradient);
+}
+
+.location-map-container > .default-content-wrapper {
+  text-align: center;
+}
+
+.location-map-container > .default-content-wrapper p {
+  color: #ac4000;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.location-map-container h2 {
+  margin-block: 8px 24px;
+}
+
+.location-map {
+  padding: clamp(14px, 3vw, 32px);
+  border-radius: 18px;
+  background: var(--surface-dark-gradient);
+  color: white;
+}
+
+.location-map .location-map-art {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  background: url('../../icons/world-map.svg') center / 100% 100% no-repeat;
+}
+
+.location-map .location-map-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 16px;
+}
+
+.location-map .location-map-list button {
+  min-height: 40px;
+  border: 1px solid #9bdcfa;
+  border-radius: 24px;
+  padding-inline: 13px;
+  background: rgb(255 255 255 / 8%);
+  color: white;
+  cursor: pointer;
+}
+
+.location-map .location-map-pin {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border: 2px solid white;
+  border-radius: 50%;
+  padding: 0;
+  background: var(--brand-cyan);
+  box-shadow: 0 0 10px rgb(0 186 255 / 70%);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.location-map button[aria-pressed='true'] {
+  border-color: var(--brand-cyan);
+  background: white;
+  color: var(--brand-navy);
+}
+
+.location-map button:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+.location-map .location-map-card {
+  padding: 16px;
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.location-map .location-map-card :is(h3, h4, p) {
+  margin-block: 0 4px;
+}
+
+.location-map .location-map-card a:any-link {
+  color: #9fe8ff;
+}
+
+@media (width < 768px) {
+  .location-map .location-map-pin {
+    display: none;
+  }
+}

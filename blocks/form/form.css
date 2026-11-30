@@ -1,0 +1,95 @@
+main > .form-container {
+  margin-block: 0;
+  padding-block: clamp(44px, 8vw, 112px);
+  background: radial-gradient(ellipse at 80% 84%, #c6e1fb, transparent 56%),
+    var(--surface-light-gradient);
+}
+
+.form > div {
+  display: grid;
+  overflow: hidden;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 20px 45px rgb(8 49 105 / 13%);
+}
+
+.form > div > div {
+  min-width: 0;
+  padding: clamp(20px, 4vw, 52px);
+}
+
+.form > div > div:not(.form-panel) {
+  background: linear-gradient(160deg, #006dcc, var(--brand-navy) 86%);
+  color: white;
+}
+
+.form > div > div:not(.form-panel) a:any-link {
+  color: #bcefff;
+}
+
+.form h2 {
+  margin: 0 0 16px;
+  font-size: clamp(28px, 3.7vw, 48px);
+}
+
+.form ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr));
+  gap: 14px;
+  margin-block: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.form li {
+  border-top: 1px solid rgb(255 255 255 / 30%);
+  padding-top: 8px;
+}
+
+.form .form-panel {
+  min-height: 580px;
+}
+
+.form form,
+.form .form-field {
+  display: grid;
+  gap: 10px;
+}
+
+.form form {
+  gap: 14px;
+}
+
+.form .form-field {
+  font-size: var(--body-font-size-s);
+  font-weight: 600;
+}
+
+.form .form-field :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 9px 12px;
+  background: #f3f5f8;
+  color: var(--text-color);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form button {
+  justify-self: start;
+}
+
+.form .form-status {
+  font-size: var(--body-font-size-s);
+}
+
+@media (width >= 768px) {
+  .form > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,114 @@
+main > .accordion-container {
+  margin-block: 0;
+  padding-block: clamp(48px, 7vw, 96px);
+  background: white;
+}
+
+.accordion-container > .default-content-wrapper {
+  text-align: center;
+}
+
+.accordion-container > .default-content-wrapper p {
+  color: #ac4000;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.accordion-container h2 {
+  margin-block: 8px 24px;
+}
+
+.accordion {
+  display: grid;
+  align-items: start;
+  gap: 14px;
+}
+
+.accordion details {
+  min-width: 0;
+  border-radius: 12px;
+  background: #edf1f9;
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 16px;
+  list-style: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  display: grid;
+  flex: 0 0 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-cyan);
+  color: var(--brand-navy);
+  font-size: 20px;
+  content: '+' / '';
+}
+
+.accordion details[open] summary::after {
+  content: '−' / '';
+}
+
+.accordion .accordion-answer {
+  padding: 0 16px 16px;
+}
+
+.accordion .accordion-answer p {
+  margin: 0 0 8px;
+}
+
+@media (width >= 768px) {
+  .accordion {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .accordion details[open] .accordion-answer {
+    animation: accordion-reveal 200ms ease-out;
+  }
+}
+
+@keyframes accordion-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports selector(details::details-content) {
+  @media (prefers-reduced-motion: no-preference) {
+    .accordion details {
+      interpolate-size: allow-keywords;
+    }
+
+    .accordion details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition: block-size 220ms ease, content-visibility 220ms allow-discrete;
+    }
+
+    .accordion details[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

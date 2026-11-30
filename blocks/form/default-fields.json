@@ -1,0 +1,63 @@
+{
+  ":type": "sheet",
+  ":sheetname": "contact-form",
+  "total": 7,
+  "data": [
+    {
+      "Name": "name",
+      "Type": "text",
+      "Label": "Full name",
+      "Required": "true",
+      "Options": "",
+      "Value": ""
+    },
+    {
+      "Name": "email",
+      "Type": "email",
+      "Label": "Email",
+      "Required": "true",
+      "Options": "",
+      "Value": ""
+    },
+    {
+      "Name": "phone",
+      "Type": "tel",
+      "Label": "Phone",
+      "Required": "false",
+      "Options": "",
+      "Value": ""
+    },
+    {
+      "Name": "service",
+      "Type": "select",
+      "Label": "Service",
+      "Required": "true",
+      "Options": "Web Development|UI/UX Design|Mobile App Development|AI Services|Other",
+      "Value": ""
+    },
+    {
+      "Name": "message",
+      "Type": "textarea",
+      "Label": "Message",
+      "Required": "true",
+      "Options": "",
+      "Value": ""
+    },
+    {
+      "Name": "access_key",
+      "Type": "hidden",
+      "Label": "",
+      "Required": "false",
+      "Options": "",
+      "Value": ""
+    },
+    {
+      "Name": "crm_webhook",
+      "Type": "config",
+      "Label": "",
+      "Required": "false",
+      "Options": "",
+      "Value": ""
+    }
+  ]
+}
