@@ -66,10 +66,43 @@ main > .testimonials-container {
 }
 
 .testimonials .testimonials-card img {
-  max-width: 130px;
+  display: block;
+  width: 100%;
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
+}
+
+.testimonials .testimonials-card-with-avatar {
+  padding-inline-end: calc(28px + clamp(62px, 10vw, 130px) + 16px);
+}
+
+.testimonials .testimonials-avatar {
+  position: absolute;
+  inset: auto 16px 16px auto;
+  display: grid;
+  width: clamp(62px, 10vw, 130px);
+  min-width: 0;
+  font-size: var(--heading-font-size-xs);
+  text-align: center;
+}
+
+.testimonials .testimonials-avatar[aria-hidden='true'] {
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-dark-gradient);
+  color: white;
+  aspect-ratio: 1;
+}
+
+.testimonials .testimonials-avatar figure {
+  margin: 0;
+}
+
+.testimonials .testimonials-avatar :is(figcaption, span) {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 1.1;
 }
 
 .testimonials .testimonials-controls {
@@ -109,20 +142,15 @@ main > .testimonials-container {
     grid-auto-columns: min(60%, 543px);
     margin-top: 18px;
   }
+}
 
-  .testimonials .testimonials-card:has(picture) {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+main > .testimonials-container > .testimonials-wrapper {
+  overflow-x: clip;
 }
 
 @media (width >= 1024px) {
-  main > .testimonials-container {
-    container-type: inline-size;
-  }
-
   .testimonials .testimonials-track {
     grid-auto-columns: min(60%, 543px);
     gap: 28px;
-    margin-inline-end: calc(-1 * max(var(--page-gutter), (100cqi - var(--content-width)) / 2));
   }
 }

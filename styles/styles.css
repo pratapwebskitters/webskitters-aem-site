@@ -37,11 +37,9 @@
   --heading-font-size-m: 24px;
   --heading-font-size-s: 20px;
   --heading-font-size-xs: 18px;
-  --container-width: 1200px;
-  --container-wide-width: 1320px;
-  --desktop-gutter: 30px;
-  --page-gutter: clamp(16px, 4vw, var(--desktop-gutter));
-  --content-width: calc(var(--container-width) - 2 * var(--desktop-gutter));
+  --content-width: 1280px;
+  --page-gutter: 24px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
   --nav-height: 84px;
 }
 
@@ -56,6 +54,7 @@
     --heading-font-size-s: 22px;
     --heading-font-size-xs: 20px;
     --nav-height: 97px;
+    --page-gutter: 32px;
   }
 }
 
@@ -288,6 +287,11 @@ main img {
 }
 
 /* sections */
+main,
+main > .section {
+  overflow-x: clip;
+}
+
 main > .section {
   margin: 40px 0;
 }
@@ -309,8 +313,4 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
-}
-
-main > .section.wide > div {
-  max-width: var(--container-wide-width);
 }

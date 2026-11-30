@@ -14,6 +14,25 @@ main > .feature-split-container {
   gap: 24px 70px;
 }
 
+.home-ai .feature-split {
+  position: relative;
+  isolation: isolate;
+}
+
+.home-ai .feature-split::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  color: rgb(6 83 155 / 7%);
+  font-family: var(--heading-font-family);
+  font-size: clamp(22px, 10vw, 150px);
+  font-weight: 800;
+  line-height: 1;
+  text-align: center;
+  content: 'WEBSKITTERS' / '';
+  pointer-events: none;
+}
+
 .home-ai .feature-split > div {
   column-gap: 50px;
 }
@@ -92,7 +111,7 @@ main > .feature-split-container.founder-message {
 
 .feature-split.founder .feature-split-media {
   width: min(100%, 472px);
-  margin-inline: auto;
+  margin-inline-end: auto;
 }
 
 .feature-split.founder .feature-split-copy .icon-founder-signature {
@@ -114,9 +133,31 @@ main > .feature-split-container.founder-message {
   .feature-split.founder > div {
     grid-template-columns: 464px minmax(0, 1fr);
   }
+}
 
-  .feature-split.founder .feature-split-media {
-    width: min(472px, calc(100% + var(--desktop-gutter)));
-    margin-inline-start: calc(-1 * var(--desktop-gutter));
-  }
+.home-ai .feature-split .feature-split-media {
+  margin: 0 min(10%, 56px) 28px 0;
+}
+
+.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+  inset: auto max(-56px, -11%) -22px auto;
+  max-width: calc(100% - 12px);
+  padding: 14px 18px;
+  background: var(--surface-dark-gradient);
+  color: white;
+}
+
+.home-ai .feature-split-media strong {
+  color: var(--brand-cyan);
+  font-size: var(--body-font-size-m);
+}
+
+.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon))::before {
+  display: block;
+  width: min(100%, 208px);
+  margin-block-end: 8px;
+  border-radius: 6px;
+  background: url('./ai-projects.webp') center / cover no-repeat;
+  aspect-ratio: 2 / 1;
+  content: '';
 }

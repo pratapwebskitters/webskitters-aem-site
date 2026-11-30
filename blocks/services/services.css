@@ -27,7 +27,7 @@ main > .services-container {
 
 .services .services-item {
   position: relative;
-  padding: 16px 20px 16px 60px;
+  padding: 16px 72px 16px 60px;
   border-inline-start: 2px solid rgb(0 186 255 / 25%);
   counter-increment: services;
 }
@@ -75,13 +75,21 @@ main > .services-container {
 }
 
 .services .services-item button::after {
-  display: inline-block;
-  width: 22px;
-  height: 22px;
-  margin-inline-start: 10px;
-  background: url('../../icons/service-cta.svg') center / contain no-repeat;
-  vertical-align: middle;
-  content: '';
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 14px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  color: var(--brand-navy);
+  font-size: 24px;
+  line-height: 1;
+  transform: translateY(-50%);
+  content: '→' / '';
+
 }
 
 .services .services-stage {

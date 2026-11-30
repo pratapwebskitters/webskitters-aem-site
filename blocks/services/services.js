@@ -6,16 +6,19 @@ export default function decorate(block) {
   const items = rows.filter((row) => row.querySelector('h3'));
   const stage = document.createElement('div');
   stage.className = 'services-stage';
+  const workspace = items.map((row) => row.querySelector('picture')).find(Boolean);
   const controls = items.flatMap((row) => {
-    const media = row.querySelector('picture, .icon');
+    const authoredMedia = row.querySelector('picture, .icon');
+    const media = row.querySelector('picture') || workspace || authoredMedia;
     row.classList.add('services-item');
     if (!media) return [];
+    if (authoredMedia && authoredMedia !== media) authoredMedia.remove();
     const heading = row.querySelector('h3');
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = heading.textContent;
     heading.replaceChildren(button);
-    stage.append(media);
+    if (!stage.contains(media)) stage.append(media);
     return [{ button, media }];
   });
   if (!controls.length) return;
@@ -26,7 +29,7 @@ export default function decorate(block) {
     controls.forEach((control) => {
       const selected = control === active;
       control.button.setAttribute('aria-pressed', String(selected));
-      control.media.hidden = !selected;
+      control.media.hidden = control.media !== active.media;
     });
   }
 
