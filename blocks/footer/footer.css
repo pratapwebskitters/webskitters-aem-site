@@ -1,20 +1,85 @@
-footer {
-  background-color: var(--light-color);
-  font-size: var(--body-font-size-xs);
+.footer {
+  background: var(--surface-dark-gradient);
+  color: white;
+  font-size: var(--body-font-size-s);
 }
 
-footer .footer > div {
-  margin: auto;
-  max-width: 1200px;
-  padding: 40px 24px 24px;
+.footer .section {
+  padding: 28px var(--page-gutter);
+  border-bottom: 1px solid rgb(255 255 255 / 18%);
 }
 
-footer .footer p {
-  margin: 0;
+.footer .section:last-child {
+  border-bottom: 0;
 }
 
-@media (width >= 900px) {
-  footer .footer > div {
-    padding: 40px 32px 24px;
-  }
+.footer .section > div {
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.footer .footer-grid > .default-content-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 24px;
+}
+
+.footer .footer-links > .default-content-wrapper {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+}
+
+.footer h2,
+.footer h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.footer p,
+.footer ul {
+  margin: 6px 0;
+}
+
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer li + li {
+  margin-top: 8px;
+}
+
+.footer a:any-link {
+  color: inherit;
+}
+
+.footer a:hover,
+.footer a:focus-visible {
+  color: var(--brand-cyan);
+}
+
+.footer .footer-brand img {
+  display: block;
+  max-width: min(222px, 100%);
+  height: auto;
+}
+
+.footer .footer-brand > .default-content-wrapper,
+.footer .footer-legal > .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.footer .footer-brand a[href="/"]:not(:has(img)) {
+  display: inline-block;
+  width: 222px;
+  max-width: 100%;
+  height: 63px;
+  background:
+    url('../../icons/webskitters/logo.svg') left top / 100% auto no-repeat,
+    url('../../icons/webskitters/logo-caption.svg') left bottom / 98% auto no-repeat;
+  font-size: 0;
+  vertical-align: middle;
 }

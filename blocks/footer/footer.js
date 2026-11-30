@@ -1,20 +1,30 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
-/**
- * loads and decorates the footer
- * @param {Element} block The footer block element
- */
 export default async function decorate(block) {
-  // load footer as fragment
-  const footerMeta = getMetadata('footer');
-  const footerPath = footerMeta ? new URL(footerMeta, window.location).pathname : '/footer';
-  const fragment = await loadFragment(footerPath);
+  const path = new URL(getMetadata('footer') || '/footer', window.location).pathname;
+  const fragment = await loadFragment(path);
+  if (!fragment) return;
 
-  // decorate footer DOM
-  block.textContent = '';
   const footer = document.createElement('div');
-  while (fragment.firstElementChild) footer.append(fragment.firstElementChild);
-
-  block.append(footer);
+  [...fragment.children].forEach((section) => {
+    if (section.matches('.offices, .cities, .footer-links')) {
+      section.classList.add('footer-grid');
+      const content = section.querySelector('.default-content-wrapper');
+      let column;
+      [...(content?.children || [])].forEach((element) => {
+        if (!column || element.matches('h2, h3, ul')) {
+          column = document.createElement('div');
+          content.append(column);
+        }
+        column.append(element);
+      });
+    }
+    footer.append(section);
+  });
+  footer.querySelectorAll('a.button').forEach((link) => {
+    link.classList.remove('button', 'primary', 'secondary', 'accent');
+    link.closest('.button-wrapper')?.classList.remove('button-wrapper');
+  });
+  block.replaceChildren(footer);
 }
