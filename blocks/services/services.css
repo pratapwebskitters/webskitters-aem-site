@@ -166,10 +166,6 @@ main > .services-container {
     contain: size;
   }
 
-  .services .services-item {
-    min-block-size: 140px;
-  }
-
   .services .services-stage {
     grid-column: 2;
     min-block-size: 460px;

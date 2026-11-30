@@ -1,6 +1,6 @@
 main > .testimonials-container {
   margin-block: 0;
-  background: linear-gradient(120deg, #e9faff, #f7fcff 38%, #e9f1fb);
+  background: var(--surface-ice-texture);
 }
 
 .testimonials {
@@ -42,8 +42,6 @@ main > .testimonials-container {
 }
 
 .testimonials .testimonials-card {
-  --testimonial-avatar-width: clamp(62px, 12vw, 180px);
-
   position: relative;
   display: grid;
   gap: 14px;
@@ -57,9 +55,9 @@ main > .testimonials-container {
 
 .testimonials .testimonials-card::before {
   position: absolute;
-  inset: 12px auto auto 24px;
-  width: 52px;
-  height: 33px;
+  inset: 8px auto auto 24px;
+  width: 43px;
+  height: 30px;
   background: url('../../icons/testimonial-quote.svg') center / contain no-repeat;
   content: '';
 }
@@ -83,7 +81,7 @@ main > .testimonials-container {
 }
 
 .testimonials .testimonials-card-with-avatar {
-  padding-inline-end: calc(28px + var(--testimonial-avatar-width) + 16px);
+  padding-inline-end: calc(28px + clamp(62px, 10vw, 130px) + 16px);
   background: radial-gradient(circle at 100% 100%, #dfedfc 0 100px, transparent 101px),
     radial-gradient(circle at 100% 82%, #eff5fe 0 124px, transparent 125px), white;
 }
@@ -92,7 +90,7 @@ main > .testimonials-container {
   position: absolute;
   inset: auto 16px 16px auto;
   display: grid;
-  width: var(--testimonial-avatar-width);
+  width: clamp(62px, 10vw, 130px);
   min-width: 0;
   font-size: var(--heading-font-size-xs);
   text-align: center;
@@ -166,6 +164,6 @@ main > .testimonials-container > .testimonials-wrapper {
   }
 
   .testimonials .testimonials-card {
-    min-height: 380px;
+    min-height: 310px;
   }
 }

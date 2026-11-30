@@ -1,14 +1,14 @@
 main > .benefit-cards-container {
-  --section-background-opacity: 0.7;
+  --section-background-opacity: 0.28;
 
   margin-block: 0;
-  background: #eef4fc;
+  background: var(--surface-ice-texture);
 }
 
 .benefit-cards {
   display: grid;
   gap: clamp(12px, 2vw, 24px);
-  padding-block: clamp(42px, 5.5vw, 74px);
+  padding-block: clamp(50px, 7vw, 90px);
   text-align: center;
 }
 

@@ -29,7 +29,7 @@ export default function decorate(block) {
     button.textContent = heading.textContent;
     heading.replaceChildren(button);
     if (!stage.contains(media)) stage.append(media);
-    return [{ button, media, hasPhoto: authoredMedia?.matches('picture') }];
+    return [{ button, media }];
   });
   if (!controls.length) return;
   block.append(stage);
@@ -45,5 +45,5 @@ export default function decorate(block) {
   controls.forEach((control) => {
     control.button.addEventListener('click', () => select(control));
   });
-  select(controls.find((control) => control.hasPhoto) || controls[0]);
+  select(controls[0]);
 }
