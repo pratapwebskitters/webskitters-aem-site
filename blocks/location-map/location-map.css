@@ -2,9 +2,9 @@ main > .location-map-container {
   margin-block: 0;
   padding-block: clamp(52px, 8vw, 105px);
 
-  --section-background-opacity: 0.48;
+  --section-background-opacity: 0.28;
 
-  background: var(--surface-light-gradient);
+  background: var(--surface-ice-texture);
 }
 
 .location-map-container > .default-content-wrapper {

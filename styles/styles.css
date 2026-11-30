@@ -21,6 +21,11 @@
   --surface-services-navy: #061836;
   --surface-panel-navy: #071c3d;
   --surface-midnight-gradient: radial-gradient(ellipse at 72% 108%, #003e77, transparent 68%), linear-gradient(180deg, #030d20, #002b5a);
+  --surface-ice: #f1f5fb;
+  --surface-ice-blue: #eef4fc;
+  --surface-ice-texture: url('/icons/section-ice-texture.svg') center / cover no-repeat,
+    radial-gradient(ellipse at 84% 8%, #deebfb, transparent 64%),
+    linear-gradient(150deg, var(--surface-ice), var(--surface-ice-blue));
   --surface-light-gradient: radial-gradient(ellipse at 75% 95%, #dce7f9, transparent 70%), linear-gradient(135deg, #f9fcff, #e5edf9);
   --background-color: white;
   --light-color: #edf2fa;
@@ -302,6 +307,7 @@ main > .section {
 
 main > .section > div {
   box-sizing: border-box;
+  width: 100%;
   max-width: var(--container-width);
   margin: auto;
   padding-inline: var(--page-gutter);

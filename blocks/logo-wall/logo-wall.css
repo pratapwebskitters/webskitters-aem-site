@@ -39,7 +39,7 @@ main > .logo-wall-container {
 
 main > .technology-capabilities.logo-wall-container {
   padding-block: clamp(48px, 7vw, 90px);
-  background: #eaeff8;
+  background: var(--surface-ice-texture);
 }
 
 .technology-capabilities.logo-wall-container > .default-content-wrapper {

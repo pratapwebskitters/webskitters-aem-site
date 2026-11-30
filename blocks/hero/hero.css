@@ -129,17 +129,25 @@ main > .hero-container:has(.hero.home) {
 }
 
 .hero.home .hero-art {
-  position: absolute;
-  z-index: -1;
-  inset: 0 0 0 38%;
+  width: min(100%, var(--content-width));
+  min-width: 0;
+  margin-inline: auto;
 }
 
 .hero.home .hero-art picture {
-  z-index: auto;
+  position: static;
+  display: block;
 }
 
-.hero.home .hero-art .icon {
-  display: none;
+.hero.home .hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgb(117 196 249 / 28%);
+  border-radius: 16px;
+  box-sizing: border-box;
+  box-shadow: 0 24px 64px rgb(0 5 15 / 40%);
+  object-fit: contain;
 }
 
 .hero.home a.button {
@@ -156,13 +164,23 @@ main > .hero-container:has(.hero.home) {
   content: '';
 }
 
-@media (width < 768px) {
+@media (width < 900px) {
   .hero.home {
+    gap: 28px;
     padding-block: 64px;
+  }
+}
+
+@media (width >= 900px) {
+  .hero.home > div:not(.hero-art) > div {
+    width: min(48%, 581px);
   }
 
   .hero.home .hero-art {
-    inset-inline-start: 16%;
-    opacity: 0.38;
+    position: absolute;
+    inset-block-start: 50%;
+    inset-inline: calc(50% + 24px) max(var(--page-gutter), (100% - var(--content-width)) / 2);
+    width: auto;
+    transform: translateY(-50%);
   }
 }

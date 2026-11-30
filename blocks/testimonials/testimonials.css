@@ -1,6 +1,6 @@
 main > .testimonials-container {
   margin-block: 0;
-  background: linear-gradient(115deg, #ecfbff, white 49%, #eff4fc);
+  background: var(--surface-ice-texture);
 }
 
 .testimonials {

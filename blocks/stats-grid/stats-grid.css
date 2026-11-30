@@ -1,8 +1,8 @@
 main > .stats-grid-container {
-  --section-background-opacity: 0.62;
+  --section-background-opacity: 0.32;
 
   margin-block: 0;
-  background: var(--surface-light-gradient);
+  background: var(--surface-ice-texture);
 }
 
 .stats-grid {
