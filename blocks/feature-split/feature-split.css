@@ -1,0 +1,73 @@
+main > .feature-split-container {
+  margin-block: 0;
+  background: radial-gradient(ellipse at 10% 65%, #e9f2ff, transparent 45%),
+    radial-gradient(ellipse at 100% 0%, #e2faff, transparent 54%), white;
+}
+
+.feature-split {
+  padding-block: clamp(56px, 8vw, 124px);
+}
+
+.feature-split > div {
+  display: grid;
+  align-items: center;
+  gap: 24px 70px;
+}
+
+.feature-split .feature-split-copy h2 {
+  margin: 8px 0 16px;
+}
+
+.feature-split .feature-split-copy h2 em {
+  color: var(--link-color);
+  font-style: normal;
+}
+
+.feature-split .feature-split-copy p:first-child {
+  color: #b54100;
+  font-weight: 600;
+  font-size: var(--body-font-size-xs);
+  text-transform: uppercase;
+}
+
+.feature-split .feature-split-copy li::marker {
+  color: var(--brand-orange);
+}
+
+.feature-split .feature-split-media {
+  position: relative;
+}
+
+.feature-split .feature-split-media :is(picture, .icon) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.feature-split .feature-split-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+  position: absolute;
+  inset: auto 0 0 auto;
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 10px 24px rgb(3 19 47 / 20%);
+  font-size: var(--body-font-size-s);
+}
+
+@media (width >= 768px) {
+  .feature-split > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .feature-split .feature-split-media {
+    order: -1;
+  }
+}
