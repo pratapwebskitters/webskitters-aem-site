@@ -36,3 +36,56 @@ main > .logo-wall-container {
     gap: 14px;
   }
 }
+
+main > .technology-capabilities.logo-wall-container {
+  padding-block: clamp(48px, 7vw, 90px);
+  background: #eaeff8;
+}
+
+.technology-capabilities.logo-wall-container > .default-content-wrapper {
+  text-align: center;
+}
+
+.technology-capabilities.logo-wall-container > .default-content-wrapper p {
+  margin: 0;
+  color: #b54100;
+  font-size: var(--body-font-size-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.technology-capabilities.logo-wall-container > .default-content-wrapper h2 {
+  margin: 8px 0 18px;
+}
+
+.logo-wall.technology {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 10px;
+  align-items: start;
+  padding-block: 18px 0;
+  font-size: var(--body-font-size-xs);
+  overflow-wrap: anywhere;
+}
+
+.logo-wall.technology :is(.icon, picture) {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 8px;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: white;
+}
+
+@media (width >= 540px) {
+  .logo-wall.technology {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1024px) {
+  .logo-wall.technology {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
