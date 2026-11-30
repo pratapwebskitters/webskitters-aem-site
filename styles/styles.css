@@ -39,7 +39,9 @@
   --heading-font-size-xs: 18px;
   --container-width: 1200px;
   --container-wide-width: 1320px;
-  --page-gutter: clamp(16px, 4vw, 30px);
+  --desktop-gutter: 30px;
+  --page-gutter: clamp(16px, 4vw, var(--desktop-gutter));
+  --content-width: calc(var(--container-width) - 2 * var(--desktop-gutter));
   --nav-height: 84px;
 }
 
@@ -294,17 +296,11 @@ main > .section > div {
   box-sizing: border-box;
   max-width: var(--container-width);
   margin: auto;
-  padding: 0 24px;
+  padding-inline: var(--page-gutter);
 }
 
 main > .section:first-of-type {
   margin-top: 0;
-}
-
-@media (width >= 900px) {
-  main > .section > div {
-    padding: 0 32px;
-  }
 }
 
 /* section metadata */

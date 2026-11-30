@@ -33,7 +33,7 @@ main > .case-study-carousel-container {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(88%, 502px);
-  gap: 18px;
+  gap: 20px;
   min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -125,8 +125,12 @@ main > .case-study-carousel-container {
 }
 
 @media (width >= 900px) {
+  main > .case-study-carousel-container {
+    container-type: inline-size;
+  }
+
   .case-study-carousel {
-    grid-template-columns: minmax(240px, 0.85fr) minmax(0, 2fr);
+    grid-template-columns: clamp(220px, 30%, 338px) minmax(0, 1fr);
   }
 
   .case-study-carousel .case-study-carousel-intro {
@@ -139,6 +143,7 @@ main > .case-study-carousel-container {
   }
 
   .case-study-carousel .case-study-carousel-track {
-    grid-auto-columns: min(67%, 502px);
+    grid-auto-columns: min(80%, 502px);
+    margin-inline-end: calc(-1 * max(var(--page-gutter), (100cqi - var(--content-width)) / 2));
   }
 }

@@ -28,8 +28,11 @@ main > .location-map-container {
 
 .location-map .location-map-art {
   position: relative;
-  aspect-ratio: 2 / 1;
-  background: url('../../icons/world-map.svg') center / 100% 100% no-repeat;
+  aspect-ratio: 778 / 362;
+  background:
+    url('../../icons/world-map-3.svg') center / 100% 100% no-repeat,
+    url('../../icons/world-map-2.svg') center / 100% 100% no-repeat,
+    url('../../icons/world-map.svg') center / 100% 100% no-repeat;
 }
 
 .location-map .location-map-list {
@@ -51,8 +54,8 @@ main > .location-map-container {
 
 .location-map .location-map-pin {
   position: absolute;
-  width: 26px;
-  height: 26px;
+  width: 16px;
+  height: 16px;
   border: 2px solid white;
   border-radius: 50%;
   padding: 0;

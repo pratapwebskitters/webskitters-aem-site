@@ -37,6 +37,15 @@
   text-decoration: underline;
 }
 
+.header .header-announcement a::before {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-end: 8px;
+  background: url('../../icons/webskitters/announcement-star.svg') center / contain no-repeat;
+  content: '';
+}
+
 .header .header-row {
   position: relative;
   box-sizing: border-box;
@@ -128,6 +137,14 @@
   font-weight: 600;
 }
 
+.header .header-tools a.button::after {
+  flex: 0 0 12px;
+  height: 12px;
+  margin-inline-start: 10px;
+  background: url('../../icons/webskitters/header-cta-arrow.svg') center / contain no-repeat;
+  content: '';
+}
+
 .header .header-mega {
   display: grid;
   gap: 12px 42px;
@@ -192,6 +209,11 @@
 @media (width >= 1024px) {
   .header .header-row {
     grid-template-columns: minmax(150px, 222px) minmax(0, 1fr) auto;
+    column-gap: clamp(24px, 3vw, 42px);
+  }
+
+  .header .header-tools a.button {
+    min-width: 173px;
   }
 
   .header .header-toggle {
@@ -250,9 +272,7 @@
   width: 222px;
   max-width: 100%;
   height: 63px;
-  background:
-    url('../../icons/webskitters/logo.svg') left top / 100% auto no-repeat,
-    url('../../icons/webskitters/logo-caption.svg') left bottom / 98% auto no-repeat;
+  background: url('../../icons/webskitters/logo.svg') left center / contain no-repeat;
   font-size: 0;
   vertical-align: middle;
 }

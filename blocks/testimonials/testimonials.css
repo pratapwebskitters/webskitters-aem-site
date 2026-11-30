@@ -55,11 +55,10 @@ main > .testimonials-container {
 .testimonials .testimonials-card::before {
   position: absolute;
   inset: 8px auto auto 24px;
-  color: var(--link-color);
-  font-family: var(--heading-font-family);
-  font-size: 60px;
-  line-height: 1;
-  content: '“' / '';
+  width: 43px;
+  height: 30px;
+  background: url('../../icons/testimonial-quote.svg') center / contain no-repeat;
+  content: '';
 }
 
 .testimonials .testimonials-card blockquote {
@@ -113,5 +112,17 @@ main > .testimonials-container {
 
   .testimonials .testimonials-card:has(picture) {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+@media (width >= 1024px) {
+  main > .testimonials-container {
+    container-type: inline-size;
+  }
+
+  .testimonials .testimonials-track {
+    grid-auto-columns: min(60%, 543px);
+    gap: 28px;
+    margin-inline-end: calc(-1 * max(var(--page-gutter), (100cqi - var(--content-width)) / 2));
   }
 }

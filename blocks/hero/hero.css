@@ -61,12 +61,12 @@
 }
 
 .hero.home > div:not(.hero-art) {
-  width: min(100%, calc(var(--container-width) - 2 * var(--page-gutter)));
+  width: min(100%, var(--content-width));
   margin-inline: auto;
 }
 
 .hero.home > div:not(.hero-art) > div {
-  max-width: 600px;
+  max-width: 581px;
 }
 
 .hero.home h1 {
@@ -97,6 +97,31 @@
   font-size: var(--body-font-size-xs);
 }
 
+.hero.home li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.hero.home li::before {
+  width: 28px;
+  height: 28px;
+  background: var(--rating-icon) center / contain no-repeat;
+  content: '';
+}
+
+.hero.home li:nth-child(1) {
+  --rating-icon: url('../../icons/hero-rating-google.svg');
+}
+
+.hero.home li:nth-child(2) {
+  --rating-icon: url('../../icons/hero-rating-clutch.svg');
+}
+
+.hero.home li:nth-child(3) {
+  --rating-icon: url('../../icons/hero-rating-goodfirms.svg');
+}
+
 .hero.home .hero-art {
   position: absolute;
   z-index: -1;
@@ -118,8 +143,12 @@
 }
 
 .hero.home a.button::after {
+  flex: 0 0 12px;
+  height: 12px;
   margin-inline-start: 10px;
-  content: '↗' / '';
+  background: currentcolor;
+  mask: url('../../icons/webskitters/hero-cta-arrow.svg') center / contain no-repeat;
+  content: '';
 }
 
 @media (width < 768px) {

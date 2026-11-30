@@ -14,7 +14,7 @@
 }
 
 .footer .section > div {
-  max-width: var(--container-width);
+  max-width: var(--content-width);
   margin-inline: auto;
 }
 
@@ -77,9 +77,31 @@
   width: 222px;
   max-width: 100%;
   height: 63px;
-  background:
-    url('../../icons/webskitters/logo.svg') left top / 100% auto no-repeat,
-    url('../../icons/webskitters/logo-caption.svg') left bottom / 98% auto no-repeat;
+  background: url('../../icons/webskitters/footer-brand-logo.svg') left center / contain no-repeat;
   font-size: 0;
   vertical-align: middle;
+}
+
+.footer .offices p:first-of-type::before,
+.footer .offices a[href^="tel:"]::before,
+.footer .offices a[href^="mailto:"]::before {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin-inline-end: 6px;
+  background: var(--office-icon) center / contain no-repeat;
+  vertical-align: middle;
+  content: '';
+}
+
+.footer .offices p:first-of-type {
+  --office-icon: url('../../icons/webskitters/office-address.svg');
+}
+
+.footer .offices a[href^="tel:"] {
+  --office-icon: url('../../icons/webskitters/office-phone.svg');
+}
+
+.footer .offices a[href^="mailto:"] {
+  --office-icon: url('../../icons/webskitters/office-email.svg');
 }

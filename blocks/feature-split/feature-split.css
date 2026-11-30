@@ -14,6 +14,10 @@ main > .feature-split-container {
   gap: 24px 70px;
 }
 
+.home-ai .feature-split > div {
+  column-gap: 50px;
+}
+
 .feature-split .feature-split-copy h2 {
   margin: 8px 0 16px;
 }
@@ -96,8 +100,23 @@ main > .feature-split-container.founder-message {
   height: 40px;
 }
 
+.feature-split.founder .feature-split-copy .icon-founder-signature img {
+  filter: brightness(0) invert(1);
+}
+
 @media (width >= 768px) {
   .feature-split.founder > div {
     grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+@media (width >= 1260px) {
+  .feature-split.founder > div {
+    grid-template-columns: 464px minmax(0, 1fr);
+  }
+
+  .feature-split.founder .feature-split-media {
+    width: min(472px, calc(100% + var(--desktop-gutter)));
+    margin-inline-start: calc(-1 * var(--desktop-gutter));
   }
 }

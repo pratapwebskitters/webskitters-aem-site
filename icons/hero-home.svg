@@ -1,13 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 827" preserveAspectRatio="xMidYMid slice">
-  <defs>
-    <linearGradient id="bar" x2="0" y2="1" gradientUnits="objectBoundingBox">
-      <stop stop-color="#03132f"/>
-      <stop offset=".55" stop-color="#0050bb"/>
-      <stop offset="1" stop-color="#0069ff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="550 56 570 827" width="570" height="827"><defs><linearGradient id="v" x1="961.5" x2="763.5" y1="-87.5" y2="785.5" gradientUnits="userSpaceOnUse">
+      <stop offset=".184" stop-color="#01266B" stop-opacity="0" />
+      <stop offset=".649" stop-color="#0052CE" />
     </linearGradient>
-  </defs>
-  <g transform="translate(140 -30) skewX(-15)">
-    <rect width="90" height="760" rx="17" fill="url(#bar)"/>
-    <rect x="-45" y="490" width="75" height="420" rx="15" fill="url(#bar)" opacity=".66"/>
-  </g>
-</svg>
+    <filter id="u" width="392" height="1140.5" x="724" y="-319" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feColorMatrix in="SourceAlpha" result="hardAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" />
+      <feOffset dx="20" dy="24" />
+      <feGaussianBlur stdDeviation="22" />
+      <feComposite in2="hardAlpha" operator="out" />
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0.00220514 0 0 0 0 0.00525342 0 0 0 0.21 0" />
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow_345_10" />
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow_345_10" result="shape" />
+    </filter>
+    <linearGradient id="t" x1="665.5" x2="467.5" y1="533" y2="1406" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#002B6D" stop-opacity=".1" />
+      <stop offset=".382" stop-color="#0052CE" />
+    </linearGradient>
+    <linearGradient id="s" x1="742.5" x2="544.5" y1="537" y2="1410" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#002B6D" stop-opacity=".1" />
+      <stop offset=".382" stop-color="#0052CE" />
+    </linearGradient>
+    </defs><path fill="url(#s)" d="m715 551-78 357h53.748c14.146 0 26.37-9.882 29.334-23.714L791.5 551z" />
+      <path fill="url(#t)" d="m638 547-78 357h53.748c14.146 0 26.37-9.882 29.334-23.714L714.5 547z" opacity=".2" />
+      <g filter="url(#u)">
+        <path fill="url(#v)" d="M975.5-299 748 753.5h53.758c14.141 0 26.363-9.876 29.331-23.702L1052-299z" shape-rendering="crispEdges" />
+      </g>
+    </svg>
