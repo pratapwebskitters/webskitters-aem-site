@@ -31,6 +31,23 @@ main > .services-container {
   font-style: normal;
 }
 
+.services .services-list {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-inline-size: 0;
+  max-block-size: 460px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--brand-cyan) rgb(255 255 255 / 10%);
+  scrollbar-width: thin;
+}
+
+.services .services-list:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 3px;
+}
+
 .services .services-item {
   position: relative;
   padding: 16px 72px 16px 60px;
@@ -95,7 +112,6 @@ main > .services-container {
   line-height: 1;
   transform: translateY(-50%);
   content: '→' / '';
-
 }
 
 .services .services-stage {
@@ -124,10 +140,8 @@ main > .services-container {
 }
 
 @media (width >= 900px) {
-  .services .services-stage picture img {
-    height: auto;
+  .services .services-stage img {
     max-height: none;
-    aspect-ratio: 420 / 507;
   }
 
   .services {
@@ -147,11 +161,14 @@ main > .services-container {
     inset: 5px 0 auto auto;
   }
 
-  .services .services-item {
-    grid-column: 1;
+  .services:has(.services-stage) .services-list {
+    max-block-size: none;
+    contain: size;
   }
 
   .services .services-stage {
-    grid-area: 2 / 2 / span var(--services-row-count);
+    grid-column: 2;
+    min-block-size: 460px;
+    aspect-ratio: 420 / 507;
   }
 }

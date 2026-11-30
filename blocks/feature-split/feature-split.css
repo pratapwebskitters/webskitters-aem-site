@@ -57,6 +57,32 @@ main > .feature-split-container {
   color: var(--brand-orange);
 }
 
+.home-ai .feature-split-copy ul {
+  display: grid;
+  gap: 7px;
+  padding-inline-start: 0;
+  list-style: none;
+}
+
+.home-ai .feature-split-copy li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.home-ai .feature-split-copy li::before {
+  display: inline-grid;
+  flex: 0 0 18px;
+  height: 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  color: var(--brand-navy);
+  font-size: 11px;
+  font-weight: 700;
+  content: '✓' / '';
+}
+
 .feature-split .feature-split-media {
   position: relative;
 }

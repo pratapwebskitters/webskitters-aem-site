@@ -22,6 +22,36 @@ export default async function decorate(block) {
     }
     footer.append(section);
   });
+
+  const award = footer.querySelector('.footer-brand .icon-footer-ecommerce-award img');
+  const badges = award?.closest('p');
+  if (badges) {
+    award.alt = 'E-commerce award';
+    badges.classList.add('footer-badges');
+  }
+
+  footer.querySelectorAll('.footer-brand p').forEach((paragraph) => {
+    const links = [...paragraph.querySelectorAll('a')];
+    if (!links.length || !links.every((link) => link.querySelector('[class*="icon-social-"]'))) return;
+    links.forEach((link) => {
+      const label = link.textContent.trim();
+      if (label) {
+        link.setAttribute('aria-label', label);
+        link.replaceChildren(link.querySelector('[class*="icon-social-"]'));
+      }
+    });
+    paragraph.classList.add('footer-socials');
+    paragraph.replaceChildren(...links);
+  });
+
+  const socials = footer.querySelector('.footer-brand .footer-socials');
+  if (socials && badges?.parentElement === socials.parentElement) {
+    const stack = document.createElement('div');
+    stack.className = 'footer-social-stack';
+    socials.before(stack);
+    stack.append(socials, badges);
+  }
+
   footer.querySelectorAll('a.button').forEach((link) => {
     link.classList.remove('button', 'primary', 'secondary', 'accent');
     link.closest('.button-wrapper')?.classList.remove('button-wrapper');

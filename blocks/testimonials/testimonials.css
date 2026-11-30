@@ -10,6 +10,7 @@ main > .testimonials-container {
 }
 
 .testimonials .testimonials-intro h2 {
+  max-width: 570px;
   margin-block: 8px 14px;
 }
 
@@ -37,13 +38,13 @@ main > .testimonials-container {
   min-width: 0;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scrollbar-width: none;
 }
 
 .testimonials .testimonials-card {
   position: relative;
   display: grid;
   gap: 14px;
-  align-content: end;
   min-height: 260px;
   padding: 48px 28px 26px;
   border: 1px solid var(--border-color);
@@ -62,7 +63,13 @@ main > .testimonials-container {
 }
 
 .testimonials .testimonials-card blockquote {
-  margin: 0;
+  margin: 0 0 auto;
+}
+
+.testimonials .testimonials-card > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
 }
 
 .testimonials .testimonials-card img {
@@ -75,6 +82,8 @@ main > .testimonials-container {
 
 .testimonials .testimonials-card-with-avatar {
   padding-inline-end: calc(28px + clamp(62px, 10vw, 130px) + 16px);
+  background: radial-gradient(circle at 100% 100%, #dfedfc 0 100px, transparent 101px),
+    radial-gradient(circle at 100% 82%, #eff5fe 0 124px, transparent 125px), white;
 }
 
 .testimonials .testimonials-avatar {
@@ -152,5 +161,9 @@ main > .testimonials-container > .testimonials-wrapper {
   .testimonials .testimonials-track {
     grid-auto-columns: min(60%, 543px);
     gap: 28px;
+  }
+
+  .testimonials .testimonials-card {
+    min-height: 310px;
   }
 }

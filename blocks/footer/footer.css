@@ -1,5 +1,8 @@
 .footer {
-  background: var(--surface-dark-gradient);
+  background:
+    linear-gradient(165deg, #03132f 22%, rgb(1 16 42 / 87%) 60%, rgb(0 15 34 / 55%)),
+    url('./footer-texture.webp') center bottom / cover no-repeat,
+    #000f22;
   color: white;
   font-size: var(--body-font-size-s);
 }
@@ -82,6 +85,10 @@
   vertical-align: middle;
 }
 
+.footer .footer-social-stack > p {
+  margin: 0;
+}
+
 .footer .offices p:first-of-type::before,
 .footer .offices a[href^="tel:"]::before,
 .footer .offices a[href^="mailto:"]::before {
@@ -104,4 +111,58 @@
 
 .footer .offices a[href^="mailto:"] {
   --office-icon: url('../../icons/webskitters/office-email.svg');
+}
+
+.footer .footer-badges img,
+.footer .footer-socials img,
+.footer .offices h3 .icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer .footer-badges,
+.footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer .footer-social-stack {
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+}
+
+.footer .footer-badges :is(picture, .icon) {
+  display: block;
+  width: clamp(56px, 7vw, 74px);
+  height: 64px;
+}
+
+.footer .footer-socials a:any-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgb(255 255 255 / 28%);
+  border-radius: 50%;
+}
+
+.footer .footer-socials a:is(:hover, :focus-visible) {
+  border-color: var(--brand-cyan);
+  background: rgb(255 255 255 / 12%);
+}
+
+.footer .footer-socials .icon {
+  width: 20px;
+  height: 20px;
+}
+
+.footer .offices h3 .icon {
+  display: block;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 12px;
 }

@@ -2,9 +2,16 @@ export default function decorate(block) {
   const rows = [...block.children];
   const map = document.createElement('div');
   map.className = 'location-map-art';
+  const award = document.createElement('img');
+  award.className = 'location-map-award';
+  award.src = new URL('./business-award.webp', import.meta.url).href;
+  award.alt = 'Great British Entrepreneur Awards finalist';
+  award.loading = 'lazy';
+  map.append(award);
+
   const list = document.createElement('div');
   list.className = 'location-map-list';
-  list.setAttribute('aria-label', 'Office locations');
+  const groups = new Map();
   const card = document.createElement('div');
   card.className = 'location-map-card';
   card.setAttribute('aria-live', 'polite');
@@ -17,7 +24,18 @@ export default function decorate(block) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = label;
-    list.append(button);
+    const description = heading.parentElement.querySelector('p')?.textContent.trim() || '';
+    const groupName = /^development center\b/i.test(description) ? 'Development Centers' : 'International Offices';
+    if (!groups.has(groupName)) {
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = groupName;
+      const buttons = document.createElement('div');
+      group.append(legend, buttons);
+      list.append(group);
+      groups.set(groupName, buttons);
+    }
+    groups.get(groupName).append(button);
 
     let pin;
     if ([x, y].every((value) => Number.isFinite(value) && value >= 0 && value <= 100)) {

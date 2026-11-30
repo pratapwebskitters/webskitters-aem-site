@@ -4,6 +4,16 @@ export default function decorate(block) {
   intro?.classList.add('services-intro');
 
   const items = rows.filter((row) => row.querySelector('h3'));
+  if (!items.length) return;
+
+  const list = document.createElement('div');
+  list.className = 'services-list';
+  list.setAttribute('role', 'region');
+  list.setAttribute('aria-label', 'Services');
+  list.tabIndex = 0;
+  items[0].before(list);
+  list.append(...items);
+
   const stage = document.createElement('div');
   stage.className = 'services-stage';
   const workspace = items.map((row) => row.querySelector('picture')).find(Boolean);
@@ -22,7 +32,6 @@ export default function decorate(block) {
     return [{ button, media }];
   });
   if (!controls.length) return;
-  block.style.setProperty('--services-row-count', items.length);
   block.append(stage);
 
   function select(active) {
