@@ -72,12 +72,12 @@ main > .hero-container:has(.hero.home) {
 }
 
 .hero.home > div:not(.hero-art) > div {
-  max-width: 581px;
+  max-width: 640px;
 }
 
 .hero.home h1 {
   margin: 28px 0 20px;
-  font-size: clamp(38px, 5.2vw, 65px);
+  font-size: clamp(38px, 5.2vw, 60px);
   line-height: 1.12;
 }
 
@@ -164,6 +164,12 @@ main > .hero-container:has(.hero.home) {
   content: '';
 }
 
+@media (width >= 1200px) {
+  .hero.home h1 em {
+    display: block;
+  }
+}
+
 @media (width < 900px) {
   .hero.home {
     gap: 28px;
@@ -173,7 +179,7 @@ main > .hero-container:has(.hero.home) {
 
 @media (width >= 900px) {
   .hero.home > div:not(.hero-art) > div {
-    width: min(48%, 581px);
+    width: min(56%, 640px);
   }
 
   .hero.home .hero-art {
