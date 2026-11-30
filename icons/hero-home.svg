@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 827" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bar" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#03132f"/>
+      <stop offset=".55" stop-color="#0050bb"/>
+      <stop offset="1" stop-color="#0069ff"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(140 -30) skewX(-15)">
+    <rect width="90" height="760" rx="17" fill="url(#bar)"/>
+    <rect x="-45" y="490" width="75" height="420" rx="15" fill="url(#bar)" opacity=".66"/>
+  </g>
+</svg>

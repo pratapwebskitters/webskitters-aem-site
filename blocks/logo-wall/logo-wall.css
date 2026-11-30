@@ -1,0 +1,38 @@
+main > .logo-wall-container {
+  margin-block: 0;
+  background: white;
+}
+
+.logo-wall {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  align-items: center;
+  gap: 20px;
+  padding-block: 26px;
+  text-align: center;
+}
+
+.logo-wall p {
+  margin: 0;
+}
+
+.logo-wall .icon,
+.logo-wall picture {
+  display: inline-block;
+  width: 110px;
+  max-width: 100%;
+  height: 58px;
+}
+
+.logo-wall img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (width < 480px) {
+  .logo-wall {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+}

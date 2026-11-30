@@ -16,8 +16,8 @@
   --brand-blue: #0050bb;
   --brand-cyan: #00baff;
   --brand-orange: #ff5900;
-  --surface-dark-gradient: linear-gradient(135deg, #030b18, var(--brand-navy) 55%, #003c83);
-  --surface-light-gradient: linear-gradient(135deg, white, #e7eef9);
+  --surface-dark-gradient: linear-gradient(145deg, #030b18 8%, var(--brand-navy) 55%, #003c83 100%);
+  --surface-light-gradient: radial-gradient(ellipse at 75% 95%, #dce7f9, transparent 70%), linear-gradient(135deg, #f9fcff, #e5edf9);
   --background-color: white;
   --light-color: #edf2fa;
   --dark-color: var(--brand-navy);
