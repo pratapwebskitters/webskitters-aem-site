@@ -101,7 +101,6 @@ main > .about-story-container {
   aspect-ratio: 1.27;
   border-radius: 25px;
   object-fit: cover;
-  transform: rotate(8deg);
 }
 
 .about-story .about-story-milestone p {
@@ -117,7 +116,17 @@ main > .about-story-container {
   font-weight: 800;
 }
 
+@media (width < 768px) {
+  .about-story .about-story-milestone > :first-child {
+    order: 1;
+  }
+}
+
 @media (width >= 900px) {
+  .about-story .about-story-milestone img {
+    transform: rotate(8deg);
+  }
+
   .about-story .about-story-milestone {
     grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
     gap: 90px;
