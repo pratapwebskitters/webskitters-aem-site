@@ -138,14 +138,19 @@ main > .ai-service-cards-container {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--brand-cyan);
+  background: #f7faff;
   color: var(--brand-navy);
   font-size: 28px;
 }
 
-.ai-service-cards-controls button:last-child,
-.ai-service-cards-controls button[aria-disabled='true'] {
-  background: #f7faff;
+.ai-service-cards-controls button:not([aria-disabled='true']):focus-visible {
+  background: var(--brand-cyan);
+}
+
+@media (hover: hover) {
+  .ai-service-cards-controls button:not([aria-disabled='true']):hover {
+    background: var(--brand-cyan);
+  }
 }
 
 @media (width >= 680px) {
