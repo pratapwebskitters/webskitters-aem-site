@@ -1,6 +1,7 @@
 main > .ai-service-faq-container {
   margin: 0;
-  background: url('./faq-backdrop.webp') center top / cover no-repeat,
+  background: linear-gradient(#ffffff9c, #ffffff48),
+    url('./faq-backdrop.webp') center top / cover no-repeat,
     linear-gradient(155deg, #d8f6fd, white 65%);
 }
 
@@ -15,7 +16,8 @@ main > .ai-service-faq-container {
   padding: clamp(25px, 4vw, 58px);
   border-radius: 20px 20px 0 0;
   color: white;
-  background: url('./faq-panel.webp') center / cover no-repeat, #051d41;
+  background: linear-gradient(135deg, #02173722, #03224d9c),
+    url('./faq-panel.webp') center / cover no-repeat, #051d41;
   display: grid;
   align-items: center;
 }

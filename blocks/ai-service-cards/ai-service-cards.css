@@ -179,7 +179,8 @@ main > .ai-service-cards-container:has(.industries) {
 }
 
 main > .ai-service-cards-container:has(.expertise) {
-  background: url('./expertise.webp') center / cover no-repeat, #edf2fa;
+  background: linear-gradient(#edf2fa55, #edf2fa99),
+    url('./expertise.webp') center / cover no-repeat, #edf2fa;
 }
 
 main > .ai-service-cards-container:has(.cases) {
@@ -190,7 +191,7 @@ main > .ai-service-cards-container:has(.cases) {
 }
 
 .ai-service-cards.cases > :first-child h2 {
-  max-width: 32ch;
+  max-width: 31ch;
   margin-inline: auto;
 }
 
@@ -290,5 +291,11 @@ main > .ai-service-cards-container:has(.cases) {
 
   .ai-service-cards .ai-service-cards-controls button {
     pointer-events: auto;
+  }
+}
+
+@media (width >= 1050px) {
+  .ai-service-cards.industries h2 em {
+    white-space: nowrap;
   }
 }
