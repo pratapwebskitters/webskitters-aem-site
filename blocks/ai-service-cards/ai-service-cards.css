@@ -115,6 +115,12 @@ main > .ai-service-cards-container {
   scroll-snap-type: inline mandatory;
 }
 
+.ai-service-cards-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
 .ai-service-cards-controls {
   display: flex;
   justify-content: end;
@@ -162,11 +168,11 @@ main > .ai-service-cards-container {
   }
 
   .ai-service-cards.cases .ai-service-cards-track {
-    grid-auto-columns: calc((100% - 2 * var(--card-gap)) / 3);
+    grid-auto-columns: calc((100% - 2 * var(--card-gap)) / 2.5);
   }
 
   .ai-service-cards.expertise .ai-service-cards-track {
-    grid-auto-columns: calc((100% - 3 * var(--card-gap)) / 4);
+    grid-auto-columns: calc((100% - 3 * var(--card-gap)) / 3.5);
   }
 }
 
@@ -283,10 +289,6 @@ main > .ai-service-cards-container:has(.cases) {
     inset: 57% -56px auto;
     justify-content: space-between;
     pointer-events: none;
-  }
-
-  .ai-service-cards .ai-service-cards-controls[hidden] {
-    display: flex;
   }
 
   .ai-service-cards .ai-service-cards-controls button {
