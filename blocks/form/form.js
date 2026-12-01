@@ -169,7 +169,7 @@ export default function decorate(block) {
   const panel = link.closest('.form > div > div');
   const schema = link.href;
   panel.classList.add('form-panel');
-  const usesContactCard = document.querySelector('main > :is(.home-hero, .ai-service-banner-container)');
+  const usesContactCard = document.querySelector('main > :is(.home-hero, .ai-service-banner-container, .work-panels-container)');
   if (usesContactCard && new URL(schema).pathname === '/contact-form.json') {
     decorateContactCard(block, panel);
   }
