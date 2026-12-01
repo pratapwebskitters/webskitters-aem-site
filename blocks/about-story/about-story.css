@@ -32,6 +32,10 @@ main > .about-story-container {
   background: linear-gradient(#dce2ef, #dce2ef) center 6px / 100% 2px no-repeat;
 }
 
+.about-story .about-story-years[hidden] {
+  display: none;
+}
+
 .about-story .about-story-years button {
   display: grid;
   justify-items: start;

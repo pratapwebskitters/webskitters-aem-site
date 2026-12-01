@@ -17,19 +17,29 @@ export default function decorate(block) {
     return button;
   });
 
-  function show(selected) {
+  const mobile = window.matchMedia('(width < 768px)');
+  let selected = 0;
+
+  function update() {
+    nav.hidden = mobile.matches;
     rows.forEach((row, index) => {
       const active = index === selected;
-      row.hidden = !active;
+      row.hidden = !mobile.matches && !active;
       buttons[index].setAttribute('aria-pressed', String(active));
     });
   }
 
   buttons.forEach((button, index) => button.addEventListener('click', () => {
-    if (button.getAttribute('aria-pressed') === 'true') return;
-    rows[index].classList.add('about-story-enter');
-    show(index);
+    if (index === selected) return;
+    rows[selected].classList.remove('about-story-enter');
+    selected = index;
+    rows[selected].classList.add('about-story-enter');
+    update();
   }));
   rows[0].before(nav);
-  show(0);
+  mobile.addEventListener('change', () => {
+    rows[selected].classList.remove('about-story-enter');
+    update();
+  });
+  update();
 }
