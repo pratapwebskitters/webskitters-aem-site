@@ -2,7 +2,7 @@ main > .form-container {
   margin-block: 0;
   padding-block: clamp(44px, 8vw, 112px);
 
-  --section-background-opacity: 0.45;
+  --section-background-opacity: 0.72;
 
   background: radial-gradient(ellipse at 80% 84%, #c6e1fb, transparent 56%),
     var(--surface-light-gradient);
@@ -23,7 +23,7 @@ main > .form-container {
 
 .form > div > div:not(.form-panel) {
   background:
-    radial-gradient(circle at 24% 18%, rgb(65 154 255 / 25%), transparent 62%),
+    radial-gradient(ellipse at 16% 0%, rgb(38 143 255 / 65%), transparent 64%),
     repeating-linear-gradient(167deg, transparent 0 32px, rgb(140 205 255 / 7%) 33px, transparent 34px 63px),
     linear-gradient(160deg, rgb(7 28 61 / 81%), rgb(7 28 61 / 38%) 73%, rgb(7 28 61 / 62%)),
     url('./contact-panel.webp') center / cover no-repeat,
@@ -37,7 +37,7 @@ main > .form-container {
 
 .form h2 {
   margin: 0 0 16px;
-  font-size: clamp(28px, 3.7vw, 48px);
+  font-size: clamp(28px, 3.2vw, 39px);
 }
 
 .form ul {
@@ -99,5 +99,166 @@ main > .form-container {
 @media (width >= 768px) {
   .form > div {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+body:has(main > .home-hero) main > .form-container {
+  --section-background-opacity: 0;
+
+  background: url('./figma-home-form.webp') center / cover no-repeat;
+}
+
+body:has(main > .home-hero) .form > div > div:not(.form-panel) {
+  background: url('./figma-home-form-panel.webp') center / cover no-repeat;
+}
+
+body:has(main > .home-hero) main > .accordion-container + .form-container {
+  background-image:
+    linear-gradient(white 2px, transparent clamp(36px, 6vw, 88px)),
+    url('./figma-home-form.webp');
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) main > .form-container {
+    padding-block: 116px 125px;
+  }
+
+  body:has(main > .home-hero) .form form {
+    row-gap: 26px;
+  }
+
+  body:has(main > .home-hero) .form > div > div {
+    padding-block-end: 53px;
+  }
+}
+
+.form.form-home {
+  position: relative;
+}
+
+.form-home::before,
+.form-home::after {
+  position: absolute;
+  width: 50px;
+  aspect-ratio: 50 / 109;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.form-home::before {
+  inset: auto auto -8px -70px;
+  background-image: url('./figma-home-contact-dots-left.svg');
+}
+
+.form-home::after {
+  inset: -57px -87px auto auto;
+  background-image: url('./figma-home-contact-dots-right.svg');
+}
+
+body:has(main > .home-hero) .form.form-home > div > div {
+  padding-inline: clamp(24px, 3vw, 44px);
+}
+
+.form-home .form-contact-metrics {
+  gap: 22px 16px;
+  border-block: 1px solid rgb(255 255 255 / 26%);
+  padding-block: 26px 34px;
+}
+
+.form-home .form-contact-metrics li {
+  display: flex;
+  align-items: start;
+  gap: 12px;
+  border-top: 0;
+  padding: 0;
+  font-size: var(--body-font-size-s);
+  line-height: 1.25;
+}
+
+.form-home .form-contact-metrics img {
+  width: clamp(27px, 3.4vw, 48px);
+  height: auto;
+}
+
+.form-home .form-contact-metrics strong {
+  display: block;
+  font-family: var(--heading-font-family);
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.form-home .form-contact-social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-block-end: 26px;
+  border-bottom: 1px solid rgb(255 255 255 / 26%);
+  padding-block-end: 22px;
+}
+
+.form-home .form-contact-social span {
+  margin-inline-end: 8px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(24px, 3vw, 38px);
+}
+
+.form.form-home .form-contact-social a:any-link {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  box-sizing: border-box;
+  place-items: center;
+  border: 1px solid rgb(219 238 255 / 75%);
+  border-radius: 50%;
+}
+
+.form-home .form-field > span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.form-home .form-field :is(input, select, textarea) {
+  min-height: 56px;
+  border-color: transparent;
+  border-radius: 30px;
+  padding-inline: 24px;
+  background: #f2f2f2;
+  font-family: var(--body-font-family);
+  font-weight: 400;
+}
+
+.form-home .form-field :is(input, textarea)::placeholder {
+  color: #383838;
+  opacity: 1;
+}
+
+.form-home .form-field textarea {
+  min-height: 112px;
+  border-radius: 20px;
+  padding-block: 17px;
+}
+
+@media (width < 1320px) {
+  .form-home::before {
+    inset-inline-start: -18px;
+  }
+
+  .form-home::after {
+    inset-inline-end: -18px;
+  }
+}
+
+@media (width >= 1280px) {
+  .form-home > div {
+    min-height: 850px;
   }
 }

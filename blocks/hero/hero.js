@@ -1,6 +1,26 @@
 export default function decorate(block) {
   if (!block.classList.contains('home')) return;
 
+  const ratings = block.querySelector('ul');
+  const entries = [...(ratings?.children || [])];
+  const values = entries.map((entry) => (
+    entry.textContent.trim().match(/^(Google|Clutch|GoodFirms) (\d(?:\.\d+)?)$/i)
+  ));
+  if (values.length === 3 && values.every(Boolean)) {
+    ratings.classList.add('hero-ratings');
+    entries.forEach((entry, index) => {
+      const [, platform, score] = values[index];
+      const value = document.createElement('span');
+      value.className = 'hero-rating-score';
+      const label = document.createElement('span');
+      label.className = 'hero-rating-label';
+      label.textContent = `${platform} `;
+      value.append(label, score);
+      entry.dataset.platform = platform.toLowerCase();
+      entry.replaceChildren(value);
+    });
+  }
+
   const authoredMedia = block.querySelector('picture');
   const icon = block.querySelector('.icon-hero-home');
   const mediaRow = (authoredMedia || icon)?.closest('.hero > div');

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="230 7409 1140 524" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cM" x1="800" x2="800" y1="7409" y2="7933" gradientUnits="userSpaceOnUse">
+      <stop />
+      <stop offset="1" stop-color="#002B5A" />
+    </linearGradient>
+    <linearGradient id="cQ" x1="1096.65" x2="1306.74" y1="7978.62" y2="8061.33" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6BAEF9" />
+      <stop offset="1" stop-color="#3674B9" />
+    </linearGradient>
+    <linearGradient id="cT" x1="732.857" x2="1024.16" y1="7485.87" y2="7600.77" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6BAEF9" />
+      <stop offset="1" stop-color="#3674B9" />
+    </linearGradient>
+    <filter id="cP" width="1140.6" height="1070" x="547" y="7391" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur result="effect1_foregroundBlur_345_10" stdDeviation="170" />
+    </filter>
+    <filter id="cS" width="1319" height="1220" x="102" y="6803" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix" />
+      <feBlend in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
+      <feGaussianBlur result="effect1_foregroundBlur_345_10" stdDeviation="170" />
+    </filter>
+  </defs>
+  <rect width="1140" height="524" x="230" y="7409" fill="url(#cM)" rx="20" />
+  <g filter="url(#cP)" style="mix-blend-mode:hard-light">
+    <ellipse cx="1117.3" cy="7926" fill="url(#cQ)" rx="230.301" ry="195" />
+    <mask id="cR" fill="#fff">
+      <path d="M1347.6 7926c0 107.7-103.11 195-230.3 195S887 8033.7 887 7926s103.109-195 230.3-195c127.19 0 230.3 87.3 230.3 195" />
+    </mask>
+    <ellipse cx="1117.3" cy="7926" stroke="#fff" stroke-width="2" mask="url(#cR)" rx="230.301" ry="195" />
+  </g>
+  <g filter="url(#cS)" style="mix-blend-mode:hard-light">
+    <ellipse cx="761.5" cy="7413" fill="url(#cT)" rx="319.5" ry="270" />
+    <mask id="cU" fill="#fff">
+      <path d="M1081 7413c0 149.12-143.045 270-319.5 270S442 7562.12 442 7413s143.045-270 319.5-270 319.5 120.88 319.5 270" />
+    </mask>
+    <ellipse cx="761.5" cy="7413" stroke="#fff" stroke-width="2" mask="url(#cU)" rx="319.5" ry="270" />
+  </g>
+</svg>

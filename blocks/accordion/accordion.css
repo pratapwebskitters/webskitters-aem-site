@@ -9,7 +9,7 @@ main > .accordion-container {
 }
 
 .accordion-container > .default-content-wrapper p {
-  color: #ac4000;
+  color: var(--home-section-label-color, #ac4000);
   font-size: var(--body-font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -27,9 +27,8 @@ main > .accordion-container {
 
 .accordion details {
   min-width: 0;
-  border-radius: 12px;
-  background: white;
-  box-shadow: 0 8px 22px rgb(30 69 120 / 8%);
+  border-radius: 20px;
+  background: #ebeef8;
 }
 
 .accordion summary {
@@ -38,9 +37,12 @@ main > .accordion-container {
   justify-content: space-between;
   gap: 16px;
   min-height: 56px;
-  padding: 8px 16px;
+  padding: 8px 19px 8px 27px;
+  color: #000;
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 500;
   list-style: none;
-  font-weight: 600;
   cursor: pointer;
 }
 
@@ -49,23 +51,19 @@ main > .accordion-container {
 }
 
 .accordion summary::after {
-  display: grid;
-  flex: 0 0 32px;
-  height: 32px;
-  place-items: center;
+  flex: 0 0 35px;
+  height: 35px;
   border-radius: 50%;
-  background: var(--brand-cyan);
-  color: var(--brand-navy);
-  font-size: 20px;
-  content: '+' / '';
+  background: var(--brand-cyan) url('./faq-chevron.svg') center / 12px no-repeat;
+  content: '';
 }
 
 .accordion details[open] summary::after {
-  content: '−' / '';
+  transform: rotate(180deg);
 }
 
 .accordion .accordion-answer {
-  padding: 0 16px 16px;
+  padding: 0 27px 16px;
 }
 
 .accordion .accordion-answer p {
@@ -75,6 +73,12 @@ main > .accordion-container {
 @media (width >= 768px) {
   .accordion {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .accordion .accordion-column {
+    display: grid;
+    min-width: 0;
+    row-gap: inherit;
   }
 }
 
@@ -111,5 +115,34 @@ main > .accordion-container {
     .accordion details[open]::details-content {
       block-size: auto;
     }
+  }
+}
+
+body:has(main > .home-hero) main > .accordion-container {
+  background: url('./figma-home-accordion.webp') center / cover no-repeat;
+}
+
+body:has(main > .home-hero) main > .accordion-container:has(+ .form-container) {
+  background-image:
+    linear-gradient(to top, white 2px, transparent clamp(36px, 6vw, 88px)),
+    url('./figma-home-accordion.webp');
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) main > .accordion-container {
+    padding-block: 12px 19px;
+  }
+
+  body:has(main > .home-hero) .accordion-container h2 {
+    margin-block-end: 19px;
+  }
+
+  body:has(main > .home-hero) .accordion {
+    gap: 22px 17px;
+    padding-inline: 8px 5px;
+  }
+
+  body:has(main > .home-hero) .accordion summary {
+    padding-block: 14px;
   }
 }

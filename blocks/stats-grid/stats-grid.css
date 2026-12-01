@@ -69,7 +69,7 @@ main > .stats-grid-container {
 }
 
 .stats-grid-intro em {
-  color: #0079aa;
+  color: var(--brand-cyan);
   font-style: normal;
 }
 
@@ -100,5 +100,63 @@ main > .stats-grid-container {
 
   .stats-grid > div:nth-child(odd):not(.stats-grid-intro) {
     transform: translateY(-14px);
+  }
+}
+
+main > .stats-grid-container.home-stats {
+  --section-background-opacity: 0;
+
+  background: url('./figma-home-stats-dots.svg') var(--stats-dots-position, 90% 28px) / var(--stats-dots-size, 84px) auto no-repeat,
+    linear-gradient(white, transparent clamp(36px, 6vw, 88px)),
+    url('./figma-home-stats.webp') center / cover no-repeat;
+}
+
+@media (width >= 1024px) {
+  main > .stats-grid-container.home-stats {
+    --stats-dots-position: center 38px;
+    --stats-dots-size: 115px;
+  }
+}
+
+@media (width >= 1280px) {
+  .home-stats .stats-grid {
+    padding-block: 142px 170px;
+  }
+}
+
+.home-stats .stats-grid-intro > div > p:last-child {
+  color: #5a5a5a;
+}
+
+.home-stats .stats-grid-intro h2 {
+  text-transform: capitalize;
+}
+
+@media (width >= 1440px) {
+  main > .stats-grid-container.home-stats {
+    --stats-dots-position: center 64px;
+  }
+
+  .home-stats .stats-grid {
+    grid-template-columns: 288px 288px minmax(0, 1fr);
+    gap: 22px 15px;
+    padding: 153px 0 136px 1px;
+  }
+
+  .home-stats .stats-grid > div:not(.stats-grid-intro) {
+    min-height: 101px;
+    border-radius: 13px;
+  }
+
+  .home-stats .stats-grid .stats-grid-intro {
+    padding-inline-start: 76px;
+  }
+
+  .home-stats .stats-grid > div:nth-child(even):not(.stats-grid-intro) {
+    transform: translateY(25px);
+  }
+
+  .home-stats .stats-grid > div:nth-child(odd):not(.stats-grid-intro) {
+    transform: translateY(-25px);
   }
 }

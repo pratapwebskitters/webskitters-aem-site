@@ -46,6 +46,25 @@ export default async function decorate(block) {
 
   if (badges) badges.parentElement.append(badges);
 
+  const legal = footer.querySelector('.footer-legal > .default-content-wrapper');
+  if (document.querySelector('main > .home-hero') && legal && !legal.querySelector('img')) {
+    const policies = legal.querySelector('p:has(a + a)');
+    const links = [...(policies?.querySelectorAll('a') || [])];
+    if (links.length === 2 && policies.textContent.trim() === links.map((link) => link.textContent.trim()).join(' · ')) {
+      policies.classList.add('footer-policy-links');
+      policies.replaceChildren(...links);
+    }
+
+    const payment = document.createElement('img');
+    payment.className = 'footer-payment-badges';
+    payment.src = new URL('./figma-home-payment-badges.webp', import.meta.url).href;
+    payment.alt = 'Worldpay, American Express, Discover, Mastercard, and Visa';
+    payment.width = 385;
+    payment.height = 33;
+    payment.loading = 'lazy';
+    legal.append(payment);
+  }
+
   footer.querySelectorAll('a.button').forEach((link) => {
     link.classList.remove('button', 'primary', 'secondary', 'accent');
     link.closest('.button-wrapper')?.classList.remove('button-wrapper');

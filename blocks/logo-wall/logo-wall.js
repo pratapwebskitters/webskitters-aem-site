@@ -1,64 +1,38 @@
 import decorateCarousel from '../../scripts/block-carousel.js';
+import enableMouseDrag from '../../scripts/carousel-mouse-drag.js';
 
-function enableMouseDrag(track) {
-  let drag;
-  let moved = false;
+function buildMarquee(track) {
+  const cards = [...track.children];
+  if (cards.length < 2) return;
 
-  track.addEventListener('pointerdown', (event) => {
-    moved = false;
-    if (event.pointerType !== 'mouse' || event.button !== 0 || track.scrollWidth <= track.clientWidth) return;
-    drag = { id: event.pointerId, x: event.clientX, scrollLeft: track.scrollLeft };
+  const rail = document.createElement('div');
+  rail.className = 'logo-wall-rail';
+  rail.style.setProperty('--logo-count', cards.length);
+  const copies = cards.map((card) => {
+    const copy = card.cloneNode(true);
+    copy.classList.add('logo-wall-copy');
+    copy.inert = true;
+    copy.setAttribute('aria-hidden', 'true');
+    copy.removeAttribute('id');
+    copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+    copy.querySelectorAll('img').forEach((image) => { image.loading = 'eager'; });
+    return copy;
   });
 
-  track.addEventListener('pointermove', (event) => {
-    if (drag?.id !== event.pointerId) return;
-    const distance = event.clientX - drag.x;
-    if (!moved && Math.abs(distance) < 5) return;
-    if (!moved) {
-      moved = true;
-      track.setPointerCapture(event.pointerId);
-      track.classList.add('is-dragging');
-    }
-    track.scrollLeft = drag.scrollLeft - distance;
-  });
+  rail.append(...cards, ...copies);
+  track.append(rail);
+  track.classList.add('is-marquee');
 
-  ['pointerup', 'pointercancel', 'lostpointercapture', 'pointerleave'].forEach((type) => {
-    track.addEventListener(type, (event) => {
-      if (drag?.id !== event.pointerId) return;
-      drag = null;
-      track.classList.remove('is-dragging');
-    });
-  });
-  track.addEventListener('dragstart', (event) => event.preventDefault());
-  track.addEventListener('click', (event) => {
-    if (!moved || !event.detail) return;
-    event.preventDefault();
-    event.stopPropagation();
-    moved = false;
-  }, true);
-}
-
-function autoAdvance(track) {
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let lastTouch = 0;
-  track.addEventListener('pointerup', () => { lastTouch = Date.now(); });
-
-  const interval = window.setInterval(() => {
-    if (!track.isConnected) {
-      window.clearInterval(interval);
-      return;
-    }
-    const bounds = track.getBoundingClientRect();
-    if (motion.matches || document.hidden || bounds.bottom <= 0 || bounds.top >= window.innerHeight
-      || track.matches(':hover, :focus-within, .is-dragging') || Date.now() - lastTouch < 5000) return;
-
-    const [first, second] = track.children;
-    const limit = track.scrollWidth - track.clientWidth;
-    if (!second || limit <= 2) return;
-    const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
-    const atEnd = Math.abs(track.scrollLeft) >= limit - 2;
-    track.scrollTo({ left: atEnd ? 0 : track.scrollLeft + step, behavior: 'smooth' });
-  }, 2600);
+  const resize = () => {
+    const distance = copies[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+    if (!distance) return;
+    rail.style.setProperty('--logo-distance', `${distance}px`);
+    rail.style.setProperty('--logo-duration', `${distance / 52}s`);
+  };
+  const observer = new ResizeObserver(resize);
+  observer.observe(track);
+  observer.observe(copies[0]);
+  resize();
 }
 
 export default function decorate(block) {
@@ -71,7 +45,7 @@ export default function decorate(block) {
     const track = block.querySelector('.logo-wall-track');
     if (!track) return;
     enableMouseDrag(track);
-    autoAdvance(track);
+    buildMarquee(track);
     track.addEventListener('keydown', (event) => {
       if (event.target !== track || !['Home', 'End'].includes(event.key)) return;
       event.preventDefault();

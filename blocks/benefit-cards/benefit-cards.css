@@ -1,5 +1,5 @@
 main > .benefit-cards-container {
-  --section-background-opacity: 0.28;
+  --section-background-opacity: 0.82;
 
   margin-block: 0;
   background: var(--surface-ice-texture);
@@ -23,7 +23,7 @@ main > .benefit-cards-container {
 
 .benefit-cards .benefit-cards-intro p {
   margin: 0;
-  color: #b54100;
+  color: var(--home-section-label-color, #b54100);
   font-size: var(--body-font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -34,7 +34,7 @@ main > .benefit-cards-container {
 }
 
 .benefit-cards h2 em {
-  color: var(--link-color);
+  color: var(--brand-cyan);
   font-style: normal;
 }
 
@@ -74,5 +74,45 @@ main > .benefit-cards-container {
 @media (width >= 768px) {
   .benefit-cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+body:has(main > .home-hero) main > .benefit-cards-container {
+  --section-background-opacity: 0;
+
+  background: url('./figma-home-benefit-cards.webp') center / cover no-repeat;
+}
+
+body:has(main > .home-hero) main > .testimonials-container + .benefit-cards-container {
+  background-image:
+    linear-gradient(#e7eef7 2px, transparent clamp(36px, 6vw, 88px)),
+    url('./figma-home-benefit-cards.webp');
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) .benefit-cards {
+    padding-block: 36px 89px;
+  }
+}
+
+@media (width >= 1440px) {
+  body:has(main > .home-hero) .benefit-cards {
+    column-gap: 30px;
+    padding-block-end: 97.5px;
+  }
+
+  body:has(main > .home-hero) .benefit-cards .benefit-cards-intro {
+    margin-block-end: 22px;
+  }
+
+  body:has(main > .home-hero) .benefit-cards .benefit-cards-card {
+    box-sizing: border-box;
+    min-block-size: 217px;
+    padding-block: 18px;
+    border-radius: 13px;
+  }
+
+  body:has(main > .home-hero) .benefit-cards .benefit-cards-action {
+    margin-block-start: 13px;
   }
 }

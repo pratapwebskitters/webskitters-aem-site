@@ -5,7 +5,7 @@ main > .services-container {
 
   background:
     radial-gradient(ellipse at 25% 58%, rgb(5 72 145 / 45%), transparent 61%),
-    radial-gradient(ellipse at 94% 100%, #00356b, transparent 55%),
+    radial-gradient(ellipse at 98% 72%, #03478e, transparent 62%),
     var(--surface-services-navy);
   color: white;
 }
@@ -170,5 +170,44 @@ main > .services-container {
     grid-column: 2;
     min-block-size: 460px;
     aspect-ratio: 420 / 507;
+  }
+}
+
+main > .services-container.home-services {
+  --section-background-opacity: 0;
+
+  background:
+    radial-gradient(ellipse at 97% 64%, rgb(0 77 180 / 75%), transparent 58%),
+    url('./figma-home-services.webp') center top / 100% 100% no-repeat;
+}
+
+@media (width >= 1280px) {
+  .home-services .services {
+    padding-block: 156px 149px;
+  }
+}
+
+@media (width >= 1440px) {
+  .home-services .services {
+    grid-template-columns: 760px 420px;
+    column-gap: 68px;
+    padding-block-end: 169px;
+  }
+
+  .home-services .services .services-intro {
+    max-width: 1140px;
+  }
+
+  .home-services .services .services-intro .button-wrapper {
+    inset-block-start: 22px;
+  }
+
+  .home-services .services:has(.services-stage) .services-list {
+    max-block-size: 507px;
+  }
+
+  .home-services .services .services-item {
+    box-sizing: border-box;
+    min-block-size: 155px;
   }
 }

@@ -90,6 +90,12 @@ body.appear {
   display: block;
 }
 
+body:has(main > .home-hero) {
+  --home-section-label-color: var(--brand-orange);
+  --content-width: 1140px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+}
+
 header {
   min-height: calc(var(--nav-height) + var(--announcement-height));
 }
@@ -304,6 +310,28 @@ main img {
   width: 100%;
 }
 
+/* Homepage section calls to action */
+body:has(main > .home-hero) main :is(a.button.primary:any-link, button.button.primary) {
+  column-gap: 14px;
+  min-height: 56px;
+  padding: 10px 32px;
+  font-size: 18px;
+  font-weight: 700;
+  white-space: normal;
+}
+
+body:has(main > .home-hero) main :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled) {
+  color: white;
+}
+
+body:has(main > .home-hero) main :is(a.button.primary, button.button.primary)::after {
+  flex: 0 0 16px;
+  height: 16px;
+  background: currentcolor;
+  mask: url('/icons/webskitters/hero-cta-arrow.svg') center / contain no-repeat;
+  content: '';
+}
+
 /* sections */
 main,
 main > .section {
@@ -355,4 +383,18 @@ main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
   padding: 40px 0;
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) main .home-hero a.button.primary:any-link {
+    width: min(100%, 224px);
+    padding-inline: 22px;
+    font-size: 16px;
+  }
+
+  body:has(main > .home-hero) main .benefit-cards-action a.button.primary:any-link {
+    width: min(100%, 244px);
+    padding-inline: 22px;
+    font-size: 16px;
+  }
 }

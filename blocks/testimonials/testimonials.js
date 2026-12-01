@@ -1,5 +1,10 @@
 import decorateCarousel from '../../scripts/block-carousel.js';
 
+const figmaPortraits = {
+  'media_1e44663142cb3db078fe039341f38af2dde51f575.webp': 'figma-home-portrait-1.webp',
+  'media_101792c3e13b0c9b515ecd0466d1d397adff0d25d.webp': 'figma-home-portrait-2.webp',
+};
+
 export default function decorate(block) {
   decorateCarousel(block, 'testimonials', 'Testimonials');
 
@@ -15,10 +20,12 @@ export default function decorate(block) {
       avatar.append(portrait);
       const image = portrait.matches('img') ? portrait : portrait.querySelector('img');
       if (!portrait.matches('figure') && image?.alt === 'Illustrative portrait') {
-        const caption = document.createElement('span');
-        caption.textContent = image.alt;
-        image.alt = '';
-        avatar.append(caption);
+        const source = new URL(image.src).pathname.split('/').pop();
+        if (Object.hasOwn(figmaPortraits, source)) {
+          portrait.querySelectorAll('source').forEach((candidate) => candidate.remove());
+          image.removeAttribute('srcset');
+          image.src = new URL(figmaPortraits[source], import.meta.url).href;
+        }
       }
     } else {
       avatar.setAttribute('aria-hidden', 'true');

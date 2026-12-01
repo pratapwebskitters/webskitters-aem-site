@@ -13,6 +13,24 @@ export default async function decorate(block) {
     sections[index]?.classList.add(`header-${name}`);
   });
 
+  const announcement = document.querySelector('main > .home-hero')
+    && sections[3]?.querySelector('.default-content-wrapper > p');
+  if (announcement) {
+    const line = document.createElement('div');
+    line.className = 'header-announcement-line';
+    announcement.before(line);
+    line.append(announcement);
+    ['start', 'end'].forEach((side) => {
+      const copy = announcement.cloneNode(true);
+      copy.classList.add('header-announcement-copy', `header-announcement-copy-${side}`);
+      copy.inert = true;
+      copy.setAttribute('aria-hidden', 'true');
+      copy.removeAttribute('id');
+      copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+      line.append(copy);
+    });
+  }
+
   const row = document.createElement('div');
   row.className = 'header-row';
   row.append(...sections.slice(0, 3));

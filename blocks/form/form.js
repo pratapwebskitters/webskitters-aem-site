@@ -1,6 +1,6 @@
 const fieldTypes = new Set(['text', 'email', 'tel', 'textarea', 'select', 'hidden']);
 
-function buildField(row) {
+function buildField(row, insetLabels) {
   const {
     Name: name, Type: type, Label: label, Required: required, Options: options, Value: value,
   } = row;
@@ -32,6 +32,7 @@ function buildField(row) {
   field.className = 'form-field';
   const caption = document.createElement('span');
   caption.textContent = `${label || name}${input.required ? ' *' : ''}`;
+  if (insetLabels && tag !== 'select') input.placeholder = caption.textContent;
   field.append(caption, input);
   return field;
 }
@@ -54,7 +55,8 @@ async function loadForm(schema, panel, status) {
     data = await readSchema(new URL('./default-fields.json', import.meta.url));
   }
   const form = document.createElement('form');
-  const fields = data.map(buildField).filter(Boolean);
+  const insetLabels = panel.closest('.form-home') !== null;
+  const fields = data.map((row) => buildField(row, insetLabels)).filter(Boolean);
   if (!fields.some((field) => field.matches('label'))) throw new Error('Missing form fields');
 
   const submit = document.createElement('button');
@@ -93,6 +95,71 @@ async function loadForm(schema, panel, status) {
   panel.removeAttribute('aria-busy');
 }
 
+function decorateHomeContact(block, panel) {
+  block.classList.add('form-home');
+  const intro = [...panel.parentElement.children].find((element) => element !== panel);
+  const stats = intro?.querySelector('ul');
+  const metrics = [
+    ['experts', /in-house experts/i],
+    ['awards', /awards across/i],
+    ['customers', /customers worldwide/i],
+    ['reviews', /five-star reviews/i],
+    ['msme', /MSME Award/i],
+    ['years', /years in service/i],
+  ];
+  const items = [...(stats?.children || [])];
+  const ordered = metrics.map(([, pattern]) => (
+    items.find((item) => pattern.test(item.textContent))
+  ));
+  if (ordered.every(Boolean) && new Set(ordered).size === ordered.length) {
+    ordered.forEach((item, index) => {
+      const [name] = metrics[index];
+      const icon = document.createElement('img');
+      icon.src = new URL(`./contact-${name}.svg`, import.meta.url).href;
+      icon.alt = '';
+      icon.width = 48;
+      icon.height = 48;
+      icon.loading = 'lazy';
+      const text = document.createElement('span');
+      text.append(...item.childNodes);
+      if (name === 'msme' && !text.querySelector('strong')) {
+        const title = document.createElement('strong');
+        title.textContent = 'MSME';
+        text.prepend(title);
+      }
+      item.append(icon, text);
+    });
+    stats.prepend(...ordered);
+    stats.classList.add('form-contact-metrics');
+  }
+
+  const next = intro?.querySelector('h3');
+  if (!next || intro.querySelector('a[href*="linkedin.com"]')) return;
+  const social = document.createElement('div');
+  social.className = 'form-contact-social';
+  const label = document.createElement('span');
+  label.textContent = 'Follow Us:';
+  social.append(label);
+  [
+    ['x', 'X', 'https://x.com/webskitters'],
+    ['instagram', 'Instagram', 'https://www.instagram.com/webskitters/'],
+    ['youtube', 'YouTube', 'https://www.youtube.com/@webskitters'],
+    ['linkedin', 'LinkedIn', 'https://www.linkedin.com/company/webskitters/'],
+  ].forEach(([name, title, url]) => {
+    const link = document.createElement('a');
+    link.href = url;
+    const icon = document.createElement('img');
+    icon.src = new URL(`../../icons/social-${name}.svg`, import.meta.url).href;
+    icon.alt = title;
+    icon.width = 18;
+    icon.height = 18;
+    icon.loading = 'lazy';
+    link.append(icon);
+    social.append(link);
+  });
+  next.before(social);
+}
+
 export default function decorate(block) {
   const link = [...block.querySelectorAll('a[href]')].find((anchor) => {
     const url = new URL(anchor.href);
@@ -102,6 +169,9 @@ export default function decorate(block) {
   const panel = link.closest('.form > div > div');
   const schema = link.href;
   panel.classList.add('form-panel');
+  if (document.querySelector('main > .home-hero') && new URL(schema).pathname === '/contact-form.json') {
+    decorateHomeContact(block, panel);
+  }
   link.closest('p')?.remove();
   const status = document.createElement('p');
   status.className = 'form-status';

@@ -8,7 +8,7 @@
 }
 
 .footer .section {
-  padding: 28px var(--page-gutter);
+  padding: clamp(30px, 3.5vw, 58px) var(--page-gutter);
   border-bottom: 1px solid rgb(255 255 255 / 18%);
 }
 
@@ -184,5 +184,109 @@
 @media (width >= 600px) {
   .footer .footer-brand > .default-content-wrapper {
     grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+body:has(main > .home-hero) .footer {
+  background: url('./figma-home-footer.webp') center / cover no-repeat;
+}
+
+body:has(main > .home-hero) .footer .offices {
+  border-bottom-color: transparent;
+  background-color: #001335;
+}
+
+body:has(main > .home-hero) .footer .offices + .cities {
+  box-shadow: inset 0 7px #0052ce;
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) .footer .offices {
+    padding-block: 66px 78px;
+  }
+
+  body:has(main > .home-hero) .footer .cities {
+    padding-block: 66px 101px;
+  }
+
+  body:has(main > .home-hero) .footer .footer-brand > .default-content-wrapper {
+    padding-block: 38px 43px;
+  }
+
+  body:has(main > .home-hero) .footer .footer-links {
+    padding-block: 62px;
+  }
+
+  body:has(main > .home-hero) .footer .footer-legal {
+    padding-block: 62px 110px;
+  }
+}
+
+.footer .footer-links:has(+ .footer-legal .footer-payment-badges) {
+  border-bottom-color: transparent;
+}
+
+.footer .footer-legal:has(.footer-payment-badges) {
+  padding-block-start: 0;
+}
+
+.footer .footer-legal > .default-content-wrapper:has(.footer-payment-badges) {
+  border-block-start: 1px solid rgb(0 186 255 / 20%);
+  padding-block-start: 24px;
+}
+
+.footer .footer-policy-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.footer .footer-legal .footer-policy-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 14px;
+}
+
+.footer .footer-legal .footer-policy-links a + a {
+  border-inline-start: 1px solid rgb(255 255 255 / 18%);
+}
+
+.footer .footer-payment-badges {
+  display: block;
+  width: min(100%, 385px);
+  height: auto;
+}
+
+@media (width >= 1024px) {
+  .footer .footer-legal > .default-content-wrapper:has(.footer-payment-badges) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px) minmax(0, 386px);
+    gap: 24px;
+    padding-block-start: 20.5px;
+  }
+
+  .footer .footer-legal .footer-policy-links a {
+    min-height: 54px;
+    padding-inline: 22px;
+  }
+
+  .footer .footer-legal .footer-policy-links a + a {
+    margin-inline-start: 26px;
+    padding-inline: 48px 0;
+  }
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) .footer .footer-legal:has(.footer-payment-badges) {
+    padding-block: 0 118.5px;
+  }
+}
+
+@media (width >= 1440px) {
+  body:has(main > .home-hero) .footer {
+    background-color: #000f22;
+    background-position: center bottom;
+    background-size: 100% calc(100% - 385px);
   }
 }

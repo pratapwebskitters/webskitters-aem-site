@@ -45,5 +45,8 @@ export default function decorate(block) {
   controls.forEach((control) => {
     control.button.addEventListener('click', () => select(control));
   });
-  select(controls[0]);
+  const featured = block.closest('.home-services')
+    ? controls.find(({ button }) => /^ui\/ux design$/i.test(button.textContent.trim()))
+    : null;
+  select(featured || controls[0]);
 }

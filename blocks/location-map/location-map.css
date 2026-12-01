@@ -12,7 +12,7 @@ main > .location-map-container {
 }
 
 .location-map-container > .default-content-wrapper p {
-  color: #ac4000;
+  color: var(--home-section-label-color, #ac4000);
   font-size: var(--body-font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -29,12 +29,16 @@ main > .location-map-container {
 
   padding: var(--map-padding);
   border-radius: 18px;
-  background: radial-gradient(ellipse at 58% 37%, rgb(0 132 216 / 26%), transparent 65%), var(--surface-panel-navy);
+  background:
+    radial-gradient(ellipse at 72% 82%, #0757a8, transparent 66%),
+    radial-gradient(ellipse at 22% 8%, #053c86, transparent 54%),
+    #06142b;
   color: white;
 }
 
 .location-map .location-map-art {
   position: relative;
+  width: 100%;
   aspect-ratio: 778 / 362;
   background:
     url('../../icons/world-map-3.svg') center / 100% 100% no-repeat,
@@ -146,12 +150,6 @@ main > .location-map-container {
   }
 }
 
-@media (width >= 768px) {
-  .location-map .location-map-art {
-    min-height: 350px;
-  }
-}
-
 @media (width >= 1024px) {
   .location-map {
     display: grid;
@@ -181,5 +179,144 @@ main > .location-map-container {
 
   .location-map .location-map-card {
     grid-area: details;
+  }
+}
+
+body:has(main > .home-hero) main > .location-map-container {
+  --section-background-opacity: 0;
+
+  background: url('./figma-home-location-map.webp') center / cover no-repeat;
+}
+
+@media (width >= 1280px) {
+  body:has(main > .home-hero) main > .location-map-container {
+    padding-block: 103px 98px;
+  }
+}
+
+.location-map.location-map-home {
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 43% 0%, #004ed8, transparent 47%),
+    radial-gradient(ellipse at 72% 100%, #0058c0, transparent 53%),
+    #06142b url('./figma-home-map-panel.svg') center / 100% 100% no-repeat;
+}
+
+.location-map-home .location-map-country {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.location-map-home .location-map-country > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-inline-end: 8px;
+  color: var(--brand-cyan);
+  font-family: var(--heading-font-family);
+  font-size: clamp(18px, 2vw, 24px);
+  font-weight: 700;
+}
+
+.location-map-home .location-map-country > span::after {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentcolor;
+  content: '';
+}
+
+.location-map-home .location-map-list legend {
+  margin-block-end: 12px;
+  font-family: var(--heading-font-family);
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.location-map-home .location-map-list button {
+  min-width: 90px;
+  border-color: transparent;
+  background: rgb(255 255 255 / 13%);
+}
+
+.location-map-home .location-map-pin::before {
+  grid-area: 1 / 1;
+  width: 11px;
+  height: 11px;
+  border-width: 1px;
+  background: radial-gradient(circle, white 0 28%, #41c8ff 31%);
+}
+
+.location-map-home .location-map-pin-label {
+  position: absolute;
+  inset: 50% auto auto calc(50% + 8px);
+  color: white;
+  font-size: clamp(10px, 1vw, 14px);
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.location-map-home [data-label-position='left'] .location-map-pin-label {
+  inset: 50% calc(50% + 8px) auto auto;
+}
+
+.location-map-home [data-label-position='above'] .location-map-pin-label {
+  inset: auto auto calc(50% + 8px) 50%;
+  transform: translateX(-50%);
+}
+
+.location-map-home .location-map-card {
+  box-sizing: border-box;
+  max-inline-size: min(100%, 340px);
+  margin-block-start: 16px;
+  padding: 12px 16px;
+  background: var(--surface-panel-navy);
+}
+
+.location-map-home .location-map-card :is(h3, h4) {
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.location-map-home .location-map-card p:last-child {
+  margin-block-end: 0;
+  font-size: var(--body-font-size-s);
+}
+
+@media (width >= 1024px) {
+  .location-map.location-map-home {
+    display: block;
+    box-sizing: border-box;
+    min-height: 524px;
+
+    --map-padding: 36px;
+
+    padding: 278px var(--map-padding) 32px;
+  }
+
+  .location-map-home .location-map-art {
+    position: absolute;
+    inset: 28px 24px auto auto;
+    width: min(68.25%, 778px);
+  }
+
+  .location-map-home .location-map-award {
+    position: absolute;
+    inset: 28px auto auto 34px;
+    width: 140px;
+  }
+
+  .location-map-home .location-map-list {
+    position: relative;
+    gap: 22px;
+  }
+
+  .location-map-home .location-map-list fieldset > div {
+    gap: 16px 26px;
   }
 }

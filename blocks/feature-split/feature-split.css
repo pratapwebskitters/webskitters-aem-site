@@ -22,10 +22,12 @@ main > .feature-split-container {
 .home-ai .feature-split::before {
   position: absolute;
   z-index: -1;
-  inset: 0 0 auto;
+  inset: 0 50% auto;
+  width: min(100vw, 1600px);
+  transform: translateX(-50%);
   color: rgb(6 83 155 / 7%);
   font-family: var(--heading-font-family);
-  font-size: clamp(22px, 10vw, 150px);
+  font-size: clamp(22px, 13vw, 205px);
   font-weight: 800;
   line-height: 1;
   text-align: center;
@@ -42,12 +44,12 @@ main > .feature-split-container {
 }
 
 .feature-split .feature-split-copy h2 em {
-  color: var(--link-color);
+  color: var(--brand-cyan);
   font-style: normal;
 }
 
 .feature-split .feature-split-copy p:first-child {
-  color: #b54100;
+  color: var(--home-section-label-color, #b54100);
   font-weight: 600;
   font-size: var(--body-font-size-xs);
   text-transform: uppercase;
@@ -135,7 +137,7 @@ main > .feature-split-container.founder-message {
 }
 
 .feature-split.founder .feature-split-copy p:first-child {
-  color: #ff8344;
+  color: var(--home-section-label-color, #ff8344);
 }
 
 .feature-split.founder .feature-split-media {
@@ -166,6 +168,46 @@ main > .feature-split-container.founder-message {
 
 .home-ai .feature-split .feature-split-media {
   margin: 14px min(10%, 56px) 28px 0;
+}
+
+.home-ai .feature-split .feature-split-media::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -24px;
+  background:
+    url('./figma-home-ai-ring.svg') left top 44% / 88px auto no-repeat,
+    url('./figma-home-ai-dots-near.svg') right top 54% / 25px auto no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.home-ai .feature-split-copy .button-wrapper {
+  position: relative;
+}
+
+.home-ai .feature-split-copy .button-wrapper::after {
+  position: absolute;
+  z-index: -1;
+  inset: -54px 0 auto auto;
+  width: 60px;
+  aspect-ratio: 111 / 150;
+  background: url('./figma-home-ai-dots-far.svg') center / contain no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+@media (width >= 1024px) {
+  .home-ai .feature-split .feature-split-media::after {
+    inset: 0 -74px 0 -105px;
+    background:
+      url('./figma-home-ai-ring.svg') left top clamp(110px, 11.4vw, 182px) / 158px auto no-repeat,
+      url('./figma-home-ai-dots-near.svg') right top clamp(120px, 12.44vw, 199px) / 50px auto no-repeat;
+  }
+
+  .home-ai .feature-split-copy .button-wrapper::after {
+    inset: -93px auto auto calc(100% - 6px);
+    width: 111px;
+  }
 }
 
 .home-ai .feature-split .feature-split-media::before {
@@ -216,4 +258,134 @@ main > .feature-split-container.founder-message {
   background: url('./ai-projects.webp') center / cover no-repeat;
   aspect-ratio: 2 / 1;
   content: '';
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-ai .feature-split .feature-split-media {
+      view-timeline-name: --ai-media;
+    }
+
+    .home-ai .feature-split .feature-split-media::before {
+      --ai-badge-offset: -32px;
+    }
+
+    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+      --ai-badge-offset: 32px;
+    }
+
+    .home-ai .feature-split .feature-split-media::before,
+    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+      animation: ai-badge-scroll linear both;
+      animation-timeline: --ai-media;
+      animation-range: entry 0% cover 75%;
+    }
+  }
+}
+
+@keyframes ai-badge-scroll {
+  from {
+    transform: translateY(var(--ai-badge-offset));
+  }
+
+  to {
+    transform: translateY(calc(-1 * var(--ai-badge-offset)));
+  }
+}
+
+body:has(main > .home-hero) main > .feature-split-container.founder-message {
+  background: url('./figma-home-founder.webp') center / cover no-repeat;
+}
+
+@media (width >= 1024px) {
+  body:has(main > .home-hero) main > .founder-message:has(+ .technology-capabilities) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder {
+    padding-block-end: 0;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder .feature-split-media {
+    margin-block-end: -96px;
+  }
+}
+
+@media (width >= 1280px) {
+  .home-ai .feature-split {
+    padding-block: 137px;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder {
+    padding-block-start: 120px;
+  }
+}
+
+@media (width >= 1440px) {
+  .home-ai .feature-split > div {
+    min-block-size: 557px;
+  }
+
+  .home-ai .feature-split .feature-split-media {
+    align-self: start;
+    width: 392px;
+    min-block-size: 454px;
+    margin: 53px 0 0 -2px;
+  }
+
+  .home-ai .feature-split .feature-split-media > p:has(picture) {
+    margin-block-start: 0;
+  }
+
+  .home-ai .feature-split .feature-split-media img {
+    height: 436px;
+    object-fit: cover;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder {
+    padding-block-start: 139px;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder .feature-split-media {
+    width: 472px;
+    margin-block-end: -99px;
+    margin-inline-start: -30px;
+  }
+
+  .founder-message:has(+ .technology-capabilities) .feature-split.founder .feature-split-media img {
+    height: 626px;
+    object-fit: cover;
+  }
+}
+
+@media (width >= 1440px) {
+  .home-ai .feature-split .feature-split-media::before {
+    box-sizing: border-box;
+    inset: 27px auto auto -124px;
+    align-items: end;
+    width: 290px;
+    min-height: 73px;
+    padding: 8px 12px 15px 128px;
+    background:
+      url('./customer-avatars.webp') left 14px center / 104px auto no-repeat,
+      url('./figma-home-ai-rating-stars.svg') left 128px top 17px / 74px auto no-repeat,
+      white;
+    font-size: 16px;
+  }
+
+  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+    box-sizing: border-box;
+    inset: auto -121px -52px auto;
+    width: 243px;
+    min-height: 178px;
+    padding: 9px 8px;
+    background: white;
+    color: var(--text-color);
+    text-align: center;
+  }
+
+  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon))::before {
+    width: 100%;
+  }
 }
