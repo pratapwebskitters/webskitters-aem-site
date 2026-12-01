@@ -316,12 +316,25 @@ main > .ai-service-cards-container:has(.cases) {
 @media (width >= 1260px) {
   .ai-service-cards:is(.cases, .expertise) {
     position: relative;
+    grid-template:
+      "intro" auto
+      "cards" auto / minmax(0, 1fr);
+  }
+
+  .ai-service-cards:is(.cases, .expertise) .ai-service-cards-intro {
+    grid-area: intro;
+  }
+
+  .ai-service-cards:is(.cases, .expertise) .ai-service-cards-track {
+    grid-area: cards;
   }
 
   .ai-service-cards .ai-service-cards-controls {
     position: absolute;
     z-index: 1;
-    inset: 57% -56px auto;
+    inset: 0 -56px;
+    grid-area: cards;
+    align-items: center;
     justify-content: space-between;
     pointer-events: none;
   }
