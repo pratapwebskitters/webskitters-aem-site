@@ -9,7 +9,6 @@ export default function decorate(block) {
   decorateCarousel(block, 'ai-service-cards', label, { cycleWhenFit: true });
   const track = block.querySelector('.ai-service-cards-track');
   if (!track) return;
-  if (variant === 'expertise') track.children[1]?.classList.add('is-highlighted');
   enableMouseDrag(track);
 
   const controls = block.querySelector('.ai-service-cards-controls');

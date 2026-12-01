@@ -255,9 +255,11 @@ main > .ai-service-cards-container:has(.cases) {
   box-shadow: 0 16px 28px #1c579017;
 }
 
-.ai-service-cards.expertise .ai-service-cards-card.is-highlighted {
-  color: white;
-  background: url('./expertise-card.webp') center / cover no-repeat, #092951;
+@media (hover: hover) {
+  .ai-service-cards.expertise .ai-service-cards-card:hover {
+    color: white;
+    background: url('./expertise-card.webp') center / cover no-repeat, #092951;
+  }
 }
 
 .ai-service-cards.expertise .ai-service-cards-track {
