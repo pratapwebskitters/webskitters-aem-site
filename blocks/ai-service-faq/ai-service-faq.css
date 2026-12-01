@@ -16,7 +16,8 @@ main > .ai-service-faq-container {
   padding: clamp(25px, 4vw, 58px);
   border-radius: 20px 20px 0 0;
   color: white;
-  background: linear-gradient(135deg, #02173722, #03224d9c),
+  background: radial-gradient(ellipse at 0% 100%, #06448bba, transparent 72%),
+    linear-gradient(115deg, #051b4380, #010711cb),
     url('./faq-panel.webp') center / cover no-repeat, #051d41;
   display: grid;
   align-items: center;
