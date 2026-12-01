@@ -102,7 +102,7 @@ main > .form-container {
   }
 }
 
-main:has(> :is(.home-hero, .ai-service-banner-container, .work-panels-container)) > .form-container {
+main:has(> :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container)) > .form-container {
   --section-background-opacity: 0;
 
   background: url('./figma-home-form.webp') center / cover no-repeat;
@@ -112,7 +112,7 @@ main:has(> .ai-service-banner-container) > .form-container {
   padding-block: clamp(38px, 6vw, 96px) clamp(52px, 8vw, 128px);
 }
 
-main:has(> :is(.ai-service-banner-container, .work-panels-container)) > .form-container {
+main:has(> :is(.ai-service-banner-container, .work-panels-container, .ux-design-container)) > .form-container {
   background-image: linear-gradient(white, transparent clamp(36px, 5vw, 80px)),
     url('./figma-home-form.webp');
   background-size: 100% 100%, cover;
@@ -122,7 +122,7 @@ main:has(> :is(.ai-service-banner-container, .work-panels-container)) > .form-co
   padding-inline: clamp(24px, 3vw, 44px);
 }
 
-main:has(> :is(.home-hero, .ai-service-banner-container, .work-panels-container)) .form.form-home > div > div:not(.form-panel) {
+main:has(> :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container)) .form.form-home > div > div:not(.form-panel) {
   background: url('./figma-home-form-panel.webp') center / cover no-repeat;
 }
 

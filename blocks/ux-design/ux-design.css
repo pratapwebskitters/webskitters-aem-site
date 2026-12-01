@@ -1,0 +1,526 @@
+main:has(> .ux-design-container) {
+  --content-width: 1140px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+}
+
+main > .ux-design-container {
+  margin: 0;
+  overflow: clip;
+}
+
+.ux-design {
+  display: grid;
+  gap: 24px;
+  padding-block: clamp(48px, 7vw, 120px);
+}
+
+.ux-design :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.ux-design h2 {
+  font-size: clamp(30px, 2.85vw, 46px);
+}
+
+.ux-design h3 {
+  font-size: clamp(17px, 1.25vw, 20px);
+}
+
+.ux-design p {
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.5;
+}
+
+.ux-design h2 + p,
+.ux-design h3 + p {
+  margin-block-start: 12px;
+}
+
+.ux-design em {
+  color: var(--brand-cyan);
+  font-style: normal;
+}
+
+.ux-design p:has(> a.button) {
+  margin-block-start: 22px;
+}
+
+.ux-design a.button.primary {
+  gap: 12px;
+  color: white;
+}
+
+.ux-design a.button.primary::after {
+  width: 14px;
+  height: 14px;
+  background: currentcolor;
+  mask: url('/icons/webskitters/hero-cta-arrow.svg') center / contain no-repeat;
+  content: '';
+}
+
+.ux-design a.button.primary:is(:hover, :focus-visible) {
+  border-color: var(--brand-orange);
+  color: white;
+  background-color: var(--brand-orange);
+}
+
+.ux-design a.button.primary:is(:hover, :focus-visible)::after {
+  transform: rotate(45deg);
+}
+
+.ux-design :is(img, picture) {
+  display: block;
+}
+
+.ux-design > :first-child,
+.ux-design :is(h2, h3) {
+  min-width: 0;
+}
+
+.ux-design :is(.button, p) {
+  overflow-wrap: break-word;
+}
+
+main > .ux-design-container:has(.ux-design.banner) {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #08082d;
+}
+
+.ux-design.banner > div {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+}
+
+.ux-design.banner h1 {
+  margin-block-end: 20px;
+  font-size: clamp(34px, 3.3vw, 54px);
+  line-height: 1.1;
+}
+
+.ux-design.banner em {
+  color: var(--brand-orange);
+}
+
+.ux-design.banner img {
+  width: 100%;
+}
+
+main > .ux-design-container:has(.ux-design.offerings) {
+  background: linear-gradient(#ffffffb8, #ffffffd9),
+    url('./artwork/ui-ux-interface-bdr.webp') center / cover no-repeat,
+    url('./artwork/ui-ux-interface-blur2.webp') right center / auto 80% no-repeat, white;
+}
+
+.ux-design.offerings > :not(:first-child, :last-child),
+.ux-design.models > :not(:first-child) {
+  display: grid;
+  min-width: 0;
+  min-height: 278px;
+  padding: clamp(18px, 1.7vw, 26px);
+  border: 1px solid #85d4f96b;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 24px 48px #15558f26;
+}
+
+.ux-design.offerings > :not(:first-child, :last-child):is(:hover, :focus-within),
+.ux-design.models > :not(:first-child):is(:hover, :focus-within) {
+  color: white;
+  background: #061936 url('./artwork/technological-card-bg.webp') center / cover no-repeat;
+}
+
+.ux-design :is(h1, h2, h3) {
+  color: inherit;
+}
+
+.ux-design :is(.icon, h3) {
+  margin-block-start: 0;
+}
+
+.ux-design:is(.offerings, .models) img {
+  width: 58px;
+  height: 58px;
+  margin-block-end: 12px;
+  object-fit: contain;
+}
+
+.ux-design.offerings > :last-child,
+.ux-design.elements > :last-child {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+main > .ux-design-container:has(.ux-design.approach) {
+  background: linear-gradient(#fff 0%, #ffffffd1 19%, #ebf0f9b0 44%, #fff 100%),
+    url('./artwork/approach-bg2.webp') center / cover no-repeat, #eaf0f9;
+}
+
+.ux-design.approach > :first-child,
+.ux-design.models > :first-child,
+.ux-design.elements > :first-child {
+  grid-column: 1 / -1;
+  text-align: center;
+}
+
+.ux-design.approach > :first-child p,
+.ux-design.elements > :first-child p {
+  max-width: 82ch;
+  margin-inline: auto;
+}
+
+.ux-design.approach > :last-child {
+  display: grid;
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+  margin-block-start: 36px;
+}
+
+.ux-design.approach > :last-child > :first-child {
+  position: relative;
+  isolation: isolate;
+}
+
+.ux-design.approach > :last-child > :first-child::before {
+  position: absolute;
+  z-index: -1;
+  inset: 20% 35% 0 -20%;
+  background: url('./artwork/uiux-our-aprch-lft-shp.webp') left center / contain no-repeat;
+  content: '';
+}
+
+.ux-design.approach img {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.ux-design.approach ol {
+  counter-reset: steps;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ux-design.approach li {
+  counter-increment: steps;
+  position: relative;
+  min-width: 0;
+  padding: 13px 18px 13px 82px;
+  border-radius: 18px;
+}
+
+.ux-design.approach li.is-centered {
+  background: white;
+  box-shadow: 0 18px 46px #225a8626;
+}
+
+.ux-design.approach li::after {
+  position: absolute;
+  inset-block: 63px -19px;
+  inset-inline-start: 35px;
+  border-inline-start: 2px dotted #aec9ea;
+  pointer-events: none;
+  content: '';
+}
+
+.ux-design.approach li::before {
+  position: absolute;
+  z-index: 1;
+  inset: 15px auto auto 12px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--brand-cyan);
+  font-weight: 600;
+  content: counter(steps, decimal-leading-zero);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ux-design.approach li:last-child::after {
+    content: none;
+  }
+
+  .ux-design.approach li:nth-child(2) {
+    background: white;
+    box-shadow: 0 18px 46px #225a8626;
+  }
+}
+
+.ux-design :is(.ux-design-steps-repeat, .ux-design-steps-toggle) {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ux-design .ux-design-steps {
+    position: relative;
+    min-width: 0;
+    padding-inline-end: 18px;
+    overflow: clip;
+  }
+
+  .ux-design .ux-design-steps-track {
+    display: grid;
+    grid-template-rows: auto 0;
+    animation: ux-design-steps-up 24s linear infinite;
+  }
+
+  .ux-design .ux-design-steps-track ol {
+    padding-block-end: 4px;
+  }
+
+  .ux-design .ux-design-steps-repeat {
+    display: grid;
+    align-self: start;
+  }
+
+  .ux-design .ux-design-steps-toggle {
+    position: absolute;
+    inset: 4% 0;
+    inset-inline-start: auto;
+    display: block;
+    width: 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: linear-gradient(#bed4ef, #bed4ef) center / 2px 100% no-repeat;
+    cursor: pointer;
+  }
+
+  .ux-design .ux-design-steps-toggle::after {
+    position: absolute;
+    inset: 30% auto auto calc(50% - 1.5px);
+    width: 3px;
+    height: 25%;
+    border-radius: 3px;
+    background: var(--brand-cyan);
+    content: '';
+  }
+
+  .ux-design .ux-design-steps:is(.is-paused, :hover, :focus-within) .ux-design-steps-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes ux-design-steps-up {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+main > .ux-design-container:has(.ux-design.project) {
+  color: white;
+  background: url('./artwork/discuss-shp-rgt3.webp') right bottom / min(35%, 515px) auto no-repeat,
+    url('./artwork/discuss-shp-rgt2.webp') right top / 20% auto no-repeat,
+    radial-gradient(ellipse at 92% 74%, #234cb4, transparent 58%),
+    radial-gradient(ellipse at 3% 54%, #254bbd, transparent 52%),
+    linear-gradient(#02060d, #0a315c);
+}
+
+.ux-design.project > div {
+  display: grid;
+  align-items: center;
+  gap: clamp(30px, 2.5vw, 42px);
+}
+
+.ux-design.project > div > :first-child {
+  position: relative;
+  aspect-ratio: 1.62;
+  background: url('./artwork/lets-discuss-dots.webp') right top / 14% auto no-repeat,
+    url('./artwork/discuss-shp-lft1.webp') left center / 48% auto no-repeat;
+}
+
+main > .ux-design-container:has(.ux-design.models) {
+  background: linear-gradient(transparent 65%, white),
+    url('./artwork/uiux-model-bgshp.webp') center / cover no-repeat, #f8fcff;
+}
+
+.ux-design.models {
+  max-width: 925px;
+  margin-inline: auto;
+}
+
+.ux-design.models > :not(:first-child) > div {
+  display: grid;
+  align-content: start;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.ux-design.tools {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 28px;
+}
+
+.ux-design.tools > :first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  gap: 24px;
+}
+
+.ux-design.tools > :not(:first-child) {
+  text-align: center;
+}
+
+.ux-design.tools > :not(:first-child) p {
+  display: grid;
+  width: min(100%, 100px);
+  margin: 0 auto 14px;
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 14px 48px #25608623;
+}
+
+.ux-design.tools img {
+  width: 46%;
+  height: auto;
+}
+
+.ux-design.tools h3 {
+  font-size: 14px;
+}
+
+main > .ux-design-container:has(.ux-design.elements) {
+  background: linear-gradient(140deg, #edf0fc90, #fff2 65%, #ffffff80),
+    url('./artwork/core-element-bg-img.webp') center / cover no-repeat, #f5fbff;
+}
+
+.ux-design.elements {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+}
+
+.ux-design.elements > :first-child {
+  margin-block-end: 32px;
+}
+
+.ux-design.elements > :not(:first-child, :last-child) {
+  display: grid;
+  min-height: clamp(146px, 13.5vw, 215px);
+  place-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  text-align: center;
+  background: #e8eef9aa;
+}
+
+.ux-design.elements > :nth-child(even):not(:last-child) {
+  background: white;
+}
+
+.ux-design.elements img {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}
+
+.ux-design.elements h3 {
+  font-size: 16px;
+}
+
+@media (width >= 650px) {
+  .ux-design.offerings {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ux-design.offerings > :first-child {
+    grid-column: span 2;
+  }
+
+  .ux-design.models {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ux-design.elements {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 900px) {
+  body:has(.ux-design.banner) header .header {
+    background: linear-gradient(#080b21dd, #080b2122);
+  }
+
+  body:has(.ux-design.banner) main {
+    margin-block-start: calc(-1 * var(--nav-height));
+  }
+
+  .ux-design.banner {
+    padding: 0;
+  }
+
+  .ux-design.banner > div {
+    box-sizing: border-box;
+    min-height: 690px;
+    grid-template-columns: minmax(0, 725px) minmax(0, 1fr);
+    padding-block-start: var(--nav-height);
+  }
+
+  .ux-design.banner > div > :last-child {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    mask-image: linear-gradient(90deg, transparent 12%, #000 59%);
+  }
+
+  .ux-design.banner > div > :last-child :is(p, picture, img) {
+    height: 100%;
+  }
+
+  .ux-design.banner img {
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .ux-design.offerings {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ux-design.approach > :last-child {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  }
+
+  .ux-design.models > :first-child {
+    width: min(1140px, calc(100vw - 2 * var(--page-gutter)));
+    justify-self: center;
+  }
+
+  .ux-design.project > div,
+  .ux-design.tools > :first-child {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ux-design.tools {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}
+
+.ux-design.project .ux-design-artwork p {
+  position: absolute;
+}
+
+.ux-design.project .ux-design-artwork img {
+  width: 100%;
+  height: auto;
+}
+
+.ux-design.project .ux-design-artwork p:nth-child(1) { inset: 11% auto auto 20%; width: 42%; }
+.ux-design.project .ux-design-artwork p:nth-child(2) { inset: 15% auto auto 26%; width: 29%; }
+.ux-design.project .ux-design-artwork p:nth-child(3) { inset: 24% auto auto 26%; width: 29%; }
+.ux-design.project .ux-design-artwork p:nth-child(4) { inset: 52% auto auto 26%; width: 29%; }
+.ux-design.project .ux-design-artwork p:nth-child(5) { inset: 64% auto auto 26%; width: 29%; }
+.ux-design.project .ux-design-artwork p:nth-child(6) { inset: 37% auto auto 2%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(7) { inset: 53% auto auto 2%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(8) { inset: 37% auto auto 12%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(9) { inset: 53% auto auto 12%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(10) { inset: 55% auto auto 61%; width: 38%; }
+.ux-design.project .ux-design-artwork p:nth-child(11) { inset: 4% auto auto 41%; width: 31%; }
