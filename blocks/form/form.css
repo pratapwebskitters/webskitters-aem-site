@@ -110,6 +110,9 @@ main:has(> :is(.home-hero, .ai-service-banner-container, .work-panels-container)
 
 main:has(> .ai-service-banner-container) > .form-container {
   padding-block: clamp(38px, 6vw, 96px) clamp(52px, 8vw, 128px);
+}
+
+main:has(> :is(.ai-service-banner-container, .work-panels-container)) > .form-container {
   background-image: linear-gradient(white, transparent clamp(36px, 5vw, 80px)),
     url('./figma-home-form.webp');
   background-size: 100% 100%, cover;

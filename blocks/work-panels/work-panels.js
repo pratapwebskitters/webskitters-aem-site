@@ -61,14 +61,24 @@ function decorateStack(block) {
   select(0);
 }
 
+function decorateHero(block) {
+  const image = block.querySelector('img');
+  if (!image) return;
+  image.loading = 'eager';
+  image.fetchPriority = 'high';
+
+  const original = new URL(image.src);
+  if (!/^media_[a-f0-9]+\./i.test(original.pathname.split('/').pop())) return;
+
+  // The authored hero is already a compressed WebP. Use the original AEM
+  // upload to avoid a second lossy encode and preserve detail on dense screens.
+  original.search = '';
+  image.src = original.href;
+  image.closest('picture')?.querySelectorAll('source').forEach((source) => source.remove());
+}
+
 export default function decorate(block) {
-  if (block.classList.contains('hero')) {
-    const image = block.querySelector('img');
-    if (image) {
-      image.loading = 'eager';
-      image.fetchPriority = 'high';
-    }
-  }
+  if (block.classList.contains('hero')) decorateHero(block);
   if (block.classList.contains('stack')) decorateStack(block);
   if (block.classList.contains('stories')) {
     decorateCarousel(block, 'work-panels', 'Client success stories', { cycleWhenFit: true });

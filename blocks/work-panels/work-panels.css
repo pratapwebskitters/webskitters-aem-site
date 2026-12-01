@@ -4,11 +4,36 @@ main > .work-panels-container {
 }
 
 main > .work-panels-container:has(.engineering) {
-  background: url('./behind-bg.webp') center / cover no-repeat, #f6f9ff;
+  background: linear-gradient(transparent 55%, white 98%),
+    url('./behind-bg.webp') center / cover no-repeat, white;
 }
 
 main > .work-panels-container:has(.stack) {
-  background: var(--surface-ice-texture);
+  background: url('./arsenal-waves.svg') center top / 100% auto no-repeat,
+    linear-gradient(170deg, #ebeff8 30%, #e5f1fa);
+}
+
+main:has(> .work-panels-container) > .ai-service-awards-container {
+  background: linear-gradient(180deg, #f4fdfd, white 80%);
+}
+
+main:has(> .work-panels-container) .ai-service-awards {
+  padding-block: clamp(48px, 6.4vw, 102px) clamp(24px, 3.25vw, 52px);
+}
+
+main:has(> .work-panels-container) .ai-service-awards > :first-child {
+  max-width: min(100%, 790px);
+}
+
+main:has(> .work-panels-container) > .accordion-container {
+  --section-background-opacity: 0;
+
+  padding-block: clamp(26px, 3.25vw, 52px) clamp(30px, 3.75vw, 60px);
+  background: white;
+}
+
+main:has(> .work-panels-container) > .form-container {
+  padding-block-start: clamp(32px, 3.75vw, 60px);
 }
 
 main > .work-panels-container:has(.stories) {
@@ -286,7 +311,20 @@ main > .work-panels-container:has(.stories) {
 @media (width >= 768px) {
   .work-panels.engineering {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 24px;
+    gap: 34px 24px;
+    padding-block-end: clamp(60px, 8.25vw, 132px);
+  }
+
+  .work-panels.engineering > :first-child {
+    margin-block-end: 14px;
+  }
+
+  .work-panels.stack {
+    padding-block-end: clamp(60px, 7.25vw, 116px);
+  }
+
+  .work-panels.stories {
+    row-gap: clamp(20px, 2.25vw, 36px);
   }
 
   .work-panels .work-panels-switcher {
@@ -419,4 +457,8 @@ main > .work-panels-container:has(.work-panels.hero) {
     object-fit: cover;
     object-position: right center;
   }
+}
+
+main:has(> .work-panels-container) .ai-service-awards h2 {
+  max-width: none;
 }
