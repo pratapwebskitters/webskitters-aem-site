@@ -95,7 +95,7 @@ async function loadForm(schema, panel, status) {
   panel.removeAttribute('aria-busy');
 }
 
-function decorateHomeContact(block, panel) {
+function decorateContactCard(block, panel) {
   block.classList.add('form-home');
   const intro = [...panel.parentElement.children].find((element) => element !== panel);
   const stats = intro?.querySelector('ul');
@@ -169,8 +169,9 @@ export default function decorate(block) {
   const panel = link.closest('.form > div > div');
   const schema = link.href;
   panel.classList.add('form-panel');
-  if (document.querySelector('main > .home-hero') && new URL(schema).pathname === '/contact-form.json') {
-    decorateHomeContact(block, panel);
+  const usesContactCard = document.querySelector('main > :is(.home-hero, .ai-service-banner-container)');
+  if (usesContactCard && new URL(schema).pathname === '/contact-form.json') {
+    decorateContactCard(block, panel);
   }
   link.closest('p')?.remove();
   const status = document.createElement('p');

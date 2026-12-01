@@ -102,13 +102,17 @@ main > .form-container {
   }
 }
 
-body:has(main > .home-hero) main > .form-container {
+main:has(> :is(.home-hero, .ai-service-banner-container)) > .form-container {
   --section-background-opacity: 0;
 
   background: url('./figma-home-form.webp') center / cover no-repeat;
 }
 
-body:has(main > .home-hero) .form > div > div:not(.form-panel) {
+.form.form-home > div > div {
+  padding-inline: clamp(24px, 3vw, 44px);
+}
+
+main:has(> :is(.home-hero, .ai-service-banner-container)) .form.form-home > div > div:not(.form-panel) {
   background: url('./figma-home-form-panel.webp') center / cover no-repeat;
 }
 
@@ -156,10 +160,6 @@ body:has(main > .home-hero) main > .accordion-container + .form-container {
 .form-home::after {
   inset: -57px -87px auto auto;
   background-image: url('./figma-home-contact-dots-right.svg');
-}
-
-body:has(main > .home-hero) .form.form-home > div > div {
-  padding-inline: clamp(24px, 3vw, 44px);
 }
 
 .form-home .form-contact-metrics {
