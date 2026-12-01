@@ -14,7 +14,7 @@ main > .team-banner-container {
 
 main > .team-banner-container:has(.recruitment) {
   color: var(--text-color);
-  background: linear-gradient(#e9f0f9bf, #e9f0f9bf),
+  background: linear-gradient(#e9f0f999, #e9f0f999),
     url('./join-wts-bg.webp') center / cover no-repeat, #e9f0f9;
 }
 
@@ -138,15 +138,15 @@ main > .team-banner-container:has(.recruitment) {
     grid-template-rows: auto 1fr;
     align-items: start;
     row-gap: 0;
-    padding-block-end: 94px;
+    padding-block: clamp(70px, 6.6vw, 105px) 88px;
   }
 
   .team-banner.recruitment > div::before {
     position: absolute;
     z-index: -1;
     inset: 15% 21% 8% 20%;
-    background: url('./dot-img.svg') 87% 14% / 52px auto no-repeat,
-      url('./join-wts-lyr-1.webp') 30% 52% / 165px auto no-repeat,
+    background: url('./dot-img.svg') 74% 14% / 52px auto no-repeat,
+      url('./join-wts-lyr-1.webp') 19% 52% / 165px auto no-repeat,
       url('./join-wts-lyr-2.webp') center / contain no-repeat;
     pointer-events: none;
     content: '';
