@@ -63,13 +63,9 @@ main > .ai-service-banner-container:has(.project) {
 }
 
 .ai-service-banner a.button:any-link {
+  column-gap: 12px;
   background: #00a6dc;
   color: white;
-}
-
-.ai-service-banner a.button:any-link::after {
-  margin-inline-start: 12px;
-  content: '↗';
 }
 
 @media (width >= 900px) {
