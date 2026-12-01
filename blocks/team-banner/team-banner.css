@@ -1,0 +1,169 @@
+main:has(> .team-banner-container) {
+  --content-width: 1140px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+}
+
+main > .team-banner-container {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: 0;
+  color: white;
+  background: #08082d;
+}
+
+main > .team-banner-container:has(.recruitment) {
+  color: var(--text-color);
+  background: linear-gradient(#e9f0f999, #e9f0f999),
+    url('./join-wts-bg.webp') center / cover no-repeat, #e9f0f9;
+}
+
+.team-banner > div {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding-block: clamp(50px, 7vw, 112px);
+}
+
+.team-banner h1,
+.team-banner h2 {
+  margin: 0;
+  line-height: 1.14;
+}
+
+.team-banner h1 {
+  font-size: clamp(34px, 3.2vw, 52px);
+}
+
+.team-banner h2 {
+  font-size: clamp(31px, 2.8vw, 45px);
+}
+
+.team-banner h1 em {
+  color: var(--brand-orange);
+  font-style: normal;
+}
+
+.team-banner :is(h1, h2) + p {
+  max-width: 58ch;
+  margin-block: 18px;
+}
+
+.team-banner > div > :nth-child(n+2) p {
+  margin: 0;
+}
+
+.team-banner picture {
+  display: block;
+}
+
+.team-banner img {
+  display: block;
+  width: 100%;
+}
+
+.team-banner.recruitment img {
+  border-radius: clamp(12px, 1.25vw, 20px);
+}
+
+.team-banner a.button.primary {
+  gap: 12px;
+  color: white;
+}
+
+.team-banner a.button.primary::after {
+  width: 14px;
+  height: 14px;
+  background: currentcolor;
+  mask: url('/icons/webskitters/hero-cta-arrow.svg') center / contain no-repeat;
+  content: '';
+}
+
+.team-banner a.button.primary:is(:hover, :focus-visible) {
+  border-color: var(--brand-orange);
+  background-color: var(--brand-orange);
+}
+
+.team-banner a.button.primary:is(:hover, :focus-visible)::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .team-banner a.button.primary {
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  .team-banner a.button.primary::after {
+    transition: transform 200ms ease;
+  }
+}
+
+@media (width < 900px) {
+  .team-banner.recruitment > div {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .team-banner.recruitment > div > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width >= 900px) {
+  .team-banner:not(.recruitment) > div {
+    min-height: 584px;
+    grid-template-columns: minmax(0, 640px) 1fr;
+    box-sizing: border-box;
+  }
+
+  .team-banner:not(.recruitment) > div > :nth-child(2) {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .team-banner:not(.recruitment) > div > :nth-child(2) :is(p, picture, img) {
+    display: block;
+    height: 100%;
+  }
+
+  .team-banner:not(.recruitment) img {
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .team-banner.recruitment > div {
+    position: relative;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 286px) minmax(0, 445px);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    row-gap: 0;
+    padding-block: clamp(70px, 6.6vw, 105px) 88px;
+  }
+
+  .team-banner.recruitment > div::before {
+    position: absolute;
+    z-index: -1;
+    inset: 15% 21% 8% 20%;
+    background: url('./dot-img.svg') 74% 14% / 52px auto no-repeat,
+      url('./join-wts-lyr-1.webp') 19% 52% / 165px auto no-repeat,
+      url('./join-wts-lyr-2.webp') center / contain no-repeat;
+    pointer-events: none;
+    content: '';
+  }
+
+  .team-banner.recruitment > div > :first-child {
+    grid-area: 1 / 1 / 2 / 3;
+    max-width: 572px;
+  }
+
+  .team-banner.recruitment > div > :nth-child(2) {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+
+  .team-banner.recruitment > div > :nth-child(3) {
+    grid-area: 1 / 3 / 3 / 4;
+    align-self: end;
+  }
+}

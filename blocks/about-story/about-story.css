@@ -1,0 +1,160 @@
+main > .about-story-container {
+  margin: 0;
+  overflow: clip;
+  background: radial-gradient(ellipse at 16% 90%, #dcecff, transparent 38%),
+    radial-gradient(ellipse at 95% 100%, #edfcff, transparent 45%), white;
+}
+
+.about-story {
+  padding-block: clamp(60px, 6.25vw, 100px);
+}
+
+.about-story h2 {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(32px, 2.75vw, 44px);
+}
+
+.about-story h2 em {
+  color: var(--brand-cyan);
+  font-style: normal;
+}
+
+.about-story .about-story-years {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  margin-block: clamp(30px, 4vw, 66px) 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  background: linear-gradient(#dce2ef, #dce2ef) center 6px / 100% 2px no-repeat;
+}
+
+.about-story .about-story-years[hidden] {
+  display: none;
+}
+
+.about-story .about-story-years button {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 0 0 8px;
+  border: 0;
+  color: #536682;
+  background: transparent;
+  font: 600 16px var(--heading-font-family);
+  cursor: pointer;
+}
+
+.about-story .about-story-years button::before {
+  width: 40px;
+  height: 12px;
+  border-radius: 10px;
+  background: #e2eafa;
+  content: '';
+}
+
+.about-story .about-story-years button[aria-pressed='true'] {
+  color: #007aab;
+}
+
+.about-story .about-story-years button[aria-pressed='true']::before {
+  background: var(--brand-cyan);
+}
+
+.about-story .about-story-milestone {
+  position: relative;
+  display: grid;
+  align-items: center;
+  gap: 34px;
+  margin-block-start: clamp(38px, 5.5vw, 88px);
+}
+
+.about-story .about-story-milestone[hidden] {
+  display: none;
+}
+
+.about-story .about-story-milestone > :first-child {
+  position: relative;
+}
+
+.about-story .about-story-milestone > :first-child::before {
+  position: absolute;
+  top: -12%;
+  left: -16%;
+  z-index: 0;
+  width: 50%;
+  height: 70%;
+  background: url('./story-ring.png') left top / contain no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.about-story .about-story-milestone img {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.27;
+  border-radius: 25px;
+  object-fit: cover;
+  transform: rotate(8deg);
+}
+
+.about-story .about-story-milestone p {
+  margin: 0;
+}
+
+.about-story .about-story-milestone h3 {
+  position: relative;
+  margin: 0 0 22px;
+  color: #07264c;
+  font-size: clamp(92px, 13.8vw, 221px);
+  line-height: 0.95;
+  font-weight: 800;
+}
+
+@media (width >= 900px) {
+  .about-story .about-story-milestone {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+    gap: 90px;
+    min-height: 426px;
+    padding-inline: 14px 0;
+  }
+
+  .about-story .about-story-milestone::after {
+    position: absolute;
+    top: 4%;
+    inset-inline-end: -50px;
+    width: 62px;
+    height: 115px;
+    background: radial-gradient(circle, #4382bd50 1px, transparent 1.4px) 0 0 / 12px 12px;
+    pointer-events: none;
+    content: '';
+  }
+
+  .about-story .about-story-milestone h3 {
+    margin-inline-start: -110px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-story .about-story-milestone.about-story-enter:not([hidden]) {
+    animation: about-story-reveal 280ms ease-out both;
+  }
+}
+
+@keyframes about-story-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
