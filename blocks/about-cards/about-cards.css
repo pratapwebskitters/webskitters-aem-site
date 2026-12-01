@@ -131,9 +131,11 @@ main > .about-cards-container:has(.metrics) {
   font: 700 41px var(--heading-font-family);
 }
 
-.about-cards.values .about-cards-card:nth-of-type(3) {
-  color: white;
-  background: url('./value-hover.webp') center / cover no-repeat, #091d3c;
+@media (hover: hover) {
+  .about-cards.values .about-cards-card:hover {
+    color: white;
+    background: url('./value-hover.webp') center / cover no-repeat, #091d3c;
+  }
 }
 
 @media (width >= 680px) {
