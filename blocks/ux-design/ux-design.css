@@ -140,11 +140,15 @@ main > .ux-design-container:has(.ux-design.offerings) {
   margin-block-start: 0;
 }
 
-.ux-design:is(.offerings, .models) img {
+.ux-design:is(.offerings, .models) :is(img, .icon) {
   width: 58px;
   height: 58px;
-  margin-block-end: 12px;
   object-fit: contain;
+}
+
+.ux-design:is(.offerings, .models) .icon {
+  display: block;
+  margin-block-end: 12px;
 }
 
 .ux-design.offerings > :last-child,
@@ -416,11 +420,15 @@ main > .ux-design-container:has(.ux-design.elements) {
   background: white;
 }
 
-.ux-design.elements img {
+.ux-design.elements :is(img, .icon) {
   width: 76px;
   height: 76px;
-  margin: 0 auto 14px;
   object-fit: contain;
+}
+
+.ux-design.elements .icon {
+  display: block;
+  margin: 0 auto 14px;
 }
 
 .ux-design.elements h3 {
