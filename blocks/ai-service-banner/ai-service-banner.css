@@ -1,53 +1,70 @@
-main > .ai-service-banner-container {
-  margin: 0;
-  color: white;
-  background: radial-gradient(ellipse at 78% 60%, #12549e 0%, transparent 67%),
-    linear-gradient(130deg, #041126, #071c3d);
-}
-
 main:has(> .ai-service-banner-container) {
   --content-width: 1140px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
 }
 
-.ai-service-banner {
+main > .ai-service-banner-container {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
   overflow: clip;
+  color: white;
+  background: #060b29;
+}
+
+main > .ai-service-banner-container:has(.project) {
+  background:
+    radial-gradient(circle at 102% 31%, transparent 75px, #0f509268 77px 149px, transparent 151px),
+    repeating-linear-gradient(90deg, transparent 0 32px, #5485d025 33px, transparent 34px),
+    radial-gradient(ellipse at 73% 100%, #184ca1, transparent 68%), #031121;
 }
 
 .ai-service-banner > div {
   display: grid;
   align-items: center;
   gap: 24px;
-  padding-block: clamp(48px, 8vw, 125px);
+  padding-block: clamp(48px, 7vw, 112px);
 }
 
 .ai-service-banner h1 {
-  max-width: 19ch;
-  font-size: clamp(38px, 4.1vw, 65px);
-  line-height: 1.06;
-}
-
-.ai-service-banner h1 em {
-  color: var(--brand-orange);
-  font-style: normal;
+  max-width: 25ch;
+  margin-block: 0 22px;
+  font-size: clamp(36px, 3.55vw, 57px);
+  line-height: 1.08;
 }
 
 .ai-service-banner h2 {
-  color: inherit;
+  margin-block: 0 16px;
+  font-size: clamp(32px, 2.85vw, 46px);
+}
+
+.ai-service-banner em {
+  color: var(--brand-cyan);
+  font-style: normal;
+}
+
+.ai-service-banner h1 em {
+  display: block;
+  color: var(--brand-orange);
+}
+
+.ai-service-banner p {
+  max-width: 59ch;
 }
 
 .ai-service-banner > div > :nth-child(2) p {
+  max-width: none;
   margin: 0;
 }
 
 .ai-service-banner img {
   display: block;
   width: 100%;
-  border-radius: 20px;
 }
 
 .ai-service-banner a.button:any-link {
-  background: var(--brand-cyan);
-  color: #071c3d;
+  background: #00a6dc;
+  color: white;
 }
 
 .ai-service-banner a.button:any-link::after {
@@ -57,34 +74,44 @@ main:has(> .ai-service-banner-container) {
 
 @media (width >= 900px) {
   .ai-service-banner > div {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-columns: 1fr 0.78fr;
+    min-height: clamp(520px, 39vw, 665px);
+    box-sizing: border-box;
+  }
+
+  .ai-service-banner > div > :nth-child(2) {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 29%;
+  }
+
+  .ai-service-banner > div > :nth-child(2) :is(p, picture, img) {
+    display: block;
+    height: 100%;
+  }
+
+  .ai-service-banner img {
+    object-fit: cover;
+    object-position: right center;
+    mask-image: linear-gradient(90deg, transparent, #000 24%);
   }
 
   .ai-service-banner.project > div {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    column-gap: 64px;
+    grid-template-columns: 1fr 1fr;
+    min-height: clamp(405px, 31.5vw, 504px);
+    gap: 0;
+  }
+
+  .ai-service-banner.project > div > :first-child {
+    grid-column: 2;
   }
 
   .ai-service-banner.project > div > :nth-child(2) {
-    order: -1;
+    inset: 0 48% 0 0;
   }
 
-  .ai-service-banner:not(.project) img {
-    width: min(650px, calc(100% + 6vw));
-    max-width: none;
+  .ai-service-banner.project img {
+    object-position: left center;
+    mask-image: linear-gradient(270deg, transparent, #000 29%);
   }
-}
-
-main:has(> .ai-service-banner-container) > .logo-wall-container .logo-wall {
-  padding-block: clamp(48px, 7vw, 100px);
-}
-
-main:has(> .ai-service-banner-container) > .logo-wall-container h2 {
-  max-width: 23ch;
-  margin-inline: auto;
-}
-
-main:has(> .ai-service-banner-container) > .logo-wall-container h2 em {
-  color: var(--brand-cyan);
-  font-style: normal;
 }
