@@ -154,7 +154,7 @@ main > .work-panels-container:has(.stories) {
   overflow-wrap: anywhere;
 }
 
-.work-panels .work-panels-tech img {
+.work-panels .work-panels-tech :is(img, .icon) {
   width: 52px;
   height: 52px;
   object-fit: contain;
@@ -269,11 +269,14 @@ main > .work-panels-container:has(.stories) {
   background: var(--brand-cyan);
 }
 
-.work-panels.engineering > :where(:nth-child(n+2)) img {
+.work-panels.engineering > :where(:nth-child(n+2)) :is(img, .icon) {
   width: 82px;
   height: 82px;
-  margin-bottom: 30px;
   object-fit: contain;
+}
+
+.work-panels.engineering > :nth-child(n+2) p:first-child {
+  margin-bottom: 30px;
 }
 
 .work-panels.engineering > :nth-child(n+2) h3 {
