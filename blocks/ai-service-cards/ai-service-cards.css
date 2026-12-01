@@ -108,7 +108,7 @@ main > .ai-service-cards-container {
 .ai-service-cards-track {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: min(87%, 340px);
+  grid-auto-columns: 100%;
   gap: var(--card-gap);
   overflow-x: auto;
   scrollbar-width: none;
@@ -143,8 +143,9 @@ main > .ai-service-cards-container {
   font-size: 28px;
 }
 
+.ai-service-cards-controls button:last-child,
 .ai-service-cards-controls button[aria-disabled='true'] {
-  background: #e8eef5;
+  background: #f7faff;
 }
 
 @media (width >= 680px) {
@@ -162,17 +163,23 @@ main > .ai-service-cards-container {
   }
 }
 
+@media (width >= 680px) {
+  .ai-service-cards-track {
+    grid-auto-columns: calc((100% - var(--card-gap)) / 2);
+  }
+}
+
 @media (width >= 1050px) {
   .ai-service-cards.industries {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .ai-service-cards.cases .ai-service-cards-track {
-    grid-auto-columns: calc((100% - 2 * var(--card-gap)) / 2.5);
+    grid-auto-columns: calc((100% - 2 * var(--card-gap)) / 3);
   }
 
   .ai-service-cards.expertise .ai-service-cards-track {
-    grid-auto-columns: calc((100% - 3 * var(--card-gap)) / 3.5);
+    grid-auto-columns: calc((100% - 3 * var(--card-gap)) / 4);
   }
 }
 
@@ -246,7 +253,7 @@ main > .ai-service-cards-container:has(.cases) {
   box-shadow: 0 16px 28px #1c579017;
 }
 
-.ai-service-cards.expertise .ai-service-cards-card:nth-child(2) {
+.ai-service-cards.expertise .ai-service-cards-card.is-highlighted {
   color: white;
   background: url('./expertise-card.webp') center / cover no-repeat, #092951;
 }

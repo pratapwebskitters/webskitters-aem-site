@@ -1,4 +1,6 @@
-export default function decorateCarousel(block, name, label, { showControls = true } = {}) {
+export default function decorateCarousel(block, name, label, {
+  showControls = true, cycleWhenFit = false,
+} = {}) {
   const rows = [...block.children];
   const intro = rows.find((row) => row.querySelector('h2'));
   intro?.classList.add(`${name}-intro`);
@@ -29,7 +31,15 @@ export default function decorateCarousel(block, name, label, { showControls = tr
   });
   track.before(controls);
 
+  const fits = () => track.scrollWidth <= track.clientWidth + 2;
+
   function update() {
+    if (cycleWhenFit && fits()) {
+      previous.removeAttribute('aria-disabled');
+      next.removeAttribute('aria-disabled');
+      controls.hidden = false;
+      return;
+    }
     const first = cards[0].getBoundingClientRect();
     const last = cards.at(-1).getBoundingClientRect();
     const viewport = track.getBoundingClientRect();
@@ -38,11 +48,17 @@ export default function decorateCarousel(block, name, label, { showControls = tr
       ? first.right <= viewport.right + 2 : first.left >= viewport.left - 2));
     next.setAttribute('aria-disabled', String(rtl
       ? last.left >= viewport.left - 2 : last.right <= viewport.right + 2));
-    controls.hidden = track.scrollWidth <= track.clientWidth + 2;
+    controls.hidden = fits();
   }
 
   [previous, next].forEach((button, index) => {
     button.addEventListener('click', () => {
+      if (cycleWhenFit && fits()) {
+        if (index === 0) track.prepend(track.lastElementChild);
+        else track.append(track.firstElementChild);
+        cards.splice(0, cards.length, ...track.children);
+        return;
+      }
       if (button.getAttribute('aria-disabled') === 'true') return;
       const first = cards[0].getBoundingClientRect();
       const step = cards[1].getBoundingClientRect().left - first.left;
