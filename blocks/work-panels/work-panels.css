@@ -269,7 +269,7 @@ main > .work-panels-container:has(.stories) {
   background: var(--brand-cyan);
 }
 
-.work-panels.engineering > :nth-child(n+2) img {
+.work-panels.engineering > :where(:nth-child(n+2)) img {
   width: 82px;
   height: 82px;
   margin-bottom: 30px;
