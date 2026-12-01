@@ -136,3 +136,21 @@ main > .about-story-container {
     margin-inline-start: -110px;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-story .about-story-milestone.about-story-enter:not([hidden]) {
+    animation: about-story-reveal 280ms ease-out both;
+  }
+}
+
+@keyframes about-story-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

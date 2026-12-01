@@ -25,7 +25,11 @@ export default function decorate(block) {
     });
   }
 
-  buttons.forEach((button, index) => button.addEventListener('click', () => show(index)));
+  buttons.forEach((button, index) => button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    rows[index].classList.add('about-story-enter');
+    show(index);
+  }));
   rows[0].before(nav);
   show(0);
 }
