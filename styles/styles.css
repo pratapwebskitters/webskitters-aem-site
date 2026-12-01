@@ -336,7 +336,7 @@ main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, 
 main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible) {
   border-color: var(--brand-orange);
   background-color: var(--brand-orange);
-  color: var(--brand-navy);
+  color: white;
 }
 
 main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible)::after {
@@ -345,7 +345,7 @@ main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary:a
 
 @media (prefers-reduced-motion: no-preference) {
   main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, button.button.primary) {
-    transition: background-color 200ms ease, border-color 200ms ease, color 200ms ease;
+    transition: background-color 200ms ease, border-color 200ms ease;
   }
 
   main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, button.button.primary)::after {
