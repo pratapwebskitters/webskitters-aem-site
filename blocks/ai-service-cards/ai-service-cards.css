@@ -231,9 +231,11 @@ main > .ai-service-cards-container:has(.cases) {
   text-align: center;
 }
 
-.ai-service-cards.industries > :nth-child(7) {
-  background: white;
-  box-shadow: 0 20px 42px #1c579025;
+@media (hover: hover) {
+  .ai-service-cards.industries > :nth-child(n+2):hover {
+    background: white;
+    box-shadow: 0 20px 42px #1c579025;
+  }
 }
 
 .ai-service-cards.industries h3 {
