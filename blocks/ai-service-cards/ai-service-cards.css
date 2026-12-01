@@ -199,8 +199,9 @@ main > .ai-service-cards-container:has(.expertise) {
 main > .ai-service-cards-container:has(.cases) {
   color: white;
   background: url('./case-grid.webp') center top / 100% auto no-repeat,
-    radial-gradient(ellipse at 100% 64%, #204ea6, transparent 64%),
-    linear-gradient(#010712, #0a2b52);
+    radial-gradient(ellipse at 100% 62%, #2550ad 0%, transparent 67%),
+    radial-gradient(ellipse at 13% 56%, #163873 0%, transparent 50%),
+    linear-gradient(159deg, #01050c 8%, #06142c 46%, #0a2d58 100%);
 }
 
 .ai-service-cards.cases > :first-child h2 {
@@ -218,6 +219,20 @@ main > .ai-service-cards-container:has(.cases) {
   color: white;
   border: 1px solid #99c5ff40;
   background: linear-gradient(155deg, #214668, #246db055);
+}
+
+.ai-service-cards.cases .ai-service-cards-card p > a:has(img) {
+  display: block;
+  border-radius: 12px;
+}
+
+.ai-service-cards.cases .ai-service-cards-card a:any-link {
+  color: inherit;
+}
+
+.ai-service-cards.cases .ai-service-cards-card :is(p, h3) > a:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 3px;
 }
 
 .ai-service-cards.cases h3 {
