@@ -257,7 +257,8 @@ main > .ux-design-container:has(.ux-design.approach) {
   }
 }
 
-.ux-design :is(.ux-design-steps-repeat, .ux-design-steps-toggle) {
+.ux-design.approach .ux-design-steps-repeat,
+.ux-design .ux-design-steps-toggle {
   display: none;
 }
 
@@ -279,7 +280,7 @@ main > .ux-design-container:has(.ux-design.approach) {
     padding-block-end: 4px;
   }
 
-  .ux-design .ux-design-steps-repeat {
+  .ux-design.approach .ux-design-steps-repeat {
     display: grid;
     align-self: start;
   }
