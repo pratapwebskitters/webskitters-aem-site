@@ -160,3 +160,36 @@ main > .stats-grid-container.home-stats {
     transform: translateY(-25px);
   }
 }
+
+.home-stats .stats-grid strong {
+  min-inline-size: clamp(44px, 5vw, 62px);
+  text-align: center;
+}
+
+@media (width >= 1440px) {
+  .home-stats .stats-grid > div:not(.stats-grid-intro) {
+    --stats-circle-center: 70px;
+  }
+
+  .home-stats .stats-grid > div:nth-child(odd):not(.stats-grid-intro) {
+    --stats-circle-center: 81px;
+  }
+
+  .home-stats .stats-grid > div:nth-child(6):not(.stats-grid-intro) {
+    --stats-circle-center: 73px;
+  }
+
+  .home-stats .stats-grid > div:nth-child(7):not(.stats-grid-intro) {
+    --stats-circle-center: 70px;
+  }
+
+  .home-stats .stats-grid strong {
+    inline-size: calc(2 * (var(--stats-circle-center, 70px) - 15px));
+    white-space: nowrap;
+  }
+
+  .home-stats .stats-grid strong::before {
+    width: 78px;
+    background: rgb(0 166 255 / 10%);
+  }
+}
