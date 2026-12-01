@@ -1,6 +1,6 @@
 main > .ai-service-faq-container {
   margin: 0;
-  background: linear-gradient(#ffffff9c, #ffffff48),
+  background: linear-gradient(180deg, #ffffff9c, #ffffff48 65%, white),
     url('./faq-backdrop.webp') center top / cover no-repeat,
     linear-gradient(155deg, #d8f6fd, white 65%);
 }
@@ -9,7 +9,7 @@ main > .ai-service-faq-container {
   display: grid;
   align-items: stretch;
   gap: 0;
-  padding-block: clamp(54px, 8vw, 123px);
+  padding-block: clamp(54px, 7.25vw, 116px) clamp(20px, 2.25vw, 36px);
 }
 
 .ai-service-faq > :first-child {

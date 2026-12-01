@@ -8,7 +8,7 @@ main > .ai-service-awards-container {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
   gap: 24px;
-  padding-block: clamp(42px, 6vw, 108px) clamp(64px, 11vw, 190px);
+  padding-block: clamp(34px, 4.6vw, 74px) clamp(64px, 11.65vw, 186px);
   text-align: center;
 }
 
