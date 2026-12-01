@@ -1,0 +1,101 @@
+main:has(> .about-banner-container) {
+  --content-width: 1140px;
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+}
+
+main > .about-banner-container {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  margin: 0;
+  color: white;
+  background: #08082d;
+}
+
+.about-banner > div {
+  display: grid;
+  gap: 24px;
+  align-items: center;
+  padding-block: 56px;
+}
+
+.about-banner h1 {
+  margin: 0;
+  font-size: clamp(33px, 3.2vw, 52px);
+  line-height: 1.15;
+}
+
+.about-banner h1 em {
+  color: var(--brand-orange);
+  font-style: normal;
+}
+
+.about-banner h1 + p {
+  max-width: 59ch;
+}
+
+.about-banner img {
+  display: block;
+  width: 100%;
+}
+
+.about-banner > div > :nth-child(2) p {
+  margin: 0;
+}
+
+main:has(> .about-banner-container) .about-banner a.button.primary,
+main:has(> .about-banner-container) .about-cards a.button.primary {
+  gap: 12px;
+  color: white;
+}
+
+main:has(> .about-banner-container) :is(.about-banner, .about-cards) a.button.primary::after {
+  width: 14px;
+  height: 14px;
+  background: currentcolor;
+  mask: url('/icons/webskitters/hero-cta-arrow.svg') center / contain no-repeat;
+  content: '';
+}
+
+main:has(> .about-banner-container) :is(.about-banner, .about-cards) a.button.primary:is(:hover, :focus-visible) {
+  border-color: var(--brand-orange);
+  background-color: var(--brand-orange);
+}
+
+main:has(> .about-banner-container) :is(.about-banner, .about-cards) a.button.primary:is(:hover, :focus-visible)::after {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main:has(> .about-banner-container) :is(.about-banner, .about-cards) a.button.primary {
+    transition: background-color 200ms ease, border-color 200ms ease;
+  }
+
+  main:has(> .about-banner-container) :is(.about-banner, .about-cards) a.button.primary::after {
+    transition: transform 200ms ease;
+  }
+}
+
+@media (width >= 900px) {
+  main > .about-banner-container .about-banner > div {
+    min-height: 584px;
+    grid-template-columns: minmax(0, 810px) 1fr;
+    box-sizing: border-box;
+  }
+
+  .about-banner > div > :nth-child(2) {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+  }
+
+  .about-banner > div > :nth-child(2) :is(p, picture, img) {
+    display: block;
+    height: 100%;
+  }
+
+  .about-banner img {
+    object-fit: cover;
+    object-position: center;
+  }
+}
