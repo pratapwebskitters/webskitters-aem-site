@@ -33,7 +33,7 @@ export default function decorateAiPreviews(panel, featured) {
 
   let active;
   services.querySelectorAll('a[href]').forEach((link) => {
-    const path = new URL(link.href).pathname.replace(/\/$/, '');
+    const path = new URL(link.href).pathname.replace(/^\/services\//, '/').replace(/\/$/, '');
     const data = previews[path];
     if (!data) return;
     const show = () => {
