@@ -419,3 +419,18 @@ main .section.highlight {
     font-size: 16px;
   }
 }
+
+/* Blog */
+body:has(main:is(.blog-hub, .blog-post)) {
+  --content-width: 1140px;
+}
+
+.blog-hub .ux-design.banner p {
+  max-width: 515px;
+}
+
+@media (width >= 900px) {
+  .blog-hub .ux-design.banner > div {
+    min-height: clamp(490px, 44vw, 690px);
+  }
+}

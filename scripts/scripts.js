@@ -11,6 +11,7 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  getMetadata,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -195,6 +196,59 @@ export function decorateMain(main) {
   decorateButtons(main);
 }
 
+function decorateBlogPost(main) {
+  if (!/^\/blog\/(?!index\/?$)[\w-]+\/?$/.test(window.location.pathname)) return;
+  const heading = main.querySelector('h1');
+  const intro = heading?.closest('main > div');
+  if (!intro) return;
+  heading.textContent = heading.textContent.replace(/\s+[–—|]\s+Webskitters$/i, '');
+  main.classList.add('blog-post');
+  intro.classList.add('blog-post-intro');
+
+  const category = getMetadata('category');
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'blog-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  const links = document.createElement('ol');
+  [['Home', '/'], ['Blog', '/blog/'], [category, '']].filter(([label]) => label)
+    .forEach(([label, href]) => {
+      const item = document.createElement('li');
+      const entry = document.createElement(href ? 'a' : 'span');
+      entry.textContent = label;
+      if (href) entry.href = href;
+      item.append(entry);
+      links.append(item);
+    });
+  breadcrumb.append(links);
+  intro.prepend(breadcrumb);
+  if (category) {
+    const badge = document.createElement('p');
+    badge.className = 'blog-post-category';
+    badge.textContent = category;
+    heading.before(badge);
+  }
+
+  const bodySections = [...main.children].filter((section) => section !== intro && !section.querySelector('.fragment'));
+  bodySections.forEach((section) => section.classList.add('blog-post-content'));
+  const words = bodySections.map((section) => section.textContent.trim()).join(' ').split(/\s+/).filter(Boolean).length;
+  const byline = document.createElement('p');
+  byline.className = 'blog-post-byline';
+  const date = new Date(getMetadata('publication-date') || getMetadata('date'));
+  const dateLabel = Number.isNaN(date.valueOf()) ? '' : date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+  byline.textContent = [getMetadata('author'), dateLabel, `${Math.max(1, Math.ceil(words / 225))} min read`]
+    .filter(Boolean).join(' · ');
+  heading.after(byline);
+
+  if (!main.querySelector('a[href="/fragments/contact-form"]')) {
+    const link = document.createElement('a');
+    link.href = '/fragments/contact-form';
+    link.textContent = '/fragments/contact-form';
+    const contact = document.createElement('div');
+    contact.append(buildBlock('fragment', { elems: [link] }));
+    main.append(contact);
+  }
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -204,7 +258,16 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
+    if (main.querySelector('.blog-list')) main.classList.add('blog-hub');
+    decorateBlogPost(main);
     decorateMain(main);
+    if (main.classList.contains('blog-post')) {
+      const [{ default: layoutBlogArticle }] = await Promise.all([
+        import('./blog-article.js'),
+        loadCSS(`${window.hlx.codeBasePath}/blocks/blog-article/blog-article.css`),
+      ]);
+      layoutBlogArticle(main);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
