@@ -1,7 +1,7 @@
 /* eslint-env node */
 /* eslint import/no-extraneous-dependencies: ["error", { "devDependencies": true }] */
 /**
- * node scripts/import-blogs.mjs --limit 12 [--preview] [--update]
+ * node scripts/import-blogs.mjs [--limit 12] [--dry-run] [--update]
  * DA_TOKEN or .hlx/.da-token.json supplies the Adobe session.
  */
 import { createHash } from 'node:crypto';
@@ -14,18 +14,19 @@ const origin = 'https://www.webskitters.com';
 const da = `https://admin.da.live/source/${site}`;
 const content = `https://content.da.live/${site}`;
 const admin = `https://admin.hlx.page/preview/${site}/main`;
-const previewOrigin = 'https://main--webskitters-aem-site--pratapwebskitters.aem.page';
 const { values: args } = parseArgs({
   options: {
-    limit: { type: 'string', default: '12' },
+    limit: { type: 'string' },
+    'dry-run': { type: 'boolean' },
     preview: { type: 'boolean' },
     update: { type: 'boolean' },
   },
 });
-const limit = Number(args.limit);
-if (!Number.isSafeInteger(limit) || limit < 1) throw new Error('--limit must be a positive integer');
+const limit = args.limit === undefined ? Infinity : Number(args.limit);
+if (args.limit !== undefined && (!Number.isSafeInteger(limit) || limit < 1)) throw new Error('--limit must be a positive integer');
 
-const token = args.preview && (process.env.DA_TOKEN
+const persist = !args['dry-run'];
+const token = persist && (process.env.DA_TOKEN
   || JSON.parse(await readFile('.hlx/.da-token.json', 'utf8')).access_token);
 const headers = { Authorization: `Bearer ${token}` };
 const escape = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -34,7 +35,18 @@ const escape = (value = '') => String(value).replaceAll('&', '&amp;').replaceAll
 const slug = (url) => new URL(url, origin).pathname.split('/').filter(Boolean).pop();
 
 async function request(url, options) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(45000), ...options });
+  let response;
+  for (let attempt = 0; attempt < 4; attempt += 1) {
+    try {
+      // eslint-disable-next-line no-await-in-loop
+      response = await fetch(url, { signal: AbortSignal.timeout(45000), ...options });
+      if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 3) break;
+    } catch (error) {
+      if (attempt === 3) throw error;
+    }
+    // eslint-disable-next-line no-await-in-loop, no-promise-executor-return
+    await new Promise((resolve) => setTimeout(resolve, 1000 * 2 ** attempt));
+  }
   if (!response.ok) {
     throw new Error(`${response.status} ${url}: ${response.headers.get('x-error') || response.statusText}`);
   }
@@ -53,14 +65,15 @@ const imageTypes = new Map([
 ]);
 const uploads = new Map();
 function assetURL(value) {
-  const url = new URL(value, origin);
+  const url = URL.parse(value, origin);
+  if (!url) return '';
   return url.protocol === 'https:' && /^(www\.)?webskitters\.com$/.test(url.hostname)
     && url.pathname.startsWith('/wp-content/uploads/') ? url.href : '';
 }
 
 async function media(value) {
   const url = value && assetURL(value);
-  if (!url || !args.preview) return url || '';
+  if (!url || !persist) return url || '';
   if (!uploads.has(url)) {
     uploads.set(url, (async () => {
       const response = await request(url);
@@ -105,7 +118,8 @@ async function cleanArticle($, article, articleURL, knownPosts) {
     if (id) element.attr('id', id);
     if (name === 'img') element.attr({ src, alt: alt || '' });
     if (name === 'a' && href) {
-      const url = new URL(href, articleURL);
+      const url = URL.parse(href, articleURL);
+      if (!url) return;
       if (href.startsWith('#')) element.attr('href', href);
       else if (['https:', 'http:', 'mailto:', 'tel:'].includes(url.protocol)) {
         const internal = url.origin === origin && knownPosts.has(slug(url));
@@ -143,6 +157,7 @@ async function getPost(url, knownPosts) {
     return [tag.attr('name'), tag.attr('property')].includes(key);
   }).first().attr('content') || '';
   const title = meta('og:title');
+  const heading = $('.single-blog-article h1').first().text().trim() || title;
   if (!title || !article.length) throw new Error(`No article content found: ${url}`);
   const path = `/blog/${slug(url)}`;
   const date = meta('article:published_time');
@@ -165,60 +180,87 @@ async function getPost(url, knownPosts) {
     Date: date,
     'Publication Date': date,
   };
-  const html = document(`<div><h1>${escape(title)}</h1>${hero}${metadata(fields)}</div><div>${body}</div>`);
+  const html = document(`<div><h1>${escape(heading)}</h1>${hero}${metadata(fields)}</div><div>${body}</div>`);
   return {
     path, title, description, image, category, author, date, lastModified, html,
   };
 }
 
-async function save(path, bytes, type) {
-  const filename = path.endsWith('.json') ? path : `${path}.html`;
-  await writeFile(`content${filename}`, bytes);
-  if (!args.preview) return;
-  const existing = await fetch(da + filename, { headers });
-  if (existing.status === 404 || (existing.ok && args.update)) await put(filename, bytes, type);
-  else if (!existing.ok) throw new Error(`DA source status ${existing.status}: ${filename}`);
-  else throw new Error(`DA source already exists: ${filename}. Use --update to replace it.`);
-  await request(admin + path, { method: 'POST', headers });
+async function getInventory() {
+  const xml = { xmlMode: true };
+  const index = load(await (await request(`${origin}/sitemap.xml`)).text(), xml);
+  const sitemaps = index('sitemap > loc').map((_, node) => index(node).text().trim()).get()
+    .filter((url) => /^https:\/\/www\.webskitters\.com\/post-sitemap\d*\.xml$/.test(url));
+  if (!sitemaps.length) throw new Error('No WordPress post sitemap found');
+  const groups = await Promise.all(sitemaps.map(async (url) => {
+    const sitemap = load(await (await request(url)).text(), xml);
+    return sitemap('url > loc').map((_, node) => sitemap(node).text().trim()).get();
+  }));
+  const urls = [...new Set(groups.flat().map((url) => {
+    const path = new URL(url).pathname.replace(/\/$/, '');
+    if (!/^\/[a-z0-9-]+$/i.test(path)) throw new Error(`Unsupported WordPress path: ${url}`);
+    return origin + path;
+  }))];
+  if (!urls.length) throw new Error('The WordPress post inventory is empty');
+  return urls;
+}
+
+async function importPost(url, knownPosts) {
+  const path = `/blog/${slug(url)}`;
+  const filename = `${path}.html`;
+  if (persist) {
+    const existing = await fetch(da + filename, { headers });
+    if (!existing.ok && existing.status !== 404) throw new Error(`DA source ${existing.status}: ${path}`);
+    if (!existing.ok || args.update) {
+      const { html } = await getPost(url, knownPosts);
+      await put(filename, html, 'text/html');
+    }
+    await request(admin + path, { method: 'POST', headers });
+    return { source: new URL(url).pathname, path, skipped: existing.ok && !args.update };
+  }
+  const { html } = await getPost(url, knownPosts);
+  await writeFile(`content${filename}`, html);
+  return { source: new URL(url).pathname, path };
 }
 
 async function run() {
-  const $ = load(await (await request(`${origin}/blog`)).text());
-  const featured = $('.featured-blog-figure a').first().attr('href');
-  const listed = $('#post-container .each-popular-col').map((_, el) => $(el).find('a').first().attr('href')).get();
-  const urls = [...new Set([featured, ...listed].filter(Boolean))].slice(0, limit);
-  if (!urls.length || urls.length < limit) throw new Error(`The source listing contains only ${urls.length} posts`);
-  const postSlugs = new Set(urls.map(slug));
+  const urls = await getInventory();
+  const selected = urls.slice(0, limit);
+  const knownPosts = new Set(urls.map(slug));
   await mkdir('content/blog', { recursive: true });
   const records = [];
-  // Keep Adobe API write and image traffic bounded per article.
-  // eslint-disable-next-line no-restricted-syntax
-  for (const url of urls) {
-    // eslint-disable-next-line no-await-in-loop
-    const { html, ...post } = await getPost(url, postSlugs);
-    // eslint-disable-next-line no-await-in-loop
-    await save(post.path, html, 'text/html');
-    if (args.preview && post.image) {
-      // eslint-disable-next-line no-await-in-loop
-      const rendered = load(await (await request(`${previewOrigin}${post.path}.plain.html`)).text());
-      const image = rendered('img').first().attr('src');
-      if (!image || image === 'about:error') throw new Error(`AEM could not render the post image: ${post.path}`);
-      post.image = new URL(image, previewOrigin + post.path).pathname;
+  const failures = [];
+  let cursor = 0;
+  // eslint-disable-next-line no-console
+  console.log(`Migrating ${selected.length} of ${urls.length} WordPress sitemap posts`);
+  const worker = async () => {
+    while (cursor < selected.length) {
+      const url = selected[cursor];
+      cursor += 1;
+      try {
+        // eslint-disable-next-line no-await-in-loop
+        const post = await importPost(url, knownPosts);
+        records.push(post);
+        // eslint-disable-next-line no-console
+        console.log(`${post.skipped ? 'Existing' : 'Imported'} ${post.path} (${records.length}/${selected.length})`);
+      } catch (error) {
+        failures.push({ url, error: error.message });
+        // eslint-disable-next-line no-console
+        console.error(url, error.message);
+      }
     }
-    records.push(post);
-    // eslint-disable-next-line no-console
-    console.log(`Imported ${post.path}`);
-  }
-  const banner = await media($('.blog-banner-wrapper .inner-bnr-img img').attr('src'));
-  const hub = document(`
-<div><div class="ux-design banner"><div><div><h1>Our <em>Blogs</em></h1><p>Stay in the loop about all the emerging trends and innovative strategies in the world of technology. Explore deep insights and the latest breakthroughs to embrace the digital future.</p><p><strong><a href="#latest-posts">Explore Our Blogs</a></strong></p></div><div><p><img src="${escape(banner)}" alt=""></p></div></div></div>${metadata({ Title: 'Our Blogs | Webskitters' })}</div>
-<div><div class="blog-list"><div><div><a href="/query-index.json">Blog index</a></div></div><div><div><a href="${escape(records[0].path)}">Featured blog</a></div></div></div></div>
-<div><div class="fragment"><div><div><a href="/fragments/contact-form">/fragments/contact-form</a></div></div></div></div>`);
-  await save('/blog/index', hub, 'text/html');
-  const data = {
-    ':type': 'sheet', ':sheetname': 'data', total: records.length, offset: 0, limit: records.length, data: records,
   };
-  await save('/blog/preview-index.json', JSON.stringify(data, null, 2), 'application/json');
+  const progress = () => writeFile('content/blog/migration-results.json', JSON.stringify({
+    total: selected.length, records, failures,
+  }, null, 2));
+  const timer = setInterval(() => { progress().catch(() => {}); }, 15000);
+  try {
+    await Promise.all(Array.from({ length: 10 }, worker));
+  } finally {
+    clearInterval(timer);
+    await progress();
+  }
+  if (failures.length) process.exitCode = 1;
 }
 
 await run();
