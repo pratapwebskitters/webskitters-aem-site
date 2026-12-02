@@ -1,7 +1,7 @@
 /* eslint-env node */
 /* eslint import/no-extraneous-dependencies: ["error", { "devDependencies": true }] */
 /**
- * node scripts/import-blogs.mjs [--limit 12] [--dry-run] [--update]
+ * node scripts/import-blogs.mjs [--limit 12] [--dry-run] [--update] [--resume]
  * DA_TOKEN or .hlx/.da-token.json supplies the Adobe session.
  */
 import { createHash } from 'node:crypto';
@@ -19,6 +19,7 @@ const { values: args } = parseArgs({
     limit: { type: 'string' },
     'dry-run': { type: 'boolean' },
     preview: { type: 'boolean' },
+    resume: { type: 'boolean' },
     update: { type: 'boolean' },
   },
 });
@@ -179,11 +180,40 @@ async function getPost(url, knownPosts) {
     Author: author,
     Date: date,
     'Publication Date': date,
+    Robots: meta('robots'),
   };
   const html = document(`<div><h1>${escape(heading)}</h1>${hero}${metadata(fields)}</div><div>${body}</div>`);
   return {
     path, title, description, image, category, author, date, lastModified, html,
   };
+}
+
+async function archivePosts() {
+  const $ = load(await (await request(`${origin}/blog`)).text());
+  const cards = (page) => page('.each-popular-col').map((_, node) => page(node).find('a').first().attr('href')).get();
+  const urls = [$('.featured-blog-figure a').first().attr('href'), ...cards($)].filter(Boolean);
+  const control = $('#load-more');
+  const lastPage = Number(control.attr('data-max') || 1);
+  if (!urls.length || !Number.isSafeInteger(lastPage)) throw new Error('Unexpected WordPress archive markup');
+  for (let first = 2; first <= lastPage; first += 6) {
+    const length = Math.min(6, lastPage - first + 1);
+    // eslint-disable-next-line no-await-in-loop
+    const pages = await Promise.all(Array.from({ length }, async (_, i) => {
+      const body = new URLSearchParams({
+        action: 'load_more_blog_posts',
+        page: first + i,
+        initial: control.attr('data-initial'),
+        load_more: control.attr('data-loadmore'),
+        featured: control.attr('data-featured'),
+      });
+      const response = await request(`${origin}/wp-admin/admin-ajax.php`, { method: 'POST', body });
+      const result = await response.json();
+      if (!result.success) throw new Error(`WordPress archive page ${first + i} did not load`);
+      return cards(load(result.data.html));
+    }));
+    urls.push(...pages.flat());
+  }
+  return urls;
 }
 
 async function getInventory() {
@@ -196,7 +226,8 @@ async function getInventory() {
     const sitemap = load(await (await request(url)).text(), xml);
     return sitemap('url > loc').map((_, node) => sitemap(node).text().trim()).get();
   }));
-  const urls = [...new Set(groups.flat().map((url) => {
+  const archive = Number.isFinite(limit) ? [] : await archivePosts();
+  const urls = [...new Set([...groups.flat(), ...archive].map((url) => {
     const path = new URL(url).pathname.replace(/\/$/, '');
     if (!/^\/[a-z0-9-]+$/i.test(path)) throw new Error(`Unsupported WordPress path: ${url}`);
     return origin + path;
@@ -228,14 +259,20 @@ async function run() {
   const selected = urls.slice(0, limit);
   const knownPosts = new Set(urls.map(slug));
   await mkdir('content/blog', { recursive: true });
-  const records = [];
+  const reportPath = 'content/blog/migration-results.json';
+  const previous = args.resume && JSON.parse(await readFile(reportPath, 'utf8'));
+  const completed = new Set((previous?.records || []).map((record) => origin + record.source));
+  const selectedURLs = new Set(selected);
+  const records = (previous?.records || [])
+    .filter((record) => selectedURLs.has(origin + record.source));
+  const pending = selected.filter((url) => !completed.has(url));
   const failures = [];
   let cursor = 0;
   // eslint-disable-next-line no-console
   console.log(`Migrating ${selected.length} of ${urls.length} WordPress sitemap posts`);
   const worker = async () => {
-    while (cursor < selected.length) {
-      const url = selected[cursor];
+    while (cursor < pending.length) {
+      const url = pending[cursor];
       cursor += 1;
       try {
         // eslint-disable-next-line no-await-in-loop
@@ -250,7 +287,7 @@ async function run() {
       }
     }
   };
-  const progress = () => writeFile('content/blog/migration-results.json', JSON.stringify({
+  const progress = () => writeFile(reportPath, JSON.stringify({
     total: selected.length, records, failures,
   }, null, 2));
   const timer = setInterval(() => { progress().catch(() => {}); }, 15000);
