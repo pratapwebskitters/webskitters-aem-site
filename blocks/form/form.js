@@ -169,7 +169,8 @@ export default function decorate(block) {
   const panel = link.closest('.form > div > div');
   const schema = link.href;
   panel.classList.add('form-panel');
-  const usesContactCard = document.querySelector('main.blog-post, main > :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container)');
+  if (document.querySelector('main.case-study-detail')) block.id ||= 'case-contact';
+  const usesContactCard = document.querySelector('main:is(.blog-post, .case-study-detail, .case-studies-hub), main > :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container)');
   if (usesContactCard && new URL(schema).pathname === '/contact-form.json') {
     decorateContactCard(block, panel);
   }

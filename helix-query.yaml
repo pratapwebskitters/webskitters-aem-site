@@ -31,3 +31,36 @@ indices:
       lastModified:
         select: none
         value: headers["last-modified"]
+
+  case-studies:
+    include:
+      - /case-study/*
+    target: /case-studies-index.json
+    properties:
+      title:
+        selectFirst: head > meta[property="og:title"]
+        value: attribute(el, "content")
+      description:
+        selectFirst: head > meta[name="description"]
+        value: attribute(el, "content")
+      image:
+        selectFirst: .case-study-panel.hero > div:nth-child(3) img
+        value: attribute(el, "src")
+      clientLogo:
+        selectFirst: .case-study-panel.hero > div:nth-child(2) img
+        value: attribute(el, "src")
+      category:
+        selectFirst: head > meta[name="category"]
+        value: attribute(el, "content")
+      metrics:
+        selectFirst: head > meta[name="metrics"]
+        value: attribute(el, "content")
+      industry:
+        selectFirst: head > meta[name="industry"]
+        value: attribute(el, "content")
+      duration:
+        selectFirst: head > meta[name="duration"]
+        value: attribute(el, "content")
+      lastModified:
+        select: none
+        value: headers["last-modified"]

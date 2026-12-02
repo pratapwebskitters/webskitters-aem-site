@@ -249,6 +249,28 @@ function decorateBlogPost(main) {
   }
 }
 
+function buildCaseStudyBlocks(main) {
+  const path = window.location.pathname;
+  if (/^\/case-studies\/?$/.test(path)) main.classList.add('case-studies-hub');
+  const contactLink = main.querySelector('.fragment a[href="/fragments/contact-form"]');
+  if (!/^\/case-study\/[\w-]+\/?$/.test(path) || !main.querySelector('.case-study-panel.hero')) return;
+  main.classList.add('case-study-detail');
+  const related = document.createElement('div');
+  const block = buildBlock('case-studies-list', '');
+  block.classList.add('related');
+  related.append(block);
+  if (contactLink) {
+    contactLink.closest('main > div')?.before(related);
+    return;
+  }
+  const contact = document.createElement('div');
+  const link = document.createElement('a');
+  link.href = '/fragments/contact-form';
+  link.textContent = '/fragments/contact-form';
+  contact.append(buildBlock('fragment', { elems: [link] }));
+  main.append(related, contact);
+}
+
 /**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
@@ -260,6 +282,7 @@ async function loadEager(doc) {
   if (main) {
     if (main.querySelector('.blog-list')) main.classList.add('blog-hub');
     decorateBlogPost(main);
+    buildCaseStudyBlocks(main);
     decorateMain(main);
     if (main.classList.contains('blog-post')) {
       const [{ default: layoutBlogArticle }] = await Promise.all([

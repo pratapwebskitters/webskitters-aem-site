@@ -421,7 +421,7 @@ main .section.highlight {
 }
 
 /* Blog */
-body:has(main:is(.blog-hub, .blog-post)) {
+body:has(main:is(.blog-hub, .blog-post, .case-study-detail, .case-studies-hub)) {
   --content-width: 1140px;
 }
 
