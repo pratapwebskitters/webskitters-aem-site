@@ -321,11 +321,15 @@ main > .ux-design-container:has(.ux-design.approach) {
 
 main > .ux-design-container:has(.ux-design.project) {
   color: white;
-  background: url('./artwork/discuss-shp-rgt3.webp') right bottom / min(35%, 515px) auto no-repeat,
-    url('./artwork/discuss-shp-rgt2.webp') right top / 20% auto no-repeat,
-    radial-gradient(ellipse at 92% 74%, #234cb4, transparent 58%),
-    radial-gradient(ellipse at 3% 54%, #254bbd, transparent 52%),
-    linear-gradient(#02060d, #0a315c);
+  background: url('./artwork/discuss-shp-rgt3.webp') right bottom / min(29%, 460px) auto no-repeat,
+    url('./artwork/discuss-shp-rgt2.webp') right top / min(9%, 136px) auto no-repeat,
+    radial-gradient(ellipse at 96% 89%, #0753ab, transparent 52%),
+    radial-gradient(ellipse at 4% 77%, #104fb0, transparent 46%),
+    linear-gradient(#02060d, #062b54);
+}
+
+.ux-design.project {
+  padding-block: clamp(48px, 5vw, 80px);
 }
 
 .ux-design.project > div {
@@ -337,8 +341,21 @@ main > .ux-design-container:has(.ux-design.project) {
 .ux-design.project > div > :first-child {
   position: relative;
   aspect-ratio: 1.62;
-  background: url('./artwork/lets-discuss-dots.webp') right top / 14% auto no-repeat,
-    url('./artwork/discuss-shp-lft1.webp') left center / 48% auto no-repeat;
+  background: url('./artwork/lets-discuss-dots.webp') right 2% top 0 / 10% auto no-repeat;
+}
+
+.ux-design.project .ux-design-artwork::before {
+  position: absolute;
+  inset: 0 auto 0 -9%;
+  width: 58%;
+  background: url('./artwork/discuss-shp-lft1.webp') left center / 100% auto no-repeat;
+  pointer-events: none;
+  content: '';
+}
+
+.ux-design.project a.button.primary {
+  padding-inline: 24px;
+  font-weight: 500;
 }
 
 main > .ux-design-container:has(.ux-design.models) {
@@ -384,9 +401,16 @@ main > .ux-design-container:has(.ux-design.models) {
   box-shadow: 0 14px 48px #25608623;
 }
 
+.ux-design.tools p > :is(picture, img) {
+  width: 42%;
+}
+
 .ux-design.tools img {
-  width: 46%;
   height: auto;
+}
+
+.ux-design.tools picture img {
+  width: 100%;
 }
 
 .ux-design.tools h3 {
@@ -434,6 +458,20 @@ main > .ux-design-container:has(.ux-design.elements) {
 
 .ux-design.elements h3 {
   font-size: 16px;
+}
+
+@media (width < 650px) {
+  .ux-design.elements {
+    gap: 12px;
+  }
+
+  .ux-design.elements > :nth-child(4n):not(:last-child) {
+    background: #e8eef9aa;
+  }
+
+  .ux-design.elements > :nth-child(4n + 1):not(:first-child, :last-child) {
+    background: white;
+  }
 }
 
 @media (width >= 650px) {
@@ -503,7 +541,15 @@ main > .ux-design-container:has(.ux-design.elements) {
     justify-self: center;
   }
 
-  .ux-design.project > div,
+  .ux-design.project > div {
+    grid-template-columns: minmax(0, 48fr) minmax(0, 52fr);
+    gap: 24px;
+  }
+
+  .ux-design.project .ux-design-artwork {
+    transform: translateX(clamp(-110px, -7vw, -64px));
+  }
+
   .ux-design.tools > :first-child {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -522,14 +568,31 @@ main > .ux-design-container:has(.ux-design.elements) {
   height: auto;
 }
 
-.ux-design.project .ux-design-artwork p:nth-child(1) { inset: 11% auto auto 20%; width: 42%; }
-.ux-design.project .ux-design-artwork p:nth-child(2) { inset: 15% auto auto 26%; width: 29%; }
-.ux-design.project .ux-design-artwork p:nth-child(3) { inset: 24% auto auto 26%; width: 29%; }
-.ux-design.project .ux-design-artwork p:nth-child(4) { inset: 52% auto auto 26%; width: 29%; }
-.ux-design.project .ux-design-artwork p:nth-child(5) { inset: 64% auto auto 26%; width: 29%; }
+.ux-design.project > div > :last-child p {
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.ux-design.project .ux-design-artwork p:nth-child(1) { inset: 7% auto auto 17%; width: 47%; }
+.ux-design.project .ux-design-artwork p:nth-child(2) { inset: 15% auto auto 26%; width: 31%; }
+.ux-design.project .ux-design-artwork p:nth-child(3) { inset: 23% auto auto 26%; width: 31%; }
+.ux-design.project .ux-design-artwork p:nth-child(4) { inset: 54% auto auto 26%; width: 31%; }
+.ux-design.project .ux-design-artwork p:nth-child(5) { inset: 67% auto auto 26%; width: 31%; }
 .ux-design.project .ux-design-artwork p:nth-child(6) { inset: 37% auto auto 2%; width: 8%; }
-.ux-design.project .ux-design-artwork p:nth-child(7) { inset: 53% auto auto 2%; width: 8%; }
-.ux-design.project .ux-design-artwork p:nth-child(8) { inset: 37% auto auto 12%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(7) { inset: 37% auto auto 12%; width: 8%; }
+.ux-design.project .ux-design-artwork p:nth-child(8) { inset: 53% auto auto 2%; width: 8%; }
 .ux-design.project .ux-design-artwork p:nth-child(9) { inset: 53% auto auto 12%; width: 8%; }
 .ux-design.project .ux-design-artwork p:nth-child(10) { inset: 55% auto auto 61%; width: 38%; }
-.ux-design.project .ux-design-artwork p:nth-child(11) { inset: 4% auto auto 41%; width: 31%; }
+.ux-design.project .ux-design-artwork p:nth-child(11) { inset: 73% auto auto 64%; width: 25%; }
+
+.ux-design.project .ux-design-artwork::after {
+  position: absolute;
+  inset: 0;
+  background:
+    url('./artwork/project-image-card-1.png') 67% 0 / 35% auto no-repeat,
+    url('./artwork/project-image-card-2.png') 73% 8% / 35% auto no-repeat,
+    url('./artwork/project-image-card-3.png') 79% 16% / 35% auto no-repeat,
+    url('./artwork/project-connectors.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+  content: '';
+}
