@@ -90,8 +90,35 @@
 }
 
 .header .header-toggle {
+  position: relative;
   grid-area: 1 / 2;
+  width: 44px;
   min-height: 44px;
+}
+
+.header .header-toggle::before,
+.header .header-toggle::after {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 24px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentcolor;
+  translate: -50% -50%;
+  content: '';
+}
+
+.header .header-toggle::before {
+  box-shadow: 0 -7px currentcolor, 0 7px currentcolor;
+}
+
+.header .header-toggle[aria-expanded='true']::before {
+  box-shadow: none;
+  rotate: 45deg;
+}
+
+.header .header-toggle[aria-expanded='true']::after {
+  rotate: -45deg;
 }
 
 .header .header-links,
@@ -230,12 +257,6 @@
   object-fit: contain;
 }
 
-.header .header-mega-solutions > li > ul > li > :is(a, p) {
-  font-family: var(--body-font-family);
-  font-size: var(--body-font-size-s);
-  font-weight: 400;
-}
-
 .header .header-mega li::marker {
   color: var(--brand-cyan);
 }
@@ -316,9 +337,7 @@
     padding: 4px 18px 10px;
   }
 
-  .header .header-mega-solutions {
-    padding-block: 12px;
-  }
+
 }
 
 .header .header-brand a[href="/"]:not(:has(img)) {
@@ -515,5 +534,136 @@
 
   .header .header-announcement-copy-end {
     inset-inline-start: calc(100% + 32px);
+  }
+}
+
+.header .header-mega.header-mega-services > li > ul > li > :is(a, p) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  line-height: 1.25;
+}
+
+.header .header-mega.header-mega-services > li > ul > li > ul {
+  display: grid;
+  gap: 10px;
+  margin-block-start: 12px;
+  padding-inline-start: 56px;
+}
+
+.header .header-mega.header-mega-services .header-services-web > ul {
+  gap: 0;
+  list-style: none;
+}
+
+.header .header-mega.header-mega-services .header-services-web > ul > li {
+  margin: 0;
+  border-bottom: 1px dotted var(--border-color);
+}
+
+.header .header-mega.header-mega-services .header-services-web summary {
+  display: flex;
+  min-height: 53px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  list-style: none;
+}
+
+.header .header-mega.header-mega-services .header-services-web summary::-webkit-details-marker {
+  display: none;
+}
+
+.header .header-mega.header-mega-services .header-services-web summary::after {
+  flex: none;
+  font: 400 20px / 1 var(--body-font-family);
+  content: '+';
+}
+
+.header .header-mega.header-mega-services .header-services-web details[open] > summary::after {
+  content: '−';
+}
+
+.header .header-mega.header-mega-services .header-services-web details ul {
+  display: grid;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding-inline-start: 1em;
+}
+
+@media (width >= 1024px) {
+  .header .header-mega.header-mega-services {
+    --service-menu-width: 1141px;
+
+    box-sizing: border-box;
+    inset: calc(100% - 21px) max(var(--page-gutter), (100% - var(--service-menu-width)) / 2) auto;
+    height: min(688px, calc(100dvh - var(--nav-height) - var(--announcement-height) - 16px));
+    max-height: calc(100dvh - var(--nav-height) - var(--announcement-height) - 16px);
+    align-items: start;
+    gap: clamp(24px, 3.1vw, 50px);
+    padding: 32px 30px 26px;
+    box-shadow: 0 25px 48px rgb(0 0 0 / 30%);
+  }
+
+  .header .header-mega.header-mega-services > li > ul > li {
+    padding-block: 22px;
+  }
+
+  .header .header-mega.header-mega-services > li > ul > li:first-child {
+    padding-block-start: 8px;
+  }
+
+  .header .header-mega.header-mega-services > li > ul > li > :is(a, p) {
+    font-size: 20px;
+  }
+}
+
+
+.header .header-links .header-mega.header-mega-solutions > li > ul > li {
+  padding: 0;
+  border: 0;
+}
+
+.header .header-links .header-mega.header-mega-solutions > li > ul > li a:any-link {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  color: var(--text-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.header .header-links .header-mega.header-mega-solutions > li > ul > li img {
+  flex: 0 0 32px;
+}
+
+.header .header-links .header-mega.header-mega-solutions a:any-link:is(:hover, :focus-visible) {
+  background: white;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 22%);
+}
+
+@media (width >= 1024px) {
+  .header .header-mega.header-mega-solutions {
+    box-sizing: border-box;
+    inset: calc(100% - 21px) max(var(--page-gutter), (100% - 1141px) / 2) auto;
+    height: min(494px, calc(100dvh - var(--nav-height) - var(--announcement-height) - 16px));
+    align-items: start;
+    column-gap: clamp(20px, 3.75vw, 60px);
+    padding: 32px 22px 42px;
+  }
+
+  .header .header-links .header-mega.header-mega-solutions > li > ul > li a:any-link {
+    min-height: 60px;
+    box-sizing: border-box;
+  }
+
+  .header .header-mega.header-mega-solutions > li:nth-child(2) {
+    padding-block-start: 60px;
   }
 }

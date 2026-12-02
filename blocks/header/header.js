@@ -1,6 +1,7 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 import decorateAiPreviews from './ai-previews.js';
+import decorateServiceGroups from './service-groups.js';
 
 export default async function decorate(block) {
   const path = new URL(getMetadata('nav') || '/nav', window.location).pathname;
@@ -53,7 +54,6 @@ export default async function decorate(block) {
   toggle.className = 'header-toggle';
   toggle.setAttribute('aria-controls', tools ? 'header-links header-tools' : links.id);
   toggle.setAttribute('aria-expanded', 'false');
-  toggle.textContent = 'Menu';
   if (tools) tools.id = 'header-tools';
   row.append(toggle);
 
@@ -77,7 +77,7 @@ export default async function decorate(block) {
 
   function setDrawer(open) {
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Close' : 'Menu';
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
     links.hidden = mobile.matches && !open;
     if (tools) tools.hidden = links.hidden;
     if (!open) closeDisclosures();
@@ -98,6 +98,7 @@ export default async function decorate(block) {
     item.prepend(button);
     if (button.textContent === 'Services') {
       panel.classList.add('header-mega-services');
+      decorateServiceGroups(panel);
       panel.querySelectorAll(':scope > li > ul > li > :is(p:not(:has(a)), a), :scope > li > ul > li > p > a').forEach((label) => {
         const file = serviceIcons.get(label.textContent.trim());
         if (!file) return;
@@ -108,6 +109,16 @@ export default async function decorate(block) {
       });
     } else if (button.textContent === 'Solutions') {
       panel.classList.add('header-mega-solutions');
+      panel.querySelectorAll('a[href^="/solutions/"]').forEach((link) => {
+        const slug = link.getAttribute('href').match(/^\/solutions\/([a-z0-9-]+)\/?$/)?.[1];
+        if (!slug || link.querySelector('img')) return;
+        const icon = document.createElement('img');
+        icon.alt = '';
+        icon.loading = 'lazy';
+        icon.src = new URL(`../../icons/solutions/${slug}.svg`, import.meta.url).href;
+        icon.addEventListener('error', () => icon.remove(), { once: true });
+        link.prepend(icon);
+      });
     } else if (/^let[’']s talk ai$/i.test(button.textContent)) {
       panel.classList.add('header-mega-ai');
       const featured = panel.querySelector(':scope > li:has(img) > ul');
@@ -131,6 +142,7 @@ export default async function decorate(block) {
 
     panel.querySelectorAll(':scope > li > ul > li ul ul').forEach((list, groupIndex) => {
       const group = list.parentElement;
+      if (group.matches('details')) return;
       const details = document.createElement('details');
       const summary = document.createElement('summary');
       summary.textContent = [...group.childNodes]
