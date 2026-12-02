@@ -65,7 +65,8 @@ export function categorySlug(category) {
 export function getBlogPosts(endpoint = '/query-index.json') {
   const index = new URL(endpoint, window.location.origin);
   const preview = /(?:\.aem\.page|localhost)$/.test(window.location.hostname);
-  return preview
-    ? getPosts(new URL('/blog/preview-index.json', index)).catch(() => getPosts(index))
-    : getPosts(index);
+  if (!preview) return getPosts(index);
+  return getPosts(index).catch(() => []).then((posts) => (
+    posts.length ? posts : getPosts(new URL('/blog/preview-index.json', index))
+  ));
 }
