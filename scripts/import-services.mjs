@@ -194,7 +194,7 @@ async function run() {
   if (process.argv.includes('--list')) return;
   const prioritized = ['web-development', 'mobile-app-development', 'digital-marketing', 'internet-of-things', 'game-development']
     .map((slug) => `/services/${slug}`);
-  const ordered = [...new Set([...prioritized, ...paths])].filter((path) => path !== '/services/ui-ux-design');
+  const ordered = [...new Set([...prioritized, ...paths])].filter((path) => path.startsWith('/services/') && path !== '/services/ui-ux-design');
   const limitIndex = process.argv.indexOf('--limit');
   const limit = limitIndex === -1 ? ordered.length : Number(process.argv[limitIndex + 1]);
   if (!Number.isInteger(limit) || limit < 1) throw Error('--limit must be a positive integer');
