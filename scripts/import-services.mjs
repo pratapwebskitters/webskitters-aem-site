@@ -162,7 +162,7 @@ async function buildPage(path) {
       const rows = await Promise.all(items.map(async (node) => {
         const card = $(node);
         const image = card.find('img').first();
-        const label = variant === 'tools' ? copy(card.find('span, h3').last()) : '';
+        const label = variant === 'tools' ? copy(card.find('.tech-capabiltyhd, h3').last()) : '';
         return [(await art(image)) + prose($, card) + tag('h3', label)];
       }));
       if (variant === 'clients') {

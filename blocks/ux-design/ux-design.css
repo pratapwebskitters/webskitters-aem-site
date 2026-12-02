@@ -390,7 +390,7 @@ main > .ux-design-container:has(.ux-design.models) {
   text-align: center;
 }
 
-.ux-design.tools > :not(:first-child) p {
+.ux-design.tools > :not(:first-child) :is(p:has(> :is(picture, img)), div > picture) {
   display: grid;
   width: min(100%, 100px);
   margin: 0 auto 14px;
@@ -401,7 +401,7 @@ main > .ux-design-container:has(.ux-design.models) {
   box-shadow: 0 14px 48px #25608623;
 }
 
-.ux-design.tools p > :is(picture, img) {
+.ux-design.tools :is(p > :is(picture, img), div > picture > img) {
   width: 42%;
 }
 
@@ -409,7 +409,7 @@ main > .ux-design-container:has(.ux-design.models) {
   height: auto;
 }
 
-.ux-design.tools picture img {
+.ux-design.tools p picture img {
   width: 100%;
 }
 
