@@ -1,5 +1,5 @@
 export default function decorateCarousel(block, name, label, {
-  showControls = true, cycleWhenFit = false, itemsPerColumn = 1,
+  showControls = true, cycleWhenFit = false, itemsPerColumn = 1, loop = false,
 } = {}) {
   const rows = [...block.children];
   const intro = rows.find((row) => row.querySelector('h2'));
@@ -48,6 +48,12 @@ export default function decorateCarousel(block, name, label, {
     }
     const viewport = track.getBoundingClientRect();
     const rtl = getComputedStyle(track).direction === 'rtl';
+    if (loop && !fits()) {
+      previous.removeAttribute('aria-disabled');
+      next.removeAttribute('aria-disabled');
+      controls.hidden = false;
+      return;
+    }
     previous.setAttribute('aria-disabled', String(rtl
       ? first.right <= viewport.right + 2 : first.left >= viewport.left - 2));
     next.setAttribute('aria-disabled', String(rtl
@@ -68,7 +74,14 @@ export default function decorateCarousel(block, name, label, {
       if (!first || !adjacent) return;
       const step = adjacent.left - first.left;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      track.scrollBy({ left: step * (index === 0 ? -1 : 1), behavior: reduced ? 'auto' : 'smooth' });
+      const behavior = reduced ? 'auto' : 'smooth';
+      const scroll = index === 0 ? -step : step;
+      const edge = track.scrollWidth - track.clientWidth;
+      const position = Math.abs(track.scrollLeft);
+      const end = Math.sign(step) * edge;
+      if (loop && index === 0 && position <= 2) track.scrollTo({ left: end, behavior });
+      else if (loop && index === 1 && position >= edge - 2) track.scrollTo({ left: 0, behavior });
+      else track.scrollBy({ left: scroll, behavior });
     });
   });
   track.addEventListener('scroll', update, { passive: true });
