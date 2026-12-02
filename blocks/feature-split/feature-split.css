@@ -356,6 +356,7 @@ body:has(main > .home-hero) main > .feature-split-container.founder-message {
   .founder-message:has(+ .technology-capabilities) .feature-split.founder .feature-split-media img {
     height: 626px;
     object-fit: cover;
+    object-position: center top;
   }
 }
 
