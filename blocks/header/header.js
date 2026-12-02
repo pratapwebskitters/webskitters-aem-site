@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
+import decorateAiPreviews from './ai-previews.js';
 
 export default async function decorate(block) {
   const path = new URL(getMetadata('nav') || '/nav', window.location).pathname;
@@ -111,6 +112,20 @@ export default async function decorate(block) {
       panel.classList.add('header-mega-ai');
       const featured = panel.querySelector(':scope > li:has(img) > ul');
       featured?.classList.add('header-ai-featured');
+      const labels = [...panel.querySelectorAll(':scope > li > p')];
+      if (labels.length) {
+        const categories = document.createElement('li');
+        categories.className = 'header-ai-categories';
+        labels.forEach((label) => {
+          const link = label.querySelector('a');
+          const category = link || document.createElement('span');
+          if (!link) category.textContent = label.textContent;
+          categories.append(category);
+          label.remove();
+        });
+        panel.prepend(categories);
+      }
+      decorateAiPreviews(panel, featured);
     }
     disclosures.push({ button, panel });
 

@@ -1,8 +1,5 @@
 .footer {
-  background:
-    linear-gradient(165deg, #03132f 22%, rgb(1 16 42 / 87%) 60%, rgb(0 15 34 / 55%)),
-    url('./footer-texture.webp') center bottom / cover no-repeat,
-    #000f22;
+  background: #000f22 url('./figma-home-footer.webp') center / cover no-repeat;
   color: white;
   font-size: var(--body-font-size-s);
 }
@@ -174,50 +171,39 @@
   height: 20px;
 }
 
-.footer .offices h3 .icon {
-  display: block;
-  width: 64px;
-  height: 64px;
-  margin-bottom: 12px;
-}
-
 @media (width >= 600px) {
   .footer .footer-brand > .default-content-wrapper {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 }
 
-body:has(main > .home-hero) .footer {
-  background: url('./figma-home-footer.webp') center / cover no-repeat;
-}
-
-body:has(main > .home-hero) .footer .offices {
+.footer .offices {
   border-bottom-color: transparent;
   background-color: #001335;
 }
 
-body:has(main > .home-hero) .footer .offices + .cities {
+.footer .offices + .cities {
   box-shadow: inset 0 7px #0052ce;
 }
 
 @media (width >= 1280px) {
-  body:has(main > .home-hero) .footer .offices {
+  .footer .offices {
     padding-block: 66px 78px;
   }
 
-  body:has(main > .home-hero) .footer .cities {
-    padding-block: 66px 101px;
+  .footer .cities {
+    padding-block: 66px 58px;
   }
 
-  body:has(main > .home-hero) .footer .footer-brand > .default-content-wrapper {
+  .footer .footer-brand > .default-content-wrapper {
     padding-block: 38px 43px;
   }
 
-  body:has(main > .home-hero) .footer .footer-links {
-    padding-block: 62px;
+  .footer .footer-links {
+    padding-block: 44px 48px;
   }
 
-  body:has(main > .home-hero) .footer .footer-legal {
+  .footer .footer-legal {
     padding-block: 62px 110px;
   }
 }
@@ -278,15 +264,54 @@ body:has(main > .home-hero) .footer .offices + .cities {
 }
 
 @media (width >= 1280px) {
-  body:has(main > .home-hero) .footer .footer-legal:has(.footer-payment-badges) {
+  .footer .footer-legal:has(.footer-payment-badges) {
     padding-block: 0 118.5px;
   }
 }
 
 @media (width >= 1440px) {
-  body:has(main > .home-hero) .footer {
+  .footer {
     background-color: #000f22;
     background-position: center bottom;
     background-size: 100% calc(100% - 385px);
   }
+}
+
+.footer :is(.offices, .cities) h3 {
+  font-family: var(--body-font-family);
+  font-size: clamp(19px, 1.5vw, 24px);
+  font-weight: 500;
+}
+
+.footer .offices h3 .icon {
+  display: block;
+  width: min(100%, 102px);
+  height: 94px;
+  box-sizing: border-box;
+  margin-block-end: 10px;
+  padding-block-end: 20px;
+  border-block-end: 1px solid rgb(0 186 255 / 18%);
+}
+
+.footer .offices h3 .icon img {
+  width: auto;
+  max-width: 100%;
+  height: 70px;
+}
+
+.footer .footer-city-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(112px, 28%)), 1fr));
+  gap: 16px 12px;
+  margin-block-start: 24px;
+}
+
+.footer .footer-city-list li {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.footer :is(.footer-links, .footer-legal, .cities) {
+  font-size: 15px;
+  font-weight: 400;
 }

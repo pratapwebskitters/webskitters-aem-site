@@ -58,7 +58,7 @@
 }
 
 @media (width >= 680px) {
-  :root { --announcement-height: 46px; }
+  :root { --announcement-height: 56px; }
 }
 
 @media (width >= 1024px) {
