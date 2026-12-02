@@ -7,7 +7,9 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { parseArgs } from 'node:util';
+import bmp from 'bmp-js';
 import { load } from 'cheerio';
+import { PNG } from 'pngjs';
 
 const site = 'pratapwebskitters/webskitters-aem-site';
 const origin = 'https://www.webskitters.com';
@@ -69,7 +71,23 @@ function assetURL(value) {
   const url = URL.parse(value, origin);
   if (!url) return '';
   return url.protocol === 'https:' && /^(www\.)?webskitters\.com$/.test(url.hostname)
-    && url.pathname.startsWith('/wp-content/uploads/') ? url.href : '';
+    && url.pathname.startsWith('/wp-content/uploads/')
+    && !/\/image-placeholder\.svg$/i.test(url.pathname) ? url.href : '';
+}
+
+function convertBitmap(bytes) {
+  const pixels = Math.abs(bytes.readInt32LE(18) * bytes.readInt32LE(22));
+  if (!pixels || pixels > 24000000) throw new Error('Unsupported BMP dimensions');
+  const { width, height, data } = bmp.decode(bytes);
+  for (let i = 0; i < data.length; i += 4) {
+    const blue = data[i + 1];
+    const green = data[i + 2];
+    data[i] = data[i + 3];
+    data[i + 1] = green;
+    data[i + 2] = blue;
+    data[i + 3] = 255;
+  }
+  return PNG.sync.write({ width, height, data });
 }
 
 async function media(value) {
@@ -78,10 +96,13 @@ async function media(value) {
   if (!uploads.has(url)) {
     uploads.set(url, (async () => {
       const response = await request(url);
-      const type = response.headers.get('content-type')?.split(';')[0];
+      const format = response.headers.get('content-type')?.split(';')[0];
+      const bitmap = ['image/bmp', 'image/x-ms-bmp'].includes(format);
+      const type = bitmap ? 'image/png' : format;
       const ext = imageTypes.get(type);
       if (!ext) throw new Error(`Unsupported image type ${type}: ${url}`);
-      const bytes = Buffer.from(await response.arrayBuffer());
+      const raw = Buffer.from(await response.arrayBuffer());
+      const bytes = bitmap ? convertBitmap(raw) : raw;
       const name = createHash('sha256').update(bytes).digest('hex').slice(0, 24);
       const path = `/media/blog/${name}.${ext}`;
       const existing = await fetch(da + path, { headers });
