@@ -324,8 +324,8 @@ body:has(main > .home-hero) main :is(a.button.primary:any-link:not([aria-disable
   color: white;
 }
 
-/* Primary CTAs on Home and AI Services */
-main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, button.button.primary)::after {
+/* Primary CTAs on Home, AI Services and case study panels */
+:is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary, button.button.primary)::after {
   flex: 0 0 16px;
   height: 16px;
   background: currentcolor;
@@ -333,22 +333,22 @@ main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, 
   content: '';
 }
 
-main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible) {
+:is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible) {
   border-color: var(--brand-orange);
   background-color: var(--brand-orange);
   color: white;
 }
 
-main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible)::after {
+:is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary:any-link:not([aria-disabled='true']), button.button.primary:enabled):is(:hover, :focus-visible)::after {
   transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, button.button.primary) {
+  :is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary, button.button.primary) {
     transition: background-color 200ms ease, border-color 200ms ease;
   }
 
-  main:has(> :is(.home-hero, .ai-service-banner-container)) :is(a.button.primary, button.button.primary)::after {
+  :is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary, button.button.primary)::after {
     transition: transform 200ms ease;
   }
 }
@@ -424,6 +424,18 @@ main .section.highlight {
 body:has(main:is(.blog-hub, .blog-post, .case-study-detail, .case-studies-hub)) {
   --content-width: 1140px;
 }
+
+body:has(main.case-study-detail) {
+  --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+}
+
+@media (width >= 1440px) {
+  main.case-study-detail {
+    --content-width: min(84.375vw, 1620px);
+    --container-width: calc(var(--content-width) + 2 * var(--page-gutter));
+  }
+}
+
 
 .blog-hub .ux-design.banner p {
   max-width: 515px;

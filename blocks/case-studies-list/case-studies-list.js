@@ -5,7 +5,8 @@ function decorateRelated(block, studies) {
   const current = window.location.pathname.replace(/\/$/, '');
   const rest = studies.filter((study) => study.path !== current);
   if (!rest.length) return;
-  const heading = element('h2', '', 'More Case Studies');
+  const heading = element('h2', '', 'More ');
+  heading.append(element('span', 'case-related-accent', 'Case Studies'));
   const controls = element('div', 'case-related-controls');
   const track = element('div', 'case-related-track');
   track.setAttribute('aria-label', 'More case studies');

@@ -185,3 +185,29 @@
     gap: 32px;
   }
 }
+
+.case-study-detail > .section:has(.case-studies-list.related) {
+  background: url('../case-study-panel/artwork/morecasestudy-shape.webp') center bottom / cover no-repeat;
+}
+
+.case-studies-list.related .case-related-heading {
+  justify-content: center;
+}
+
+.case-studies-list.related .case-related-heading h2 {
+  margin-inline: auto;
+}
+
+.case-studies-list.related .case-related-accent {
+  color: var(--brand-cyan);
+}
+
+.case-studies-list.related :is(.case-card-logo, .case-card-metrics) {
+  display: none;
+}
+
+.case-studies-list.related .case-card-art {
+  margin: 14px 14px 0;
+  border-radius: 10px;
+  aspect-ratio: 16 / 9;
+}
