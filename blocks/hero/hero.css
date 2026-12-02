@@ -358,3 +358,39 @@ main > .home-hero.hero-container {
     text-transform: capitalize;
   }
 }
+
+@keyframes hero-text-entrance {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes hero-art-entrance {
+  from {
+    opacity: 0;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero.home .hero-ratings {
+    animation: hero-text-entrance 0.85s ease-out 0.05s backwards;
+  }
+
+  .hero.home h1 {
+    animation: hero-text-entrance 0.9s ease-out 0.18s backwards;
+  }
+
+  .hero.home h1 + p:not(:has(.button)) {
+    animation: hero-text-entrance 0.9s ease-out 0.32s backwards;
+  }
+
+  .hero.home p:has(.button):not(:focus-within) {
+    animation: hero-text-entrance 0.9s ease-out 0.45s backwards;
+  }
+
+  .hero.home .hero-art {
+    animation: hero-art-entrance 1s ease-out 0.2s backwards;
+  }
+}

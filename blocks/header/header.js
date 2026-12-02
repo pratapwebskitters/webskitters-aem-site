@@ -15,22 +15,35 @@ export default async function decorate(block) {
     sections[index]?.classList.add(`header-${name}`);
   });
 
-  const announcement = document.querySelector('main > .home-hero')
-    && sections[3]?.querySelector('.default-content-wrapper > p');
+  const announcement = sections[3]?.querySelector('.default-content-wrapper > p');
   if (announcement) {
     const line = document.createElement('div');
     line.className = 'header-announcement-line';
     announcement.before(line);
     line.append(announcement);
-    ['start', 'end'].forEach((side) => {
-      const copy = announcement.cloneNode(true);
-      copy.classList.add('header-announcement-copy', `header-announcement-copy-${side}`);
-      copy.inert = true;
-      copy.setAttribute('aria-hidden', 'true');
-      copy.removeAttribute('id');
-      copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
-      line.append(copy);
-    });
+
+    const resize = () => {
+      if (getComputedStyle(line).display !== 'flex') return;
+      const gap = parseFloat(getComputedStyle(line).columnGap);
+      const distance = announcement.getBoundingClientRect().width + gap;
+      if (!distance) return;
+      const count = Math.ceil(sections[3].clientWidth / distance) + 1;
+      while (line.children.length > count) line.lastElementChild.remove();
+      while (line.children.length < count) {
+        const copy = announcement.cloneNode(true);
+        copy.classList.add('header-announcement-copy');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.removeAttribute('id');
+        copy.querySelectorAll('[id]').forEach((element) => element.removeAttribute('id'));
+        copy.querySelectorAll('a').forEach((link) => { link.tabIndex = -1; });
+        line.append(copy);
+      }
+      line.style.setProperty('--announcement-distance', `${distance}px`);
+      line.style.setProperty('--announcement-duration', `${distance / 40}s`);
+    };
+    const observer = new ResizeObserver(resize);
+    observer.observe(sections[3]);
+    observer.observe(announcement);
   }
 
   const row = document.createElement('div');
@@ -83,9 +96,28 @@ export default async function decorate(block) {
     if (!open) closeDisclosures();
   }
 
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/';
   links.querySelectorAll('.default-content-wrapper > ul > li').forEach((item, index) => {
+    item.querySelectorAll('a[href]').forEach((link) => {
+      const url = new URL(link.href);
+      if (url.origin !== window.location.origin) return;
+      const linkPath = url.pathname.replace(/\/$/, '') || '/';
+      if (currentPath === linkPath && !url.hash) {
+        link.setAttribute('aria-current', 'page');
+      } else if (!link.closest('li > ul') && (
+        (linkPath === '/blog' && currentPath.startsWith('/blog/'))
+        || (linkPath === '/case-studies' && currentPath.startsWith('/case-study/'))
+      )) {
+        item.classList.add('header-current');
+      }
+    });
     const panel = item.querySelector(':scope > ul');
-    if (!panel) return;
+    if (!panel) {
+      item.addEventListener('pointerenter', (event) => {
+        if (!mobile.matches && event.pointerType === 'mouse') closeDisclosures();
+      });
+      return;
+    }
     panel.className = 'header-mega';
     panel.id = `header-mega-${index}`;
     const button = document.createElement('button');
@@ -153,14 +185,24 @@ export default async function decorate(block) {
       group.replaceChildren(details);
     });
 
-    button.addEventListener('click', () => {
-      const open = panel.hidden;
+    function setDisclosure(open) {
       closeDisclosures(button);
       button.setAttribute('aria-expanded', String(open));
       panel.hidden = !open;
+    }
+
+    button.addEventListener('click', () => setDisclosure(panel.hidden));
+    button.addEventListener('pointerenter', (event) => {
+      if (!mobile.matches && event.pointerType === 'mouse') setDisclosure(true);
     });
   });
 
+  row.addEventListener('pointerleave', (event) => {
+    if (!mobile.matches && event.pointerType === 'mouse') {
+      const focused = disclosures.find(({ panel }) => panel.contains(document.activeElement));
+      closeDisclosures(focused?.button);
+    }
+  });
   toggle.addEventListener('click', () => setDrawer(links.hidden));
   mobile.addEventListener('change', () => setDrawer(false));
   nav.addEventListener('keydown', (event) => {

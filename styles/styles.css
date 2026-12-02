@@ -345,11 +345,11 @@ body:has(main > .home-hero) main :is(a.button.primary:any-link:not([aria-disable
 
 @media (prefers-reduced-motion: no-preference) {
   :is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary, button.button.primary) {
-    transition: background-color 200ms ease, border-color 200ms ease;
+    transition: background-color 380ms ease, border-color 380ms ease;
   }
 
   :is(main:has(> :is(.home-hero, .ai-service-banner-container)), main.case-study-detail .case-study-panel) :is(a.button.primary, button.button.primary)::after {
-    transition: transform 200ms ease;
+    transition: transform 380ms ease;
   }
 }
 
@@ -444,5 +444,48 @@ body:has(main.case-study-detail) {
 @media (width >= 900px) {
   .blog-hub .ux-design.banner > div {
     min-height: clamp(490px, 44vw, 690px);
+  }
+}
+
+@keyframes motion-reveal {
+  from {
+    opacity: 0;
+    translate: 0 20px;
+  }
+}
+
+@keyframes motion-scroll-cue {
+  50% { transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  main .motion-reveal:not(:focus-within) {
+    animation: motion-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--motion-delay, 0ms) backwards;
+  }
+
+  .hero.home .hero-scroll-down {
+    animation: motion-scroll-cue 2.8s ease-in-out infinite;
+  }
+
+  main :is(a, button).button:is(.primary, .secondary)::after {
+    transition: translate 380ms ease-out;
+  }
+
+  main :is(a, button).button:is(.primary, .secondary):not(:disabled, [aria-disabled='true']):is(:hover, :focus-visible)::after {
+    translate: 2px -2px;
+  }
+
+  main :is(.case-study-carousel-card, .benefit-cards-card, .logo-wall.technology > div, .testimonials-card) {
+    transition: transform 380ms ease-out;
+  }
+
+  main :is(.case-study-carousel-card, .benefit-cards-card, .logo-wall.technology > div, .testimonials-card):focus-within {
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  main :is(.case-study-carousel-card, .benefit-cards-card, .logo-wall.technology > div, .testimonials-card):hover {
+    transform: translateY(-4px);
   }
 }

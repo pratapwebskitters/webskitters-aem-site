@@ -211,3 +211,29 @@ main > .services-container.home-services {
     min-block-size: 155px;
   }
 }
+
+@keyframes services-preview-fade {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .services .services-stage {
+    position: relative;
+  }
+
+  .services .services-preview-outgoing {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    pointer-events: none;
+    animation: services-preview-fade 380ms ease-out forwards;
+  }
+
+  .services .services-item button::after {
+    transition: transform 380ms ease-out;
+  }
+
+  .services .services-item:is(:hover, :focus-within) button::after {
+    transform: translate(2px, -50%) rotate(-12deg);
+  }
+}

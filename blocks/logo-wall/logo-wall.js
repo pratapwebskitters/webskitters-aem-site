@@ -27,7 +27,7 @@ function buildMarquee(track) {
     const distance = copies[0].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
     if (!distance) return;
     rail.style.setProperty('--logo-distance', `${distance}px`);
-    rail.style.setProperty('--logo-duration', `${distance / 52}s`);
+    rail.style.setProperty('--logo-duration', `${distance / 33.8}s`);
   };
   const observer = new ResizeObserver(resize);
   observer.observe(track);

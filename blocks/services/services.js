@@ -34,7 +34,20 @@ export default function decorate(block) {
   if (!controls.length) return;
   block.append(stage);
 
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let selectedMedia;
+  let outgoing;
   function select(active) {
+    if (selectedMedia && selectedMedia !== active.media && !motion.matches) {
+      outgoing?.remove();
+      outgoing = selectedMedia.cloneNode(true);
+      outgoing.classList.add('services-preview-outgoing');
+      outgoing.setAttribute('aria-hidden', 'true');
+      outgoing.inert = true;
+      outgoing.addEventListener('animationend', (event) => event.currentTarget.remove(), { once: true });
+      stage.append(outgoing);
+    }
+    selectedMedia = active.media;
     controls.forEach((control) => {
       const selected = control === active;
       control.button.setAttribute('aria-pressed', String(selected));
@@ -44,6 +57,13 @@ export default function decorate(block) {
 
   controls.forEach((control) => {
     control.button.addEventListener('click', () => select(control));
+    control.button.addEventListener('focus', () => select(control));
+    control.button.closest('.services-item').addEventListener('pointerenter', (event) => {
+      if (event.pointerType === 'mouse' || event.pointerType === 'pen') select(control);
+    });
+  });
+  motion.addEventListener('change', () => {
+    if (motion.matches) outgoing?.remove();
   });
   const featured = block.closest('.home-services')
     ? controls.find(({ button }) => /^ui\/ux design$/i.test(button.textContent.trim()))

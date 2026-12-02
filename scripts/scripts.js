@@ -306,6 +306,10 @@ async function loadLazy(doc) {
   const main = doc.querySelector('main');
   await loadSections(main);
 
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    import('./home-motion.js').then(({ default: revealSections }) => revealSections(main));
+  }
+
   const { hash } = window.location;
   const element = hash ? doc.getElementById(hash.substring(1)) : false;
   if (hash && element) element.scrollIntoView();
