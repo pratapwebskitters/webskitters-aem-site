@@ -99,6 +99,15 @@ main > .case-study-panel-container:has(.case-study-panel:is(.hero, .hub)) {
   color: white;
 }
 
+.case-study-panel.hub h1 em {
+  color: var(--brand-orange);
+  font-style: normal;
+}
+
+.case-study-panel.hub :is(.button.primary, .button.primary:hover) {
+  color: white;
+}
+
 .case-study-panel.hub > div:nth-child(2) p {
   max-width: 550px;
 }

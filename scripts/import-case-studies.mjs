@@ -244,8 +244,8 @@ async function run() {
   if (failures.length) throw new Error(failures.join('\n'));
   const banner = $('.inner-bnr-img img').first();
   const intro = $('.remarkable-portfolio-sec .heading-para-right');
-  const heroCopy = `${title('Case Studies', 1) + paragraph(textOf($('.inner-bnr-cont-wrp > p')))
-  }<p><strong><a href="#portfolio">Explore Case Studies</a></strong></p>`;
+  const heroCopy = `<h1>Case <em>Studies</em></h1>${paragraph(textOf($('.inner-bnr-cont-wrp > p')))}`
+    + '<p><strong><a href="#portfolio">Explore Case Studies</a></strong></p>';
   const hero = panel('hub', [await imageMarkup(banner), heroCopy]);
   const hub = `${withMetadata(hero, { Title: 'Case Studies | Webskitters' })
   }<div><div class="case-studies-list"><div><div><h2>Dive Into Webskitters’ <em>Remarkable Portfolio</em></h2>${
