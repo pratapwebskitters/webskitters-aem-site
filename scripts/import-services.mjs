@@ -44,7 +44,9 @@ function sanitizeSvg(bytes) {
   $('script, foreignObject, iframe, object, animate, animateMotion, set, style').remove();
   $('*').each((_, node) => {
     Object.entries(node.attribs).forEach(([key, value]) => {
-      if (/^on/i.test(key) || (/href$/i.test(key) && !value.startsWith('#'))
+      const embeddedPng = node.name === 'image' && /^(?:xlink:)?href$/i.test(key)
+        && /^data:image\/png;base64,iVBORw0KGgo[A-Za-z0-9+/]*={0,2}$/.test(value);
+      if (/^on/i.test(key) || (/href$/i.test(key) && !value.startsWith('#') && !embeddedPng)
         || /url\(\s*[^#]/i.test(value)) $(node).removeAttr(key);
     });
   });
@@ -152,9 +154,7 @@ async function buildPage(path) {
       const illustration = source.find('.ui-ux-our-aprch-main-img').first();
       sections.push(block('ux-design approach', [[intro], [await art(illustration), `<ol>${steps}</ol>`]]));
     } else if (variant === 'project') {
-      const pictures = await Promise.all(imageNodes(source.find('.lets-discuss-img-wpr, .project-sec-img').first())
-        .map((img) => art($(img))));
-      sections.push(block('ux-design project', [[pictures.join(''), intro + action]]));
+      sections.push(block('ux-design project', [['', intro + action]]));
     } else {
       const items = variant === 'clients'
         ? load(source.find('template[data-partner-fallback]').html() || '')(cards).toArray()
@@ -166,7 +166,7 @@ async function buildPage(path) {
         return [(await art(image)) + prose($, card) + tag('h3', label)];
       }));
       if (variant === 'clients') {
-        sections.push(block('ux-design tools', [[intro || '<h2>Clients We Have Worked With</h2>', ''], ...rows]));
+        sections.push(block('ux-design tools client-logos', [[intro || '<h2>Clients We Have Worked With</h2>', ''], ...rows]));
       } else {
         const start = variant === 'tools' ? [tag('h2', copy(source.find('h2').first())), source.find('.section-head p').map((_, p) => tag('p', copy($(p)))).get().join('')] : [intro];
         const end = ['offerings', 'elements'].includes(variant) ? [[action]] : [];

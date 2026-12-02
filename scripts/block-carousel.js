@@ -1,5 +1,5 @@
 export default function decorateCarousel(block, name, label, {
-  showControls = true, cycleWhenFit = false,
+  showControls = true, cycleWhenFit = false, itemsPerColumn = 1,
 } = {}) {
   const rows = [...block.children];
   const intro = rows.find((row) => row.querySelector('h2'));
@@ -40,8 +40,12 @@ export default function decorateCarousel(block, name, label, {
       controls.hidden = false;
       return;
     }
-    const first = cards[0].getBoundingClientRect();
-    const last = cards.at(-1).getBoundingClientRect();
+    const first = track.firstElementChild?.getBoundingClientRect();
+    const last = track.lastElementChild?.getBoundingClientRect();
+    if (!first || !last) {
+      controls.hidden = true;
+      return;
+    }
     const viewport = track.getBoundingClientRect();
     const rtl = getComputedStyle(track).direction === 'rtl';
     previous.setAttribute('aria-disabled', String(rtl
@@ -56,12 +60,13 @@ export default function decorateCarousel(block, name, label, {
       if (cycleWhenFit && fits()) {
         if (index === 0) track.prepend(track.lastElementChild);
         else track.append(track.firstElementChild);
-        cards.splice(0, cards.length, ...track.children);
         return;
       }
       if (button.getAttribute('aria-disabled') === 'true') return;
-      const first = cards[0].getBoundingClientRect();
-      const step = cards[1].getBoundingClientRect().left - first.left;
+      const first = track.firstElementChild?.getBoundingClientRect();
+      const adjacent = track.children[itemsPerColumn]?.getBoundingClientRect();
+      if (!first || !adjacent) return;
+      const step = adjacent.left - first.left;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       track.scrollBy({ left: step * (index === 0 ? -1 : 1), behavior: reduced ? 'auto' : 'smooth' });
     });

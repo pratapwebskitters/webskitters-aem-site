@@ -390,7 +390,7 @@ main > .ux-design-container:has(.ux-design.models) {
   text-align: center;
 }
 
-.ux-design.tools > :not(:first-child) :is(p:has(> :is(picture, img)), div > picture) {
+.ux-design.tools:where(:not(.client-logos)) > :not(:first-child) :is(p:has(> :is(picture, img)), div > picture) {
   display: grid;
   width: min(100%, 100px);
   margin: 0 auto 14px;
@@ -401,7 +401,7 @@ main > .ux-design-container:has(.ux-design.models) {
   box-shadow: 0 14px 48px #25608623;
 }
 
-.ux-design.tools :is(p > :is(picture, img), div > picture > img) {
+.ux-design.tools:where(:not(.client-logos)) :is(p > :is(picture, img), div > picture > img) {
   width: 42%;
 }
 
@@ -409,7 +409,7 @@ main > .ux-design-container:has(.ux-design.models) {
   height: auto;
 }
 
-.ux-design.tools p picture img {
+.ux-design.tools:where(:not(.client-logos)) p picture img {
   width: 100%;
 }
 
@@ -595,4 +595,109 @@ main > .ux-design-container:has(.ux-design.elements) {
     url('./artwork/project-connectors.svg') center / 100% 100% no-repeat;
   pointer-events: none;
   content: '';
+}
+
+
+main > .ux-design-container:has(.ux-design.client-logos) {
+  --container-width: 1860px;
+}
+
+.ux-design.tools.client-logos {
+  --logo-columns: 2;
+
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: clamp(28px, 4vw, 62px) clamp(8px, 2vw, 28px);
+}
+
+.ux-design.client-logos > .client-logos-intro {
+  display: block;
+  text-align: center;
+}
+
+.ux-design.client-logos .client-logos-track {
+  display: grid;
+  grid-area: 2 / 2;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc(100% / var(--logo-columns));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.ux-design.client-logos .client-logos-card {
+  box-sizing: border-box;
+  display: grid;
+  min-width: 0;
+  min-height: clamp(76px, 9vw, 170px);
+  padding: clamp(10px, 2vw, 24px);
+  place-items: center;
+  border-radius: clamp(12px, 1.5vw, 20px);
+  scroll-snap-align: start;
+}
+
+.ux-design.client-logos .client-logos-card:nth-child(even) {
+  background: #ebf1fd;
+}
+
+.ux-design.client-logos :where(p, picture, a):has(img) {
+  display: grid;
+  place-items: center;
+}
+
+.ux-design.tools.client-logos img {
+  display: block;
+  width: min(100%, 140px);
+  height: clamp(40px, 5vw, 85px);
+  object-fit: contain;
+}
+
+.ux-design.client-logos .client-logos-controls:not([hidden]) {
+  display: contents;
+}
+
+.ux-design.client-logos .client-logos-controls button {
+  display: grid;
+  grid-row: 2;
+  align-self: center;
+  width: clamp(28px, 3vw, 50px);
+  aspect-ratio: 1;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #ededed;
+  color: #303030;
+  font: 400 24px / 1 var(--body-font-family);
+  cursor: pointer;
+}
+
+.ux-design.client-logos .client-logos-controls button:first-child {
+  grid-column: 1;
+}
+
+.ux-design.client-logos .client-logos-controls button:last-child {
+  grid-column: 3;
+}
+
+.ux-design.client-logos .client-logos-controls button[aria-disabled='true'] {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ux-design.client-logos .client-logos-controls button:not([aria-disabled='true']):is(:hover, :focus-visible) {
+  background: var(--brand-cyan);
+  color: var(--brand-navy);
+}
+
+@media (width >= 600px) {
+  .ux-design.tools.client-logos {
+    --logo-columns: 3;
+  }
+}
+
+@media (width >= 1024px) {
+  .ux-design.tools.client-logos {
+    --logo-columns: 5;
+  }
 }
