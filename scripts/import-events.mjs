@@ -87,8 +87,9 @@ async function importEvent(path) {
   const originalCover = getImage(portrait[0]) || $('meta[property="og:image"]').attr('content');
   const cover = await image(originalCover);
   const description = clean($('meta[name="description"]').attr('content') || body.children('p').first().text());
-  const rawDate = new Date(clean(article.find('.entry-header li').first().text())
-    || $('meta[property="article:published_time"]').attr('content'));
+  const displayedDate = clean(article.find('.entry-header li').first().text());
+  const rawDate = new Date(displayedDate ? `${displayedDate} UTC`
+    : $('meta[property="article:published_time"]').attr('content'));
   const date = Number.isNaN(rawDate.valueOf()) ? '' : rawDate.toISOString().slice(0, 10);
   const category = $('meta[property="article:section"]').attr('content') || 'Events';
   body.find('script, style, iframe, form, input, button, object, embed, svg, noscript, video, audio, link').remove();
