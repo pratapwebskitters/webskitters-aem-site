@@ -197,13 +197,16 @@ export function decorateMain(main) {
 }
 
 function decorateBlogPost(main) {
-  if (!/^\/blog\/(?!index\/?$)[\w-]+\/?$/.test(window.location.pathname)) return;
+  const path = window.location.pathname;
+  const event = /^\/event\/[\w-]+\/?$/.test(path);
+  if (!event && !/^\/blog\/(?!index\/?$)[\w-]+\/?$/.test(path)) return;
   const heading = main.querySelector('h1');
   const intro = heading?.closest('main > div');
   if (!intro) return;
   heading.textContent = heading.textContent.replace(/\s+[–—|]\s+Webskitters$/i, '');
   main.classList.add('blog-post');
   intro.classList.add('blog-post-intro');
+  main.classList.toggle('event-post', event);
 
   const category = getMetadata('category');
   const breadcrumb = document.createElement('nav');
@@ -220,8 +223,8 @@ function decorateBlogPost(main) {
       links.append(item);
     });
   breadcrumb.append(links);
-  intro.prepend(breadcrumb);
-  if (category) {
+  if (!event) intro.prepend(breadcrumb);
+  if (!event && category) {
     const badge = document.createElement('p');
     badge.className = 'blog-post-category';
     badge.textContent = category;
@@ -237,7 +240,15 @@ function decorateBlogPost(main) {
   const dateLabel = Number.isNaN(date.valueOf()) ? '' : date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
   byline.textContent = [getMetadata('author'), dateLabel, `${Math.max(1, Math.ceil(words / 225))} min read`]
     .filter(Boolean).join(' · ');
-  heading.after(byline);
+  if (event) {
+    if (dateLabel) {
+      const time = document.createElement('time');
+      time.className = 'event-date blog-post-byline';
+      time.dateTime = date.toISOString();
+      time.textContent = dateLabel;
+      heading.after(time);
+    }
+  } else heading.after(byline);
 
   if (!main.querySelector('a[href="/fragments/contact-form"]')) {
     const link = document.createElement('a');
