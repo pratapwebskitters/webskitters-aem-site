@@ -102,7 +102,7 @@ main > .feature-split-container {
   border-radius: 20px;
 }
 
-.feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+.feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon)) {
   position: absolute;
   inset: auto 0 0 auto;
   margin: 0;
@@ -237,7 +237,7 @@ main > .feature-split-container.founder-message {
   }
 }
 
-.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon)) {
   inset: auto max(-56px, -11%) -22px auto;
   max-width: calc(100% - 12px);
   padding: 14px 18px;
@@ -250,7 +250,7 @@ main > .feature-split-container.founder-message {
   font-size: var(--body-font-size-m);
 }
 
-.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon))::before {
+.home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon))::before {
   display: block;
   width: min(100%, 208px);
   margin-block-end: 8px;
@@ -270,12 +270,12 @@ main > .feature-split-container.founder-message {
       --ai-badge-offset: -32px;
     }
 
-    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon)) {
       --ai-badge-offset: 32px;
     }
 
     .home-ai .feature-split .feature-split-media::before,
-    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+    .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon)) {
       animation: ai-badge-scroll linear both;
       animation-timeline: --ai-media;
       animation-range: entry 0% cover 75%;
@@ -375,7 +375,7 @@ body:has(main > .home-hero) main > .feature-split-container.founder-message {
     font-size: 16px;
   }
 
-  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon)) {
+  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon)) {
     box-sizing: border-box;
     inset: auto -121px -52px auto;
     width: 243px;
@@ -386,7 +386,7 @@ body:has(main > .home-hero) main > .feature-split-container.founder-message {
     text-align: center;
   }
 
-  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, .icon))::before {
+  .home-ai .feature-split .feature-split-media > p:last-child:not(:has(picture, img, .icon))::before {
     width: 100%;
   }
 }

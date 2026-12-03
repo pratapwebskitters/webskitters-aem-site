@@ -193,13 +193,3 @@ main > .stats-grid-container.home-stats {
     background: rgb(0 166 255 / 10%);
   }
 }
-
-.stats-grid .stats-count-reference {
-  opacity: 0;
-}
-
-.stats-grid .stats-count-value {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}

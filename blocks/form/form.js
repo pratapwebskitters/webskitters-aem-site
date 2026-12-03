@@ -170,7 +170,7 @@ export default function decorate(block) {
   const schema = link.href;
   panel.classList.add('form-panel');
   if (document.querySelector('main.case-study-detail')) block.id ||= 'case-contact';
-  const usesContactCard = document.querySelector('main:is(.blog-post, .case-study-detail, .case-studies-hub), main > :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container)');
+  const usesContactCard = document.querySelector('main:is(.blog-post, .case-study-detail, .case-studies-hub), main > :is(.home-hero, .ai-service-banner-container, .work-panels-container, .ux-design-container, .events-highlight, .awards-banner, .career-banner, .workplace-banner, .hire-us-intro)');
   if (usesContactCard && new URL(schema).pathname === '/contact-form.json') {
     decorateContactCard(block, panel);
   }

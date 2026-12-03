@@ -312,7 +312,7 @@
     background: rgb(255 255 255 / 10%);
   }
 
-  .header nav:has(.header-mega:not([hidden]))::before {
+  .header nav:has(.header-mega:not(.header-submenu, [hidden]))::before {
     position: fixed;
     z-index: -1;
     inset: 0;
@@ -413,6 +413,15 @@
   border: 0;
   padding-block: 1px;
 }
+
+.header .header-links .header-submenu > li > a:any-link {
+  display: block;
+  padding-block: 5px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+}
+
 
 .header .header-mega.header-mega-ai > li > ul > li > a:any-link {
   display: flex;
@@ -695,5 +704,34 @@
 
   .header .header-mega.header-mega-solutions > li:nth-child(2) {
     padding-block-start: 60px;
+  }
+}
+
+.header .header-submenu {
+  box-sizing: border-box;
+  gap: 0;
+  padding: 14px 25px 16px;
+}
+
+
+.header .header-submenu [aria-current='page'] {
+  color: var(--brand-orange);
+}
+
+@media (width >= 1024px) {
+  .header .header-links > div > ul > li:has(> .header-submenu) {
+    position: relative;
+  }
+
+  .header .header-links > div > ul > li > .header-submenu {
+    inset: 100% auto auto 0;
+    width: 250px;
+    grid-template-columns: 1fr;
+  }
+
+  .header .header-links > div > ul > li:has(> .header-submenu) > button[aria-expanded='true']::before {
+    inset: auto 0 -14px;
+    height: 14px;
+    clip-path: polygon(0 0, 100% 0, 100% 43%, calc(50% + 8px) 43%, 50% 100%, calc(50% - 8px) 43%, 0 43%);
   }
 }

@@ -2,6 +2,7 @@ const cards = [
   '.stats-grid > div:not(.stats-grid-intro)', '.benefit-cards-card',
   '.case-study-carousel-card', '.testimonials-card', '.logo-wall.technology > div',
   '.ux-design:is(.offerings, .models, .elements) > div:has(h3)',
+  '.career.figures > div:has(strong):not(:has(h2))',
   '.healthcare-features-card', '.ai-service-cards > div:has(h3)',
 ].join(', ');
 

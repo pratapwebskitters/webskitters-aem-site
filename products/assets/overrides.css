@@ -1,0 +1,105 @@
+:host {
+  display: block;
+}
+
+.product-page {
+  --InterTight: "Inter Tight", Arial, sans-serif;
+  --Poppins: Poppins, Arial, sans-serif;
+
+  font-family: var(--Poppins);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: clip;
+}
+
+.product-page *, .product-page *::before, .product-page *::after {
+  box-sizing: border-box;
+}
+
+.product-page :is(h1, h2, h3, h4, p) {
+  margin: 0 0 .5em;
+}
+
+.product-page :is(button, input, textarea, select) {
+  font: inherit;
+}
+
+.product-page img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.product-page #banner-animation img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.product-page .modal {
+  display: none;
+}
+
+/* Product-specific column sizes and gutters take precedence over the grid defaults. */
+@layer product-grid {
+  #dealsquare-product :is(ul, ol) {
+    margin: 0;
+    padding: 0;
+  }
+
+  :where(.product-page) .row {
+    --bs-gutter-x: 24px;
+    --bs-gutter-y: 0px;
+
+    display: flex;
+    flex-wrap: wrap;
+    margin: calc(-1 * var(--bs-gutter-y)) calc(-.5 * var(--bs-gutter-x)) 0;
+  }
+
+  :where(.product-page .row) > * {
+    flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-top: var(--bs-gutter-y);
+    padding-inline: calc(.5 * var(--bs-gutter-x));
+  }
+
+  @media (min-width: 576px) {
+    :where(.product-page .row) > .col-sm-6 { width: 50%; }
+  }
+
+  @media (min-width: 768px) {
+    :where(.product-page .row) > .col-md-4 { width: 33.3333%; }
+    :where(.product-page .row) > .col-md-6 { width: 50%; }
+    :where(.product-page .row) > .col-md-8 { width: 66.6667%; }
+  }
+
+  @media (min-width: 992px) {
+    :where(.product-page .row) > .col-lg-3 { width: 25%; }
+    :where(.product-page .row) > .col-lg-4 { width: 33.3333%; }
+    :where(.product-page .row) > .col-lg-5 { width: 41.6667%; }
+    :where(.product-page .row) > .col-lg-7 { width: 58.3333%; }
+    :where(.product-page .row) > .col-lg-9 { width: 75%; }
+  }
+}
+
+@media (min-width: 1200px) {
+  :host .product-page[id] .container {
+    max-width: 1164px;
+  }
+}
+
+#scenewyse-product .hero .eyebrow {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 1200px) and (max-width: 1799px) {
+  #scenewyse-product .hero-layout {
+    gap: 20px;
+    padding-bottom: 25px;
+  }
+}
+
+/* The live landing page resets browser figure margins before applying its product styles. */
+#dealsquare-product figure {
+  margin: 0;
+}

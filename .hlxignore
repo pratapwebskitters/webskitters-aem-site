@@ -9,3 +9,5 @@ sync-block-collection.sh
 
 scripts/import-services.mjs
 scripts/import-solutions.mjs
+
+scripts/import-products.mjs

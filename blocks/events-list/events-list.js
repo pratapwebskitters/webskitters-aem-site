@@ -24,10 +24,16 @@ function eventCard(event, featured = false) {
     image.loading = 'lazy';
     link.append(image);
   }
-  if (featured) copy.append(element('span', 'events-featured-label', 'Featured Event'));
+  if (featured) {
+    copy.append(element('span', 'events-featured-label', 'Featured Events'));
+    const brand = event.title.match(/^(.*?)\s+(Technology Solutions)$/i);
+    if (brand) {
+      heading.replaceChildren(brand[1], element('br'), element('span', 'events-featured-title-accent', brand[2]));
+    }
+  }
   copy.append(heading);
   const date = new Date(event.date);
-  if (!Number.isNaN(date.valueOf())) {
+  if (!featured && !Number.isNaN(date.valueOf())) {
     const time = element('time', 'event-date', date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' }));
     time.dateTime = date.toISOString();
     copy.append(time);

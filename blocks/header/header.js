@@ -119,6 +119,7 @@ export default async function decorate(block) {
       return;
     }
     panel.className = 'header-mega';
+    if (!panel.querySelector('ul')) panel.classList.add('header-submenu');
     panel.id = `header-mega-${index}`;
     const button = document.createElement('button');
     button.type = 'button';
