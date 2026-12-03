@@ -239,6 +239,7 @@ export default function layoutBlogArticle(main) {
   const intro = main.querySelector(':scope > .blog-post-intro');
   const content = [...main.querySelectorAll(':scope > .blog-post-content')];
   const category = getMetadata('category');
+  const event = main.classList.contains('event-post');
   content.forEach((section) => {
     section.querySelectorAll('.blog-data-table').forEach((block) => {
       const table = element('table');
@@ -286,10 +287,11 @@ export default function layoutBlogArticle(main) {
   const feedStatus = element('p', 'blog-feed-status');
   feedStatus.setAttribute('role', 'status');
 
+  if (event) sidebar.append(newsletter());
   if (headings.length) sidebar.append(tableOfContents(headings));
   const serviceLinks = services.map(([name, href, icon]) => link(name, href, icon));
   sidebar.append(
-    newsletter(),
+    ...(!event ? [newsletter()] : []),
     widget('I’m Looking For', list(serviceLinks)),
     categories,
     popular,
@@ -302,10 +304,11 @@ export default function layoutBlogArticle(main) {
   const author = authorCard();
   if (author) afterword.append(author);
   afterword.append(shareBar());
-  article.append(intro, ...content, afterword);
+  article.append(intro, ...content);
+  if (!event) article.append(afterword);
   grid.append(article, sidebar);
   const related = element('section', 'blog-related');
   related.hidden = true;
-  grid.after(related);
+  if (!event) grid.after(related);
   decorateFeed(main, category, categories, popular, related);
 }

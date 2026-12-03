@@ -356,3 +356,7 @@
 .blog-post .blog-popular-list .blog-read {
   font-size: 13px;
 }
+
+.event-post .blog-editorial-grid {
+  max-width: calc(1140px + 2 * var(--page-gutter));
+}

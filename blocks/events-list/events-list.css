@@ -1,0 +1,104 @@
+main > .section.events-highlight {
+  --container-width: calc(1140px + 2 * var(--page-gutter));
+
+
+  padding-block: clamp(48px, 6vw, 92px);
+  margin: 0;
+  background: radial-gradient(ellipse at top right, #d8f2fb, transparent 65%), #f9fcff;
+}
+
+.events-highlight > .default-content-wrapper {
+  text-align: center;
+}
+
+.events-highlight h2 em {
+  color: var(--brand-cyan);
+  font-style: normal;
+}
+
+.events-list .events-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.events-list :is(.events-featured, .events-card) {
+  overflow: hidden;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 14px 35px rgb(5 22 48 / 12%);
+}
+
+.events-list .events-featured {
+  margin-block: 32px 44px;
+}
+
+.events-list a.events-card-link:any-link {
+  display: block;
+  height: 100%;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.events-list .events-card-link:is(:hover, :focus-visible) :is(h2, h3) {
+  color: var(--brand-blue);
+}
+
+.events-list img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.events-list .events-card-copy {
+  min-width: 0;
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.events-list .events-card-copy :is(h2, h3) {
+  margin: 8px 0;
+}
+
+.events-list .events-card-copy p {
+  margin-block-end: 0;
+}
+
+.events-list .events-featured-label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--surface-ice-blue);
+  color: var(--brand-blue);
+  font-size: 13px;
+}
+
+.events-list .events-more {
+  display: flex;
+  margin: 32px auto 0;
+}
+
+.events-list .events-more[hidden] {
+  display: none;
+}
+
+@media (width >= 768px) {
+  .events-list .events-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .events-list .events-featured a.events-card-link:any-link {
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+
+  .events-list .events-featured img {
+    min-height: 310px;
+    height: 100%;
+  }
+
+  .events-list .events-featured .events-card-copy {
+    padding: clamp(22px, 4vw, 56px);
+  }
+}
