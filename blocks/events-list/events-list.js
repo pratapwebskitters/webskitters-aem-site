@@ -19,7 +19,7 @@ function eventCard(event, featured = false) {
   const copy = element('div', 'events-card-copy');
   if (event.image) {
     const image = element('img');
-    image.src = event.image;
+    image.src = new URL(event.image, new URL(event.path, window.location.origin)).href;
     image.alt = '';
     image.loading = 'lazy';
     link.append(image);

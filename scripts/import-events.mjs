@@ -84,7 +84,8 @@ async function importEvent(path) {
   const body = article.find('.entry-content').first();
   if (!title || !body.text().trim()) throw new Error(`Event content missing: ${path}`);
   const portrait = article.find('.entry-header img.wp-post-image, .entry-header picture img').first();
-  const cover = await image(getImage(portrait[0]) || $('meta[property="og:image"]').attr('content'));
+  const originalCover = getImage(portrait[0]) || $('meta[property="og:image"]').attr('content');
+  const cover = await image(originalCover);
   const description = clean($('meta[name="description"]').attr('content') || body.children('p').first().text());
   const rawDate = new Date(clean(article.find('.entry-header li').first().text())
     || $('meta[property="article:published_time"]').attr('content'));
@@ -123,7 +124,7 @@ async function importEvent(path) {
   await writeFile(`content${path}.html`, html);
   if (write) await upload(`${path}.html`, html, 'text/html');
   return {
-    path, title, description, image: cover, date, category, lastModified: $('meta[property="article:modified_time"]').attr('content') || '',
+    path, title, description, image: originalCover, date, category, lastModified: $('meta[property="article:modified_time"]').attr('content') || '',
   };
 }
 
